@@ -21,6 +21,8 @@ function validLedger(raw:MediaQuotaControlRecord):MediaQuotaControlRecord {
     !nonnegative(raw.capacityBytes)||raw.capacityBytes===0||!raw.global||!raw.portfolios||!raw.leases)
     throw new PersistenceUnavailable();
   assertSafeJsonValue(raw);
+  if(raw.removedMedia){if(Object.keys(raw.removedMedia).length>5000)throw new PersistenceUnavailable();
+    for(const [id,removed] of Object.entries(raw.removedMedia)){parseMediaId(id);if(removed!==true)throw new PersistenceUnavailable();}}
   for(const u of [raw.global,...Object.values(raw.portfolios)]){
     if(Object.keys(empty()).some(k=>!nonnegative(u[k as keyof QuotaUsage])))throw new PersistenceUnavailable();
   }
@@ -54,7 +56,8 @@ export class MongoMediaQuotaRepository implements MediaQuotaRepository {
   private async cas(previous:MediaQuotaControlRecord,next:MediaQuotaControlRecord):Promise<boolean>{
     const updated=await this.db.collection<MediaQuotaControlRecord>('quotaBuckets').updateOne({
       bucketId:'global:media',revision:previous.revision},
-      {$set:{global:next.global,portfolios:next.portfolios,leases:next.leases,updatedAt:next.updatedAt},
+      {$set:{global:next.global,portfolios:next.portfolios,leases:next.leases,
+         removedMedia:next.removedMedia??{},updatedAt:next.updatedAt},
        $inc:{revision:1}});
     return updated.matchedCount===1;
   }
@@ -232,6 +235,31 @@ export class MongoMediaQuotaRepository implements MediaQuotaRepository {
     }
     return count;
   }
+
+  /** Verified physical purge THEN one CAS releases committed capacity exactly once.
+   * `removedMedia` is a bounded durable tombstone, never a user-controlled quota credit. */
+  async releaseCommitted(actor:VerifiedActor,portfolioId:PortfolioId,mediaId:import('../../shared/domain/identifiers.ts').MediaId,
+    originalBytes:number,physicalBytes:number,cleanupConfirmed:()=>Promise<boolean>):Promise<void>{
+    if(actor?.sessionVerified!==true||!nonnegative(originalBytes)||originalBytes<1||
+      !nonnegative(physicalBytes)||physicalBytes<originalBytes)throw new PersistenceConflict();
+    parsePortfolioId(portfolioId);parseMediaId(mediaId);
+    if(!await new MongoTenantRepository(this.db,this.now).getOwnedPortfolio(actor,portfolioId))
+      throw new PersistenceConflict();
+    // A failed provider DELETE must never release global quota and enable billable overage.
+    if(!await cleanupConfirmed())throw new PersistenceUnavailable();
+    for(let tries=0;tries<15;tries++){
+      const prior=await this.read();if(prior.removedMedia?.[mediaId])return;
+      if(Object.keys(prior.removedMedia??{}).length>=5000)throw new PersistenceUnavailable();
+      const change={committedBytes:-originalBytes,committedPhysicalBytes:-physicalBytes,
+        committedOriginalFiles:-1};
+      const next:MediaQuotaControlRecord={...prior,global:this.adjust(prior.global,change),
+        portfolios:{...prior.portfolios,[portfolioId]:this.adjust(this.usage(prior,portfolioId),change)},
+        removedMedia:{...prior.removedMedia,[mediaId]:true},updatedAt:this.now().toISOString()};
+      if(await this.cas(prior,next))return;
+    }
+    throw new PersistenceUnavailable();
+  }
+
   async currentUsage(actor:VerifiedActor,id:PortfolioId):Promise<QuotaUsage|null>{
     if(actor?.sessionVerified!==true||!await new MongoTenantRepository(this.db,this.now).getOwnedPortfolio(actor,id))return null;
     const state=await this.read();return {...this.usage(state,id)};

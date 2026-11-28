@@ -30,7 +30,13 @@ function hrefForPlan(href:unknown,basePath:string):string|undefined{
 /** Only a verified and approved media gateway may supply the location. */
 function approvedMediaUrl(mediaId:string,getUrl?:RenderOptions['mediaUrl']):string|undefined{
   const candidate=getUrl?.(mediaId);
-  return candidate&&/^\/api\/v1\/public\/media\/[a-f0-9-]{36}\/[a-z0-9_-]+$/.test(candidate)?candidate:undefined;
+  if(!candidate)return undefined;
+  // Only these two same-origin gateway grammars are allowed. No provider URLs, external
+  // origins, query strings other than an explicit normalized variant, or raw originals.
+  const publicPath=/^\/api\/v1\/public\/media\/[a-z0-9-]{3,30}\/([a-f0-9-]{36})(?:\?variant=(?:display|thumb))?$/;
+  const privatePath=/^\/api\/v1\/portfolios\/[a-f0-9-]{36}\/media\/([a-f0-9-]{36})\/file\?variant=(?:display|thumb)$/;
+  const match=publicPath.exec(candidate)??privatePath.exec(candidate);
+  return match?.[1]===mediaId?candidate:undefined;
 }
 /** No raw user HTML is ever mounted. Technical code/diagram source stays inert text. */
 function richInline(items:readonly RichInline[],base:string):ReactNode{

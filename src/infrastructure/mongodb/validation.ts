@@ -131,7 +131,8 @@ export function parsePublishOperationRecord(raw:unknown):PublishOperationRecord{
 export function parseMediaRecord(raw:unknown):MediaRecord{
   try{const r=obj(raw,['mediaId','portfolioId','uploadedByAccountId','state','kind','declaredMimeType','originalNameDisplay',
     'verifiedMimeType','bytesOriginal','sha256','image','pdf','stagingKey','verifiedOriginalKey','variants',
-    'createdAt','verifiedAt','publishedAt','deleteRequestedAt','rejectionCode','schemaVersion']);version(r);
+    'createdAt','verifiedAt','publishedAt','deleteRequestedAt','rejectionCode','schemaVersion',
+    'altText','decorative','cropPreset','focal','privacyErasedAt','quotaReleasedAt','privacyErasureImpact']);version(r);
     ids.media(r.mediaId);ids.portfolio(r.portfolioId);ids.account(r.uploadedByAccountId);
     en(r.state,['intent_issued','uploading','quarantined','processing','ready_private','ready_public','deletion_pending','deleted','rejected']);
     en(r.kind,['image','resume_pdf']);text(r.declaredMimeType,80);utc(r.createdAt);
@@ -146,6 +147,17 @@ export function parseMediaRecord(raw:unknown):MediaRecord{
     if(r.image!==undefined){const m=obj(r.image,['width','height','orientationApplied']);integer(m.width,4096);integer(m.height,4096);bool(m.orientationApplied);}
     if(r.pdf!==undefined){const m=obj(r.pdf,['parseOk','pageCount','aiExtractionAllowed']);bool(m.parseOk);bool(m.aiExtractionAllowed);if(m.pageCount!==undefined)integer(m.pageCount,200);}
     if(r.rejectionCode!==undefined)text(r.rejectionCode,80);
+    if(r.altText!==undefined)text(r.altText,300);
+    if(r.decorative!==undefined)bool(r.decorative);
+    if(r.cropPreset!==undefined)en(r.cropPreset,['none','square','wide','portrait']);
+    if(r.focal!==undefined){const f=obj(r.focal,['x','y']);for(const k of ['x','y'])
+      if(typeof f[k]!=='number'||!Number.isFinite(f[k])||(f[k] as number)<0||(f[k] as number)>1)throw new Error();}
+    if(r.privacyErasureImpact!==undefined){
+      const m=obj(r.privacyErasureImpact,['releaseIds','draftReferenced']);
+      const releases=array(m.releaseIds,3);releases.forEach(ids.release);
+      if(new Set(releases).size!==releases.length)throw new Error();bool(m.draftReferenced);
+    }
+    for(const k of ['privacyErasedAt','quotaReleasedAt'])if(r[k]!==undefined)utc(r[k]);
     return r as unknown as MediaRecord;
   }catch{throw new PersistedRecordRejected();}
 }

@@ -11,7 +11,7 @@ import {parseContentDraft} from '../../../domain/content/model.ts';
 interface ResponseAck {revision:number;updatedAt:string;status:'saved'|'replayed';}
 interface RemoteDraft {draft:ContentDraftShape & {revision:number};}
 const workspace=(draft:ContentDraftShape)=>({schemaVersion:1 as const,sections:draft.sections,
-  nodes:draft.nodes,contentCollections:draft.contentCollections});
+  nodes:draft.nodes,contentCollections:draft.contentCollections,mediaRefs:draft.mediaRefs});
 const getOwnJson=async<T,>(url:string):Promise<T>=>{
   const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
   if(!response.ok){let code:string|undefined;

@@ -2,7 +2,7 @@
   "name": "gildedin",
   "version": "0.1.0",
   "private": true,
-  "description": "GildedIn - Issues 1-11: private canvas autosave, revision CAS, local recovery and owner-only saved-draft preview (production NO-GO)",
+  "description": "GildedIn - Issues 1-12: private secure media ingestion, owner library, quota ledger and cleanup (production NO-GO)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -57,13 +57,18 @@
     "verify:issue10:full": "npm run verify:issue10:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
     "check:autosave-contracts": "node scripts/check-autosave-contracts.mjs",
     "verify:issue11:offline": "npm run verify:issue10:offline && npm run check:autosave-contracts",
-    "verify:issue11:full": "npm run verify:issue11:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
+    "verify:issue11:full": "npm run verify:issue11:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
+    "check:media-contracts": "node scripts/check-media-contracts.mjs",
+    "media:manage:local": "node --experimental-strip-types scripts/manage-local-media.mjs",
+    "verify:issue12:offline": "npm run verify:issue11:offline && npm run check:media-contracts",
+    "verify:issue12:full": "npm run verify:issue12:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
   },
   "dependencies": {
     "next": "16.2.4",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "zod": "4.1.13"
+    "zod": "4.1.13",
+    "sharp": "0.34.5"
   },
   "devDependencies": {
     "@types/node": "^20",

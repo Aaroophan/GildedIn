@@ -496,3 +496,29 @@ img,svg,video{max-width:100%}
  .gi-protected-preview-controls>a{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.gi-private-preview-frame *,
  .gi-private-preview-frame *::before,.gi-private-preview-frame *::after{scroll-behavior:auto}}
+/* Issue 12 private media library — accessible, intrinsic, responsive. */
+.gi-media-layout{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.gi-media-layout>section{min-width:0}.gi-media-list{grid-column:1/-1}
+.gi-media-list ul{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.gi-media-card{display:grid;grid-template-columns:minmax(130px,220px) 1fr;gap:1.1rem;padding:1rem;
+  border:1px solid var(--gi-border);border-radius:8px;min-width:0}
+.gi-media-thumb{display:flex;align-items:center;justify-content:center;min-height:148px;
+  background:var(--gi-surface-raised);border:1px solid var(--gi-border);overflow:hidden;border-radius:6px}
+.gi-media-thumb img{width:100%;height:auto;max-height:230px;object-fit:contain}
+.gi-media-details{min-width:0;overflow-wrap:anywhere}.gi-media-details h3{margin:0 0 .45rem}
+.gi-media-details p{color:var(--gi-text-secondary);font-size:.93rem}
+.gi-media-settings{display:grid;gap:.75rem;border:1px solid var(--gi-border);border-radius:6px;padding:.8rem}
+.gi-media-settings label,.gi-media-field{display:grid;gap:.3rem;font-size:.9rem}
+.gi-media-settings input:not([type=checkbox]),.gi-media-settings select,.gi-media-settings textarea,
+.gi-media-field input{max-width:100%;min-height:44px;background:var(--gi-surface-raised);color:var(--gi-text);
+  border:1px solid var(--gi-border);padding:.45rem;border-radius:4px}
+.gi-media-settings input[type=checkbox]{width:1.1rem;height:1.1rem}
+.gi-media-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.gi-media-page button,.gi-media-actions a{min-height:44px;padding:.58rem .8rem;border-radius:4px;
+  border:1px solid var(--gi-border);background:var(--gi-surface-raised);color:var(--gi-text);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.gi-media-page button:disabled{opacity:.45;cursor:not-allowed}
+.gi-media-page :focus-visible{outline:3px solid var(--gi-focus);outline-offset:3px}
+.gi-media-layout progress{width:100%;height:12px;accent-color:var(--gi-focus)}
+@media(max-width:800px){.gi-media-layout{grid-template-columns:1fr}.gi-media-card{grid-template-columns:1fr}}
+@media(max-width:440px){.gi-media-card{padding:.7rem}.gi-media-actions>*{flex:1 1 auto}}

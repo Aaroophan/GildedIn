@@ -1,3 +1,21 @@
+# GildedIn — Issue 12 source implementation
+
+This ZIP contains the **complete project through Issues 1–12**, all **12 unchanged normative specifications** and the byte-identical `13-implementation-plan.md`. **Production: NO-GO.** Issue 12 adds owner-scoped media upload intents, server-verified private byte staging, Sharp-normalized metadata-stripped raster images, private PDF screening/download, a single global and portfolio quota ledger, idempotent finalization/cancellation, an owner media library with accessible alt/crop/focal controls, draft bindings and **release-reference-aware ordinary deletion**. Privacy erasure requires recent authentication, records a minimal audit and immediately denies served media while physical cleanup is reconciled. Public image media access requires the current active release and live visibility policy, not a guessed media ID. No upload automatically publishes or makes content AI-visible.
+
+**Important PDF limitation:** conservative PDF pre-screening is **not full structural validation or antivirus scanning**. PDFs stay owner-private/download-only and are **not approved publicly** until a separate vetted parser/scanner and isolated viewer are proven. Actual media release activation remains Issue 13, anonymous portfolio rendering Issue 14.
+
+## Verification
+
+```bash
+npm run verify:issue12:offline
+```
+
+This runs prior Issue 1–11 source checks plus all synthetic Issue 12 unit/fake-Mongo/security tests and the new media contract check. `npm run verify:issue12:full` lists additional release checks; real Next/React/NextAuth build, live Mongo/identity, browser/CSP/mobile/zoom, and an approved, genuinely zero-charge **managed storage provider** are **BLOCKED**, not inferred from a successful fake adapter. This artifact does not authorize real owner-media ingestion or production deployment. Local uploads are **OFF** until explicitly configured for a disposable local MongoDB and private filesystem; the production provider path is independently **deny-by-default**.
+
+See [Issue 12 setup](engineering/issue-12-setup.md), [media trust contracts](engineering/media/contracts.md), [provider feasibility ledger](engineering/media/provider-due-diligence.md), [evidence](engineering/evidence/issue-12-report.md), [subissue ledger](engineering/evidence/issue-12-status.json), and [retained Issue 11 docs](engineering/issue-11-setup.md). The source ZIP excludes the user-supplied `.env`, local media files, private/personal media examples, caches and dependencies.
+
+---
+
 # GildedIn — Issue 11 source implementation
 
 This ZIP is the **complete GildedIn source project through Issues 1–11**, preserving all **12 canonical specifications** and the unchanged `13-implementation-plan.md`. Issue 11 adds **private canvas autosave (850 ms)**, snapshot-specific server acknowledgment, revision CAS and idempotent lost-ACK retry, **owner-scoped 24-hour unsaved recovery**, explicit two-tab conflict review, **owner-only saved-draft responsive preview** and **server prepublication validation**. None of these operations publishes or changes an active release. **PRODUCTION: NO-GO**.

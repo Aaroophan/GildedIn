@@ -3,7 +3,7 @@ import type { AccountId, PortfolioId, OperationId } from '../../shared/domain/id
 export type SecurityAuditKind =
   'session.issue'|'provider.register'|'provider.link'|'provider.unlink'|'session.revoke'|'account.delete'|'publication.activate'|
   'portfolio.create'|'portfolio.rename'|'portfolio.visibility.change'|'portfolio.disable'|'portfolio.enable'|
-  'ai.approval.change'|'moderation.change'|'admin.access'|'admin.role.change'|'secret.rotate';
+  'ai.approval.change'|'media.erase'|'moderation.change'|'admin.access'|'admin.role.change'|'secret.rotate';
 export type SecurityAuditOutcome = 'intent'|'accepted'|'denied'|'failed';
 export interface SecurityAuditEvent {
   readonly eventId:string;
@@ -21,7 +21,7 @@ export class AuditStorageUnavailable extends Error {
 }
 const securityKinds=new Set(['session.issue','provider.register','provider.link','provider.unlink','session.revoke','account.delete','publication.activate',
 'portfolio.create','portfolio.rename','portfolio.visibility.change','portfolio.disable','portfolio.enable',
-'ai.approval.change','moderation.change','admin.access','admin.role.change','secret.rotate']);
+'ai.approval.change','media.erase','moderation.change','admin.access','admin.role.change','secret.rotate']);
 export function projectSecurityAudit(source:SecurityAuditEvent):SecurityAuditEvent {
   if (!securityKinds.has(source.kind)||!/^evt_[A-Za-z0-9_-]{8,64}$/.test(source.eventId)||
     !/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(source.operationId)||

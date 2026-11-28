@@ -21,7 +21,7 @@ interface Gesture {nodeId:string;pointerId:number;startX:number;startY:number;pa
   original:AbsoluteLayout;source:SafeLayout;handle:Handle;neighbors:AbsoluteLayout[];}
 const DEVICE_WIDTHS:Record<Breakpoint,number>={desktop:1200,tablet:820,mobile:390};
 const seed=(doc:ContentDraftShape):ContentDraftShape=>JSON.parse(JSON.stringify(doc)) as ContentDraftShape;
-export default function CanvasEditor({portfolioId,accountId,revision,initial}:{portfolioId:string;accountId:string;revision:number;initial:ContentDraftShape}){
+export default function CanvasEditor({portfolioId,accountId,revision,initial,attachMediaId}:{portfolioId:string;accountId:string;revision:number;initial:ContentDraftShape;attachMediaId?:string}){
   const [history,setHistory]=useState(()=>initialHistory(seed(initial)));
   const [selectedIds,setSelected]=useState<string[]>([]);
   const [sectionId,setSectionId]=useState(initial.sections[0]?.sectionId??'');
@@ -36,6 +36,10 @@ export default function CanvasEditor({portfolioId,accountId,revision,initial}:{p
   const [inlineNodeId,setInlineNodeId]=useState<string|null>(null),[inlineValue,setInlineValue]=useState('');
   const gestureRef=useRef<Gesture|null>(null);
   const inlineRef=useRef<string|null>(null);
+  useEffect(()=>{if(attachMediaId&&/^[-0-9a-f]{36}$/i.test(attachMediaId)){
+    setHistory(previous=>previous.present.mediaRefs.includes(attachMediaId as never)?previous:
+      commitHistory(previous,{...previous.present,mediaRefs:[...previous.present.mediaRefs,attachMediaId as never]}));
+  }},[attachMediaId]);
   const doc=history.present;
   const fingerprint=JSON.stringify(doc);
   const parsed=useMemo(()=>parseCompositionNodes(doc.nodes,doc.sections,{allowLegacy:true}),[doc.nodes,doc.sections]);

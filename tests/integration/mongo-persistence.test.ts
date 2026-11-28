@@ -161,7 +161,8 @@ test('3.8 global quota reservation is atomic under many parallel attempts; owner
   const q=new MongoMediaQuotaRepository(db,()=>NOW);
   const rows=await Promise.allSettled(Array.from({length:10},(_,i)=>q.reserve(actor(),{
     reservationId:`11111111-1111-4111-8111-${String(i+1).padStart(12,'0')}`,
-    idempotencyHash:'a'.repeat(64),portfolioId:PA,mediaId:MEDIA,kind:'image',
+    idempotencyHash:String(i+1).padStart(64,'a'),portfolioId:PA,
+    mediaId:parseMediaId(`eeeeeeee-eeee-4eee-8eee-${String(i+1).padStart(12,'0')}`),kind:'image',
     bytes:1024*1024,physicalBytes:1024*1024,expiresAt:'2026-11-20T00:05:00.000Z'})));
   assert.equal(rows.filter(x=>x.status==='fulfilled').length,2);
   const usage=await q.currentUsage(actor(),PA);assert.equal(usage?.reservedOriginalFiles,2);

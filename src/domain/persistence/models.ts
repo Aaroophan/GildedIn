@@ -78,6 +78,10 @@ export interface MediaRecord {
   variants:{kind:string;objectKey:string;bytes:number;sha256:string}[];
   createdAt:UTC; verifiedAt?:UTC; publishedAt?:UTC;
   deleteRequestedAt?:UTC; rejectionCode?:string; schemaVersion:1;
+  altText?:string;decorative?:boolean;cropPreset?:'none'|'square'|'wide'|'portrait';
+  focal?:{x:number;y:number};privacyErasedAt?:UTC;quotaReleasedAt?:UTC;
+  /** Tombstone-side compatibility marker; immutable release documents are never rewritten. */
+  privacyErasureImpact?:{releaseIds:ReleaseId[];draftReferenced:boolean};
 }
 export type ReservationState = 'reserved'|'capability_issued'|'finalizing'|'committed'|'released'|'expired';
 export interface UploadReservationRecord {
@@ -94,6 +98,7 @@ export interface QuotaLease {portfolioId:PortfolioId;accountId:AccountId;mediaId
 /** Single-document authoritative admission aggregate; details in engineering/persistence/consistency.md. */
 export interface MediaQuotaControlRecord {
   bucketId:'global:media';revision:number;capacityBytes:number;global:QuotaUsage;
+  removedMedia?:Record<string,true>;
   portfolios:Record<string,QuotaUsage>;leases:Record<string,QuotaLease>;updatedAt:UTC;schemaVersion:1;
 }
 export interface AIContextRecord {contextId:string;portfolioId:PortfolioId;releaseId:ReleaseId;

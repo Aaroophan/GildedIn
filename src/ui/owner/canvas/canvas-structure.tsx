@@ -117,7 +117,7 @@ export default function CanvasStructure(view:StructureView){
           </label></li>)}</ul>:<p className="gi-canvas-help">No authored blocks. Add one from Blocks.</p>}
     </div>:null}
     {view.view==='blocks'?<div className="gi-canvas-panel-body">
-      <h2>Safe blocks</h2><p className="gi-canvas-help">New blocks default to Auto layout. All nested authored blocks count toward 20.</p>
+      <h2>Safe blocks</h2><p className="gi-canvas-help">New blocks default to Auto layout. All nested authored blocks count toward 20. <a href="/dashboard/tools/media">Manage your private media</a>.</p>
       <label className="gi-canvas-filter">Find block<input type="search" placeholder="Heading, card, grid…" value={search}
         onChange={e=>setSearch(e.target.value)}/></label>
       <div className="gi-canvas-blocks">{COMPONENT_TYPES.filter(t=>catalog[t].toLowerCase().includes(search.trim().toLowerCase())).map(type=>{
@@ -125,7 +125,7 @@ export default function CanvasStructure(view:StructureView){
         const missingCollection=['repeater','timeline'].includes(type)&&!view.doc.contentCollections.length;
         const unavailable=missingMedia||missingCollection||view.nodes.length>=20;
         return <button key={type} type="button" disabled={unavailable} onClick={()=>view.addBlock(type)}
-          title={missingMedia?'Upload owned media in Issue 12 first':missingCollection?'Create a typed collection first':undefined}>
+          title={missingMedia?'Choose an approved image in the private media library':missingCollection?'Create a typed collection first':undefined}>
           <span className="gi-canvas-block-symbol" aria-hidden="true">{type==='heading'?'H':type==='text'?'T':type==='grid'?'▦':type==='image'?'▧':'◇'}</span>
           <span>{catalog[type]}{unavailable?<small>{missingMedia?'Media not ready':missingCollection?'Needs collection':'Block limit reached'}</small>:null}</span>
         </button>;

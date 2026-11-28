@@ -1,0 +1,295 @@
+{
+  "project": "GildedIn",
+  "issue": 12,
+  "date": "2026-11-29",
+  "overall": "LOCAL_SOURCE_AND_SYNTHETIC_CHECKS_PASSED_CLOSURE_BLOCKED",
+  "productionDecision": "NO_GO",
+  "sourceSpecificationsPreserved": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "implementationPlan": "13-implementation-plan.md (byte-identical to uploaded plan)",
+  "checks": {
+    "offlineCommand": "npm run verify:issue12:offline",
+    "offline": "PASS",
+    "totalSyntheticTests": 454,
+    "priorIssueRegressions": 412,
+    "newUnitTests": 11,
+    "newFakeMongoIntegrationTests": 23,
+    "newSourceSecurityTests": 8,
+    "testFailures": 0,
+    "domainTypecheck": "PASS",
+    "contentTypecheckWithPreinstalledNodeTypes": "PASS",
+    "tenancyTypecheckWithPreinstalledNodeTypes": "PASS",
+    "identityTypecheckWithPreinstalledNodeTypes": "PASS",
+    "persistenceTypecheckWithPreinstalledNodeTypes": "PASS",
+    "sourceSyntaxCheck": "PASS",
+    "sourceAndTestFilesParsed": 231,
+    "sourceAndTestSyntaxErrors": 0,
+    "requirementsInventory": "PASS",
+    "sourceBoundaries": "PASS",
+    "secrets": "PASS",
+    "lockedSupplyChain": "PASS",
+    "licenseInventory": "PASS",
+    "ciStatic": "PASS",
+    "visualEditorAutosaveContracts": "PASS",
+    "mediaSourceContracts": "PASS",
+    "actualSyntheticSharpReencode": "PASS (preinstalled sharp, synthetic EXIF canary only)"
+  },
+  "releaseGates": {
+    "fullReactNextBuildAndHydration": "BLOCKED",
+    "realMongoIndexQuotaTransactionsAndFailureHandling": "BLOCKED",
+    "actualOAuthAndApexHostCookieCSRF": "BLOCKED",
+    "managedObjectStoreZeroChargeHardStopPrivacyAndEgress": "BLOCKED",
+    "realProviderPrivateStagingAndDeletion": "BLOCKED",
+    "robustPdfParserScanner": "BLOCKED",
+    "safePdfInlineViewer": "BLOCKED",
+    "publicPdfDelivery": "BLOCKED",
+    "browserMediaLibraryAccessibilityCspAndZoom": "BLOCKED",
+    "realActiveReleaseMediaReferenceAndRestore": "NOT_RUN (Issue 13)",
+    "publicPortfolioAndSubdomainMediaDelivery": "NOT_RUN (Issue 14)",
+    "409versus412NormativeResolution": "BLOCKED",
+    "privacyLegalReview": "BLOCKED"
+  },
+  "openSpecConflict": "SPEC-CONFLICT-001",
+  "subissues": [
+    {
+      "id": "12.1",
+      "planTitle": "Select and verify a genuinely zero-charge managed object store",
+      "sourceImplementation": "SAFE_DISABLED_NO_PROVIDER_SELECTED",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "OPS-001",
+        "OPS-005",
+        "MED-003"
+      ],
+      "canonicalChecks": [
+        "T-OPS-01",
+        "T-OPS-05",
+        "T-MED-03"
+      ],
+      "threatOrADRIds": [
+        "ADR-017"
+      ],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Provider eligibility, real physical capacity and billing evidence missing"
+    },
+    {
+      "id": "12.2",
+      "planTitle": "Implement private upload intent and bounded quota admission",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-001",
+        "MED-003",
+        "TEN-002"
+      ],
+      "canonicalChecks": [
+        "T-MED-01",
+        "T-MED-03",
+        "T-TEN-02"
+      ],
+      "threatOrADRIds": [
+        "TH-43"
+      ],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Real tier CAS and private managed staging not verified"
+    },
+    {
+      "id": "12.3",
+      "planTitle": "Implement safe staged image parsing and normalization",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-001",
+        "MED-002",
+        "SEC-007"
+      ],
+      "canonicalChecks": [
+        "T-MED-01",
+        "T-MED-02",
+        "T-SEC-07"
+      ],
+      "threatOrADRIds": [
+        "TH-13",
+        "TH-14",
+        "ADR-018"
+      ],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Real codec deployment and sandboxed parser fuzz not verified"
+    },
+    {
+      "id": "12.4",
+      "planTitle": "Implement restrictive PDF résumé validation and delivery",
+      "sourceImplementation": "PARTIAL_PRIVATE_DOWNLOAD_ONLY",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-001",
+        "MED-005",
+        "SEC-007"
+      ],
+      "canonicalChecks": [
+        "T-MED-01",
+        "T-MED-05",
+        "T-SEC-07"
+      ],
+      "threatOrADRIds": [
+        "TH-14"
+      ],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Full vetted parser/scanner and isolated View missing; no public PDF approval"
+    },
+    {
+      "id": "12.5",
+      "planTitle": "Implement media finalize, ownership and ready state machine",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-001",
+        "MED-002",
+        "MED-003"
+      ],
+      "canonicalChecks": [
+        "T-MED-01",
+        "T-MED-02",
+        "T-MED-03"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Real Mongo/provisioning and finalize fault injection not verified"
+    },
+    {
+      "id": "12.6",
+      "planTitle": "Build owner media library, crop/focal and alt-text UX",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-002",
+        "MED-004",
+        "MED-005"
+      ],
+      "canonicalChecks": [
+        "T-MED-02",
+        "T-MED-04",
+        "T-MED-05"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Real browser/mobile/a11y and provider not verified"
+    },
+    {
+      "id": "12.7",
+      "planTitle": "Implement reference-aware deletion and three-release retention",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-004",
+        "PUB-006"
+      ],
+      "canonicalChecks": [
+        "T-MED-04",
+        "T-PUB-06"
+      ],
+      "threatOrADRIds": [
+        "TH-25"
+      ],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "No real three-release restore or publish/GC race proof"
+    },
+    {
+      "id": "12.8",
+      "planTitle": "Implement privacy-erasure override for sensitive media",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-004",
+        "SEC-010",
+        "ACC-002"
+      ],
+      "canonicalChecks": [
+        "T-MED-04",
+        "T-SEC-10",
+        "T-ACC-02"
+      ],
+      "threatOrADRIds": [
+        "TH-25"
+      ],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Real external cache/object deletion proof not available"
+    },
+    {
+      "id": "12.9",
+      "planTitle": "Implement media delivery authorization and cache policies",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-001",
+        "MED-004",
+        "PUB-007",
+        "TEN-009"
+      ],
+      "canonicalChecks": [
+        "T-MED-01",
+        "T-MED-04",
+        "T-PUB-07",
+        "T-TEN-09"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Public current release and real host/cache/egress not verified"
+    },
+    {
+      "id": "12.10",
+      "planTitle": "Verify upload adversarial matrix and physical capacity behavior",
+      "sourceImplementation": "SYNTHETIC_VERIFICATION_IMPLEMENTED",
+      "deterministicLocalTests": "PASS",
+      "realBrowserAndProviderAcceptance": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "MED-001",
+        "MED-002",
+        "MED-003",
+        "MED-004",
+        "MED-005"
+      ],
+      "canonicalChecks": [
+        "T-MED-01",
+        "T-MED-02",
+        "T-MED-03",
+        "T-MED-04",
+        "T-MED-05"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-12-report.md",
+      "exceptionOrBlocker": "Canonical acceptance with real provider, viewer and browser blocked"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import {parseSection,parseContentDraft} from '../content/model.ts';
 import {parseCompositionNodes} from '../composition/validation.ts';
 import {canonicalJson} from '../../shared/domain/limits.ts';
 export interface EditorWorkspacePayload {schemaVersion:1;sections:SectionDefinition[];
-  contentCollections:ContentCollection[];nodes:unknown[];}
+  contentCollections:ContentCollection[];nodes:unknown[];mediaRefs?:string[];}
 function reject(path:string,message:string):never{
   throw new ContentDenied('CONTENT_INVALID',[{path,code:'protected_field',message}]);
 }
@@ -17,7 +17,7 @@ const same=(a:unknown,b:unknown)=>a===undefined||b===undefined?a===b:canonicalJs
 const SECTION_MUTABLE=new Set(['title','order','visible']);
 const ITEM_MUTABLE=new Set(['fields','sortOrder','updatedAt']);
 export function mergeEditorWorkspace(authoritative:unknown,raw:unknown,nowIso:string):ContentDraftShape{
-  const value=shape(raw,['schemaVersion','sections','nodes','contentCollections'],'workspace');
+  const value=shape(raw,['schemaVersion','sections','nodes','contentCollections','mediaRefs'],'workspace');
   if(value.schemaVersion!==1)reject('workspace.schemaVersion','Only editor schema version 1 is supported.');
   ensureJson(value,'workspace',16,350_000);
   const stored=parseContentDraft(authoritative as Parameters<typeof parseContentDraft>[0]);
@@ -59,5 +59,6 @@ export function mergeEditorWorkspace(authoritative:unknown,raw:unknown,nowIso:st
   }
   const nodes=parseCompositionNodes(value.nodes,sections,{allowLegacy:false}).nodes;
   // This also verifies no dangling nodes/relationships or changed public projection metadata.
-  return parseContentDraft({...stored,sections,contentCollections:updatedCollections,nodes});
+  return parseContentDraft({...stored,sections,contentCollections:updatedCollections,nodes,
+    ...(value.mediaRefs===undefined?{}:{mediaRefs:list(value.mediaRefs,30,'workspace.mediaRefs')})});
 }

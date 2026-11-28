@@ -9,13 +9,18 @@ import type {MongoTransactionRunner} from '../infrastructure/mongodb/audit.ts';
 import {MongoAuthRepository} from '../infrastructure/mongodb/auth-repository.ts';
 import {MongoTenancyRepository} from '../infrastructure/mongodb/tenancy-repository.ts';
 import {MongoContentRepository} from '../infrastructure/mongodb/content-repository.ts';
+import {MongoMediaWorkspace} from '../infrastructure/mongodb/media-workspace.ts';
+import {LocalPrivateObjectStore} from '../infrastructure/media/private-store.ts';
+import {RestrictiveMediaProcessor} from '../infrastructure/media/processor.ts';
+import {resolve} from 'node:path';
 interface DriverClient {
   connect():Promise<unknown>;
   db(name:string):MongoDatabase;
   startSession():{withTransaction<T>(cb:()=>Promise<T>,options?:Record<string,unknown>):Promise<T>;
     endSession():Promise<void>};
 }
-interface RuntimeRepositories {identity:MongoAuthRepository;tenancy:MongoTenancyRepository;content:MongoContentRepository;}
+interface RuntimeRepositories {identity:MongoAuthRepository;tenancy:MongoTenancyRepository;content:MongoContentRepository;
+  db:MongoDatabase;transactions:MongoTransactionRunner;}
 let cached:Promise<RuntimeRepositories>|undefined;
 function approvedLocalMongoUri(uri:string,db:string):boolean{
   return /^mongodb:\/\/(?:127\.0\.0\.1|localhost):27017\/[a-z][a-z0-9_]{2,60}$/.test(uri)&&
@@ -43,7 +48,7 @@ async function start():Promise<RuntimeRepositories>{
   }};
   return {identity:new MongoAuthRepository(db,transactionRunner),
     tenancy:new MongoTenancyRepository(db,transactionRunner),
-    content:new MongoContentRepository(db,transactionRunner)};
+    content:new MongoContentRepository(db,transactionRunner),db,transactions:transactionRunner};
 }
 async function loadRuntime():Promise<RuntimeRepositories>{
   cached??=start();
@@ -59,4 +64,16 @@ export async function requireTenancyRepository():Promise<MongoTenancyRepository>
 
 export async function requireContentRepository():Promise<MongoContentRepository>{
   return (await loadRuntime()).content;
+}
+
+/** Issue 12: local-only private filesystem until the provider's no-charge and privacy gates pass.
+ * No production storage adapter is silently selected; no HTTP handler bootstraps a quota bucket. */
+export async function requireMediaWorkspace():Promise<MongoMediaWorkspace>{
+  const env=loadServerEnvironment();
+  if(env.APP_ENV!=='local'||env.MEDIA_PROVIDER!=='filesystem'||env.FEATURE_UPLOADS_PLATFORM!=='on')
+    throw new ConfigurationDenied('media-provider-unverified-or-disabled');
+  const runtime=await loadRuntime();
+  return new MongoMediaWorkspace(runtime.db,
+    new LocalPrivateObjectStore(resolve(process.cwd(),'.gildedin-local-media')),
+    new RestrictiveMediaProcessor(),runtime.transactions);
 }

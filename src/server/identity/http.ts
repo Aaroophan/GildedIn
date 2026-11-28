@@ -56,13 +56,14 @@ function guardHost(req:Request,mutating=false):ReturnType<typeof loadServerEnvir
   return env;
 }
 /** Shared server-only entry for Issue 5 named commands; never accepts actor from JSON. */
-export async function requireApexActor(req:Request,mutation:boolean):Promise<AuthenticatedActor>{
+export async function requireApexActor(req:Request,mutation:boolean,bodyType:'json'|'binary'='json'):Promise<AuthenticatedActor>{
   const env=guardHost(req,mutation),repo=await requireIdentityRepository();
   const cookie=parseCookie(req.headers.get('cookie'),SESSION_COOKIE_NAME);
   const actor=await repo.requireSession(cookie);
   if(mutation){const expected=await repo.csrfHash(actor);
     assertApexMutation(req,{canonicalOrigin:env.APP_CANONICAL_ORIGIN,
-      allowLocalhost:env.APP_ENV==='local',csrfExpectedHash:expected});
+      allowLocalhost:env.APP_ENV==='local',csrfExpectedHash:expected,
+      bodyType,maxBytes:bodyType==='binary'?2097152:524288});
   }
   return actor;
 }

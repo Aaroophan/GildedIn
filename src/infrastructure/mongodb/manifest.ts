@@ -39,6 +39,7 @@ export const INDEX_MANIFEST:readonly IndexSpec[] = Object.freeze([
   idx('publishOperations','uq_publish_operation',{operationId:1},{unique:true}),
   idx('mediaAssets','uq_media_id',{mediaId:1},{unique:true}),
   idx('mediaAssets','ix_owned_media_state',{portfolioId:1,state:1}),
+  idx('uploadReservations','uq_owner_media_intent',{portfolioId:1,accountId:1,idempotencyHash:1},{unique:true}),
   idx('uploadReservations','uq_reservation_id',{reservationId:1},{unique:true}),
   // DO NOT TTL raw expiresAt: quota lease must be reconciled first; only terminal purgeAfter is TTL safe.
   idx('uploadReservations','ttl_reconciled_reservations',{purgeAfter:1},{expireAfterSeconds:0}),
@@ -121,13 +122,17 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
     declaredMimeType:str(80),verifiedMimeType:str(80),bytesOriginal:number(),sha256:str(64),
     stagingKey:str(300),verifiedOriginalKey:str(300),variants:{bsonType:'array',maxItems:12},
     createdAt:utc,verifiedAt:utc,publishedAt:utc,deleteRequestedAt:utc,rejectionCode:str(80),
-    originalNameDisplay:str(200),image:{bsonType:'object'},pdf:{bsonType:'object'}}),
+    originalNameDisplay:str(200),image:{bsonType:'object'},pdf:{bsonType:'object'},
+    altText:str(300),decorative:{bsonType:'bool'},cropPreset:{enum:['none','square','wide','portrait']},
+    focal:{bsonType:'object'},privacyErasedAt:utc,quotaReleasedAt:utc,
+    privacyErasureImpact:{bsonType:'object'}}),
   uploadReservations:fixedRecord(['reservationId','portfolioId','accountId','mediaId','state','expiresAt','schemaVersion'],{
     reservationId:uuid,...reusable,mediaId:uuid,intendedKind:{enum:['image','resume_pdf']},claimedBytes:number(),
     quotaBytesReserved:number(),state:str(40),expiresAt:date,purgeAfter:date,idempotencyHash:str(64)}),
   quotaBuckets:fixedRecord(['bucketId','revision','global','portfolios','leases','schemaVersion'],{
     bucketId:{enum:['global:media']},revision:number(),capacityBytes:number(),
-    global:{bsonType:'object'},portfolios:{bsonType:'object'},leases:{bsonType:'object'},updatedAt:utc}),
+    global:{bsonType:'object'},portfolios:{bsonType:'object'},leases:{bsonType:'object'},
+    removedMedia:{bsonType:'object'},updatedAt:utc}),
   aiContexts:fixedRecord(['contextId','portfolioId','releaseId','approvalPolicyVersion','sources','schemaVersion'],{
     contextId:str(100),portfolioId:uuid,releaseId:uuid,approvalPolicyVersion:number(),
     contentHash:str(64),status:str(40),sources:{bsonType:'array',maxItems:200},createdAt:utc,expiresAt:date}),

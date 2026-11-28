@@ -16,6 +16,7 @@ export default async function PreviewFrame({searchParams}:{searchParams:Promise<
     <ul>{preview.issues.map((item,i)=><li key={i}>{item.message}</li>)}</ul></main>;
   return <main id="main" className="gi-private-preview-frame" aria-label="Private responsive composition">
     <SemanticComposition plan={preview.plan} basePath="" nonce={nonce} theme={preview.theme}
+      mediaUrl={mediaId=>`/api/v1/portfolios/${preview.portfolioId}/media/${mediaId}/file?variant=display`}
       pauseMotion={preview.animations==='paused'} enableCinematic={false}/>
   </main>;
 }

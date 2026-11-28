@@ -1,3 +1,13 @@
+# GildedIn engineering navigation — Issue 12
+
+**Current milestone: secure private media ingestion, quotas and lifecycle.** Start with [Issue 12 setup](issue-12-setup.md), [media contracts](media/contracts.md), [storage provider due diligence](media/provider-due-diligence.md), [verification evidence](evidence/issue-12-report.md) and the [12.1–12.10 completion ledger](evidence/issue-12-status.json).
+
+Issue 12 uses a **single atomic quota ledger** and typed owner/session-bound routes to process images and private PDFs, with conservative fail-closed production storage. Private owner image delivery integrates with the Issue 11 preview; release-public image delivery requires live public policy. Actual provider selection, PDF public validation, Next/React/browser tests and production launch remain **BLOCKED**; production **NO-GO**. The unchanged specifications and Issue 13–14 publication boundary still govern deployment.
+
+Previous Issues 1–11 documentation is preserved below. Statements that media was not implemented refer to the historical milestone and are superseded by the source implementation described above.
+
+---
+
 # GildedIn engineering navigation
 
 **Current milestone: Issue 11 — autosaved drafts, optimistic concurrency and protected preview.** See [Issue 11 setup](issue-11-setup.md), [autosave and preview contracts](editor/autosave-and-preview.md), [verification report](evidence/issue-11-report.md), and [per-subissue evidence](evidence/issue-11-status.json). The private canvas autosaves acknowledged snapshots with scoped recovery, owner-only preview and prepublication checks. Full browser/Next/Mongo/OAuth gates and the 409/412 specification conflict remain **BLOCKED**; **PRODUCTION NO-GO**.

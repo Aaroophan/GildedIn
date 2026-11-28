@@ -24,3 +24,6 @@ playwright/.auth/
 engineering/evidence/local-*.*
 # Private deployment state
 *.tfstate*
+
+# Issue 12: all local media files are PRIVATE and must never enter source archives.
+.gildedin-local-media/

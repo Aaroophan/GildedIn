@@ -12,6 +12,7 @@ export interface IngressPolicy {
   readonly canonicalOrigin: string;
   readonly allowLocalhost: boolean;
   readonly maxBytes?: number;
+  readonly bodyType?: 'json'|'binary';
   readonly csrfExpectedHash: string | null;
 }
 function deny(code: IngressFailure, status=403): never { throw new IngressDenied(code,status); }
@@ -40,7 +41,8 @@ export function assertApexMutation(request: Request, policy: IngressPolicy): voi
   try { requireCsrfProof(request.headers.get('x-csrf-token'),policy.csrfExpectedHash); }
   catch { deny('CSRF_PROOF_REQUIRED'); }
   const ct=request.headers.get('content-type');
-  if (!ct || !/^application\/json(?:;\s*charset=utf-8)?$/i.test(ct)) deny('CONTENT_TYPE_DENIED',415);
+  if (!ct || (policy.bodyType==='binary'?ct!=='application/octet-stream':
+      !/^application\/json(?:;\s*charset=utf-8)?$/i.test(ct))) deny('CONTENT_TYPE_DENIED',415);
   const len=request.headers.get('content-length');
   if (len && (!/^\d+$/.test(len) || Number(len) > (policy.maxBytes??524288))) deny('BODY_TOO_LARGE',413);
   if (new URL(request.url).search.length>2048) deny('QUERY_TOO_LARGE',414);
@@ -69,4 +71,19 @@ export async function readBoundedJson(request: Request, maxBytes=524288): Promis
 /** Credentialed CORS is deliberately disabled, including sibling tenant subdomains. */
 export function rejectCredentialedPreflight(): Response {
   return new Response(null,{status:403,headers:{'Cache-Control':'no-store','Vary':'Origin','Access-Control-Allow-Origin':'null'}});
+}
+
+/** Bounded streamed binary reader, after same-origin session + CSRF + byte MIME checks.
+ * No attacker-declared Content-Length is trusted for the final byte count. */
+export async function readBoundedBinary(request:Request,maxBytes=2097152):Promise<Uint8Array>{
+  if(!Number.isSafeInteger(maxBytes)||maxBytes<1||maxBytes>2097152)deny('BAD_REQUEST',400);
+  if(!request.body)deny('BAD_REQUEST',400);
+  const reader=request.body.getReader(),chunks:Uint8Array[]=[];let total=0;
+  try{while(true){const {done,value}=await reader.read();if(done)break;
+    total+=value.byteLength;if(total>maxBytes){await reader.cancel().catch(()=>{});deny('BODY_TOO_LARGE',413);}
+    chunks.push(value);}}
+  finally{reader.releaseLock();}
+  const data=new Uint8Array(total);let start=0;
+  for(const chunk of chunks){data.set(chunk,start);start+=chunk.byteLength;}
+  return data;
 }
