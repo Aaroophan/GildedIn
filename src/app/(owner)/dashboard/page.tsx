@@ -23,15 +23,15 @@ export default async function Dashboard(){
       <TechnicalFrame as="section" className="gi-owner-card"><h2>Limits & services</h2>
         <p>{quota.blocksLimit} authored blocks, {quota.itemsPerCollection} items per collection, {Math.round(quota.publishedReleaseBytes/1024)} KiB per released document.</p>
         <p>{quota.mediaFilesUsed??0} of {quota.mediaFilesLimit} original files; {Math.round((quota.mediaUsedBytes??0)/1024)} KiB used of {Math.round(quota.mediaBytesLimit/1024/1024)} MiB allowed.</p>
-        <p>Global storage capacity, inbox, analytics, publishing and AI availability must be verified separately.</p>
+        <p>Global storage capacity, inbox, analytics and AI availability must be verified separately. Publication still requires transactional database and delivery acceptance.</p>
       </TechnicalFrame>
     </div>
     <section className="gi-owner-panel"><h2>Next steps</h2><div className="gi-owner-actions">
       {status.canEdit?<a className="gi-button gi-button-secondary" href={`/dashboard/portfolios/${portfolio.portfolioId}/editor`}>Review and edit content</a>:null}
       <a className="gi-button gi-button-secondary" href="/dashboard/portfolio">Visibility & URLs</a>
       <a className="gi-button gi-button-secondary" href={`/dashboard/preview?portfolioId=${portfolio.portfolioId}`}>Protected draft preview</a>
-      <a className="gi-button gi-button-secondary" href="/dashboard/tools/publishing">Publication status</a>
+      <a className="gi-button gi-button-secondary" href="/dashboard/tools/publishing">Review & publish</a>
       <a className="gi-button gi-button-secondary" href="/dashboard/account">Sign-in security</a>
-    </div><p className="gi-small-copy">Published releases are still unavailable. Protected preview shows only a server-acknowledged owner draft, never a public release.</p></section>
+    </div><p className="gi-small-copy">Protected draft preview shows only a server-acknowledged owner draft. Publication requires explicit validation and confirmation; an activated release may still be propagating.</p></section>
   </main>;
 }

@@ -24,6 +24,7 @@ export interface PortfolioRecord {
   portfolioId:PortfolioId; ownerAccountId:AccountId; slug:string; displayHandle:string;
   status:PortfolioStatus; visibility:'public'|'unlisted'; activeReleaseId:ReleaseId|null;
   publishSequence:number; securityVersion:number; lastActivatedOperationId?:OperationId;
+  releaseMaintenanceVersion?:number;
   aiAccess:{enabled:boolean; revocationVersion:number; deniedSourceIds:string[]; disabledAt?:UTC};
   publicStatisticsEnabled:boolean; quotaSummary:{originalFileCount:number;usedBytes:number;reservedBytes:number};
   creationIdempotencyHash?:string; creationRequestFingerprint?:string;
@@ -37,7 +38,7 @@ export interface SlugClaimRecord {
 /** Draft is ONE bounded document. No activeReleaseId or other control-plane fields. */
 export interface DraftRecord {
   portfolioId:PortfolioId; revision:number; schemaVersion:1; rendererVersion:string;
-  draftMutationId?:string; draftMutationFingerprint?:string;
+  publicationFence?:number; draftMutationId?:string; draftMutationFingerprint?:string;
   /** Last 16 acknowledged mutation IDs; metadata only, never stored request bodies. */
   draftMutationLedger?:{clientMutationId:string;fingerprint:string;revision:number}[];
   profile:Record<string,unknown>; sections:unknown[]; collectionDefinitions:unknown[];
@@ -78,7 +79,7 @@ export interface MediaRecord {
   variants:{kind:string;objectKey:string;bytes:number;sha256:string}[];
   createdAt:UTC; verifiedAt?:UTC; publishedAt?:UTC;
   deleteRequestedAt?:UTC; rejectionCode?:string; schemaVersion:1;
-  altText?:string;decorative?:boolean;cropPreset?:'none'|'square'|'wide'|'portrait';
+  publicationFence?:number;altText?:string;decorative?:boolean;cropPreset?:'none'|'square'|'wide'|'portrait';
   focal?:{x:number;y:number};privacyErasedAt?:UTC;quotaReleasedAt?:UTC;
   /** Tombstone-side compatibility marker; immutable release documents are never rewritten. */
   privacyErasureImpact?:{releaseIds:ReleaseId[];draftReferenced:boolean};

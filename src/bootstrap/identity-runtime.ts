@@ -10,6 +10,7 @@ import {MongoAuthRepository} from '../infrastructure/mongodb/auth-repository.ts'
 import {MongoTenancyRepository} from '../infrastructure/mongodb/tenancy-repository.ts';
 import {MongoContentRepository} from '../infrastructure/mongodb/content-repository.ts';
 import {MongoMediaWorkspace} from '../infrastructure/mongodb/media-workspace.ts';
+import {MongoPublicationWorkspace} from '../infrastructure/mongodb/publication-workspace.ts';
 import {LocalPrivateObjectStore} from '../infrastructure/media/private-store.ts';
 import {RestrictiveMediaProcessor} from '../infrastructure/media/processor.ts';
 import {resolve} from 'node:path';
@@ -76,4 +77,17 @@ export async function requireMediaWorkspace():Promise<MongoMediaWorkspace>{
   return new MongoMediaWorkspace(runtime.db,
     new LocalPrivateObjectStore(resolve(process.cwd(),'.gildedin-local-media')),
     new RestrictiveMediaProcessor(),runtime.transactions);
+}
+
+/** An injected Next revalidation call is a hint, not a CDN propagation proof. */
+export async function requirePublicationWorkspace():Promise<MongoPublicationWorkspace>{
+  const env=loadServerEnvironment();
+  if(!env.AUTH_SECRET)throw new ConfigurationDenied('publication-requires-auth-secret');
+  const runtime=await loadRuntime();
+  return new MongoPublicationWorkspace(runtime.db,runtime.transactions,env.AUTH_SECRET,
+    env.APP_CANONICAL_ORIGIN,{revalidate:async paths=>{
+      const {revalidatePath}=await import('next/cache');
+      for(const path of [...new Set(paths)].slice(0,60))revalidatePath(path);
+      return {verified:false}; // CDN edge, wildcard DNS and external caches remain unproven.
+    }});
 }

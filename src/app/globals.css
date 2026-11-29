@@ -522,3 +522,19 @@ img,svg,video{max-width:100%}
 .gi-media-layout progress{width:100%;height:12px;accent-color:var(--gi-focus)}
 @media(max-width:800px){.gi-media-layout{grid-template-columns:1fr}.gi-media-card{grid-template-columns:1fr}}
 @media(max-width:440px){.gi-media-card{padding:.7rem}.gi-media-actions>*{flex:1 1 auto}}
+/* Issue 13: private owner publication lifecycle with accessible blockers and confirmations. */
+.gi-publications{display:grid;gap:1.25rem;margin-top:1.25rem}
+.gi-publications .gi-owner-panel{min-width:0}
+.gi-publication-buttons{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+.gi-publication-report{padding:1rem;margin-top:1rem;background:var(--gi-surface-raised,var(--gi-surface));border:1px solid var(--gi-border)}
+.gi-publication-report ul{padding-inline-start:1.6rem;display:grid;gap:.7rem}
+.gi-publication-report li span{display:block;color:var(--gi-text-secondary)}
+.gi-publication-confirm,.gi-publication-restore{display:grid;gap:1rem;margin-top:1rem;border-top:1px solid var(--gi-border);padding-top:1rem}
+.gi-publication-confirm label{display:flex;gap:.75rem;align-items:flex-start;line-height:1.5}
+.gi-publication-confirm input{min-width:1.1rem;min-height:1.1rem;accent-color:var(--gi-accent)}
+.gi-publication-history{display:grid;gap:.9rem;padding-inline-start:1.5rem}
+.gi-publication-history>li{padding:1rem;border:1px solid var(--gi-border);overflow-wrap:anywhere}
+.gi-publication-history p{color:var(--gi-text-secondary);margin:.4rem 0}
+.gi-publication-restore input{display:block;max-width:26rem;width:100%;padding:.75rem;color:var(--gi-text-primary);background:var(--gi-surface);border:1px solid var(--gi-border);border-radius:4px;margin-top:.4rem}
+.gi-publications .gi-button{min-height:44px}
+@media(max-width:600px){.gi-publication-buttons{display:grid}.gi-publication-buttons>*{width:100%}}

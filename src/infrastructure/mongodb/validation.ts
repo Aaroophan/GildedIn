@@ -50,13 +50,13 @@ export function parseAccountRecord(raw:unknown):AccountRecord{
 }
 export function parsePortfolioRecord(raw:unknown):PortfolioRecord{
   try{const r=obj(raw,['portfolioId','ownerAccountId','slug','displayHandle','status','visibility','activeReleaseId',
-    'publishSequence','securityVersion','lastActivatedOperationId','aiAccess','publicStatisticsEnabled',
+    'publishSequence','securityVersion','lastActivatedOperationId','releaseMaintenanceVersion','aiAccess','publicStatisticsEnabled',
     'quotaSummary','creationIdempotencyHash','creationRequestFingerprint','lastRenameRequestHash','lastRenameTargetSlug','createdAt','updatedAt','schemaVersion']);version(r);
     ids.portfolio(r.portfolioId);ids.account(r.ownerAccountId);
     if(parseCanonicalSlug(r.slug)!==r.slug)throw new Error();text(r.displayHandle,100);
     en(r.status,['onboarding','active','owner_disabled','suspended','deleting']);en(r.visibility,['public','unlisted']);
     if(r.activeReleaseId!==null)ids.release(r.activeReleaseId);
-    integer(r.publishSequence);integer(r.securityVersion);
+    integer(r.publishSequence);integer(r.securityVersion);if(r.releaseMaintenanceVersion!==undefined)integer(r.releaseMaintenanceVersion);
     if(r.lastActivatedOperationId!==undefined)ids.operation(r.lastActivatedOperationId);
     const ai=obj(r.aiAccess,['enabled','revocationVersion','deniedSourceIds','disabledAt']);
     bool(ai.enabled);integer(ai.revocationVersion);
@@ -75,9 +75,9 @@ export function parsePortfolioRecord(raw:unknown):PortfolioRecord{
 }
 export function parseDraftRecord(raw:unknown):DraftRecord{
   try{const r=obj(raw,['portfolioId','revision','schemaVersion','rendererVersion','draftMutationId',
-    'draftMutationFingerprint','draftMutationLedger','profile','sections','collectionDefinitions','contentCollections','nodes',
+    'draftMutationFingerprint','draftMutationLedger','publicationFence','profile','sections','collectionDefinitions','contentCollections','nodes',
     'theme','navigation','seo','aiApprovals','mediaRefs','createdAt','updatedAt','updatedBy']);version(r);
-    ids.portfolio(r.portfolioId);ids.account(r.updatedBy);integer(r.revision);text(r.rendererVersion,40);
+    ids.portfolio(r.portfolioId);ids.account(r.updatedBy);integer(r.revision);if(r.publicationFence!==undefined)integer(r.publicationFence);text(r.rendererVersion,40);
     if(r.draftMutationId!==undefined)text(r.draftMutationId,96);
     if(r.draftMutationFingerprint!==undefined&&!/^[a-f0-9]{64}$/.test(String(r.draftMutationFingerprint)))throw new Error();
     if(r.draftMutationLedger!==undefined){
@@ -132,8 +132,8 @@ export function parseMediaRecord(raw:unknown):MediaRecord{
   try{const r=obj(raw,['mediaId','portfolioId','uploadedByAccountId','state','kind','declaredMimeType','originalNameDisplay',
     'verifiedMimeType','bytesOriginal','sha256','image','pdf','stagingKey','verifiedOriginalKey','variants',
     'createdAt','verifiedAt','publishedAt','deleteRequestedAt','rejectionCode','schemaVersion',
-    'altText','decorative','cropPreset','focal','privacyErasedAt','quotaReleasedAt','privacyErasureImpact']);version(r);
-    ids.media(r.mediaId);ids.portfolio(r.portfolioId);ids.account(r.uploadedByAccountId);
+    'publicationFence','altText','decorative','cropPreset','focal','privacyErasedAt','quotaReleasedAt','privacyErasureImpact']);version(r);
+    ids.media(r.mediaId);ids.portfolio(r.portfolioId);ids.account(r.uploadedByAccountId);if(r.publicationFence!==undefined)integer(r.publicationFence);
     en(r.state,['intent_issued','uploading','quarantined','processing','ready_private','ready_public','deletion_pending','deleted','rejected']);
     en(r.kind,['image','resume_pdf']);text(r.declaredMimeType,80);utc(r.createdAt);
     if(r.bytesOriginal!==undefined)integer(r.bytesOriginal,PRODUCT_LIMITS.pdfBytes);

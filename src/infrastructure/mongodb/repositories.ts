@@ -3,13 +3,14 @@
  */
 import {createHash} from 'node:crypto';
 import type {AccountId,PortfolioId,ReleaseId,MediaId,OperationId} from '../../shared/domain/identifiers.ts';
+import type {AuthenticatedActor} from '../../domain/identity/contracts.ts';
 import {parsePortfolioId,parseReleaseId,parseOperationId} from '../../shared/domain/identifiers.ts';
 import {canonicalJson,PRODUCT_LIMITS} from '../../shared/domain/limits.ts';
 import {assertSafeJsonValue,parseUtcTimestamp} from '../../shared/domain/validation.ts';
 import type {VerifiedActor,VerifiedPublicPortfolio,PublicReadDecision,SaveDraftResult,ActivateResult,
   TenantRepositories,PublicReleaseReader,PublicationRepository,PrivacyRepositories} from '../../domain/persistence/ports.ts';
 import type {PortfolioRecord,DraftRecord,ReleaseRecord,MediaRecord,PublishOperationRecord,
-  ModerationPolicyRecord,ContactMessageRecord,AnalyticsDailyRecord} from '../../domain/persistence/models.ts';
+  ModerationPolicyRecord,ContactMessageRecord,AnalyticsDailyRecord,AIContextRecord} from '../../domain/persistence/models.ts';
 import {isMongoDuplicateKey,PersistenceConflict,PersistenceUnavailable} from './driver.ts';
 import type {MongoDatabase} from './driver.ts';
 import {parsePortfolioRecord,parseDraftRecord,parseReleaseRecord,parseMediaRecord,
@@ -165,10 +166,155 @@ export class MongoPublicationRepository implements PublicationRepository {
       portfolioId:id,ownerAccountId:owner,idempotencyKeyHash:keyHash});
     return raw?parsePublishOperationRecord(raw):null;
   }
+  /** Status/read/leases are private and require a server-verified actor; the web adapter also
+   * checks the current authenticated session before calling any of these methods. */
+  async byId(actor:VerifiedActor,id:PortfolioId,operationId:OperationId):Promise<PublishOperationRecord|null>{
+    const owner=verified(actor);parseOperationId(operationId);
+    if(!await this.owned(actor,id))return null;
+    const row=await this.db.collection<PublishOperationRecord>('publishOperations').findOne({
+      portfolioId:id,ownerAccountId:owner,operationId});
+    return row?parsePublishOperationRecord(row):null;
+  }
+  /** Conditional, expiring, monotonically fenced lease: two serverless instances cannot both own
+   * an active attempt. A stale owner cannot advance a stage or activate its release. */
+  async claim(actor:VerifiedActor,id:PortfolioId,operationId:OperationId,ownerTag:string):Promise<
+    {kind:'claimed';operation:PublishOperationRecord}|{kind:'busy'|'closed'|'missing';operation?:PublishOperationRecord}>{
+    if(!/^[a-zA-Z0-9_-]{8,80}$/.test(ownerTag))throw new PersistenceConflict();
+    const old=await this.byId(actor,id,operationId);
+    if(!old)return {kind:'missing'};
+    if(['completed','failed_terminal','activated','propagation_pending'].includes(old.stage))
+      return {kind:'closed',operation:old};
+    if(old.lease&&Date.parse(old.lease.until)>this.now().getTime())return {kind:'busy',operation:old};
+    const until=new Date(this.now().getTime()+30000).toISOString();
+    const updated=await this.db.collection<PublishOperationRecord>('publishOperations').findOneAndUpdate({
+      operationId,portfolioId:id,ownerAccountId:actor.accountId,stage:old.stage,attemptCount:old.attemptCount},
+      {$set:{stage:'validating',lease:{owner:ownerTag,until,fencingToken:old.attemptCount+1},
+        updatedAt:this.now().toISOString()},$inc:{attemptCount:1}}, {returnDocument:'after'});
+    return updated?{kind:'claimed',operation:parsePublishOperationRecord(updated)}:
+      {kind:'busy',operation:await this.byId(actor,id,operationId)??old};
+  }
+  async advance(actor:VerifiedActor,id:PortfolioId,operationId:OperationId,
+    ownerTag:string,token:number,stage:PublishOperationRecord['stage'],details:Partial<Pick<PublishOperationRecord,
+    'errorCode'|'preparedReleaseId'|'activatedReleaseId'|'finishedAt'>>={}):Promise<PublishOperationRecord>{
+    verified(actor);
+    const releaseStage = ['failed_retryable','failed_terminal','propagation_pending','completed'].includes(stage);
+    const updated=await this.db.collection<PublishOperationRecord>('publishOperations').findOneAndUpdate({
+      operationId,portfolioId:id,ownerAccountId:actor.accountId,'lease.owner':ownerTag,
+      'lease.fencingToken':token},
+      {$set:{stage,updatedAt:this.now().toISOString(),...details,
+        ...(releaseStage?{lease:{owner:ownerTag,until:this.now().toISOString(),fencingToken:token}}:{})}},
+      {returnDocument:'after'});
+    if(!updated)throw new PersistenceConflict();
+    return parsePublishOperationRecord(updated);
+  }
+  /** After pointer success status updates are journal repair, not a second publication. */
+  async repairActivated(actor:VerifiedActor,id:PortfolioId,operationId:OperationId,releaseId:ReleaseId):Promise<PublishOperationRecord|null>{
+    const p=await this.owned(actor,id);if(!p||p.activeReleaseId!==releaseId||p.lastActivatedOperationId!==operationId)return null;
+    const row=await this.byId(actor,id,operationId);
+    if(!row)return null;
+    if(row.stage==='completed'||row.stage==='propagation_pending')return row;
+    const changed=await this.db.collection<PublishOperationRecord>('publishOperations').findOneAndUpdate({
+      operationId,portfolioId:id,ownerAccountId:actor.accountId},
+      {$set:{stage:'propagation_pending',activatedReleaseId:releaseId,updatedAt:this.now().toISOString()}},
+      {returnDocument:'after'});
+    return changed?parsePublishOperationRecord(changed):null;
+  }
+  async successfulReleases(actor:VerifiedActor,id:PortfolioId,limit=3):Promise<ReleaseRecord[]>{
+    const p=await this.owned(actor,id);if(!p)return [];
+    if(!Number.isSafeInteger(limit)||limit<1||limit>3)throw new PersistenceConflict();
+    const rows=await this.db.collection<ReleaseRecord>('releases').find({portfolioId:id,
+      sequence:{$lte:p.publishSequence}}).sort({sequence:-1}).limit(limit).toArray();
+    return rows.map(parseReleaseRecord);
+  }
+  async release(actor:VerifiedActor,id:PortfolioId,releaseId:ReleaseId):Promise<ReleaseRecord|null>{
+    parseReleaseId(releaseId);
+    if(!(await this.successfulReleases(actor,id)).some(r=>r.releaseId===releaseId))return null;
+    const row=await this.db.collection<ReleaseRecord>('releases').findOne({portfolioId:id,releaseId});
+    return row?parseReleaseRecord(row):null;
+  }
+  /** Idempotent, conservative cleanup. No prepared record is counted as retained success;
+   * never prune while an operation or restore may still refer to the record. */
+  async prune(actor:VerifiedActor,id:PortfolioId,transactions:{execute<T>(fn:(session:unknown)=>Promise<T>):Promise<T>}):Promise<number>{
+    verified(actor);
+    return transactions.execute(async(session)=>{
+      const p=await this.owned(actor,id);if(!p||!p.activeReleaseId)return 0;
+      const all=await this.db.collection<ReleaseRecord>('releases').find({portfolioId:id,
+        sequence:{$lte:p.publishSequence}}).sort({sequence:-1}).limit(100).toArray();
+      const confirmed=all.map(parseReleaseRecord);
+      const retained=confirmed.slice(0,PRODUCT_LIMITS.publishedReleasesRetained);
+      if(!retained.some(r=>r.releaseId===p.activeReleaseId))throw new PersistenceUnavailable();
+      const activeOps=await this.db.collection<PublishOperationRecord>('publishOperations').find({portfolioId:id,
+        stage:{$in:['received','validating','preparing','prepared','activating','failed_retryable']}})
+        .sort({updatedAt:-1}).limit(101).toArray();
+      if(activeOps.length>100||activeOps.length)return 0;
+      // Serialize with restore: both write the same portfolio maintenance fence in a transaction.
+      const lock=await this.db.collection<PortfolioRecord>('portfolios').findOneAndUpdate({
+        portfolioId:id,ownerAccountId:actor.accountId,publishSequence:p.publishSequence,
+        activeReleaseId:p.activeReleaseId,releaseMaintenanceVersion:p.releaseMaintenanceVersion??0},
+        {$inc:{releaseMaintenanceVersion:1}}, {session,returnDocument:'after'});
+      // Compatibility: older records did not have the optional maintenance field.
+      if(!lock){const legacy=await this.db.collection<PortfolioRecord>('portfolios').findOneAndUpdate({
+        portfolioId:id,ownerAccountId:actor.accountId,publishSequence:p.publishSequence,
+        activeReleaseId:p.activeReleaseId,releaseMaintenanceVersion:{$exists:false}},
+        {$set:{releaseMaintenanceVersion:1}}, {session,returnDocument:'after'});
+        if(!legacy)throw new PersistenceConflict();}
+      let deleted=0;
+      for(const release of confirmed.slice(PRODUCT_LIMITS.publishedReleasesRetained)){
+        if(release.releaseId===p.activeReleaseId)throw new PersistenceUnavailable();
+        const result=await this.db.collection<ReleaseRecord>('releases').deleteOne({portfolioId:id,
+          releaseId:release.releaseId,sequence:release.sequence}, {session});deleted+=result.deletedCount;
+      }
+      return deleted;
+    });
+  }
+  /** Reclaim only failed-terminal, NEVER-activated prepared records. A failed attempt can
+   * otherwise hold the unique (portfolio,sequence) slot forever. The pointer and maintenance
+   * fence share one transaction, so restore/activation cannot race this cleanup. */
+  async cleanupTerminalPrepared(actor:VerifiedActor,id:PortfolioId,
+    transactions:{execute<T>(fn:(session:unknown)=>Promise<T>):Promise<T>}):Promise<number>{
+    verified(actor);
+    return transactions.execute(async(session)=>{
+      const pRaw=await this.db.collection<PortfolioRecord>('portfolios').findOne({portfolioId:id,
+        ownerAccountId:actor.accountId,status:{$in:['active','onboarding']}},{session});
+      if(!pRaw)return 0;
+      const p=parsePortfolioRecord(pRaw);
+      const failed=await this.db.collection<PublishOperationRecord>('publishOperations').find({
+        portfolioId:id,ownerAccountId:actor.accountId,stage:'failed_terminal'}, {session})
+        .sort({attemptedAt:-1}).limit(30).toArray();
+      const disposable:ReleaseRecord[]=[];
+      for(const row of failed){
+        const op=parsePublishOperationRecord(row);
+        if(!op.preparedReleaseId||op.preparedReleaseId===p.activeReleaseId||op.activatedReleaseId)continue;
+        const prepared=await this.db.collection<ReleaseRecord>('releases').findOne({
+          portfolioId:id,releaseId:op.preparedReleaseId,publicationOperationId:op.operationId},{session});
+        if(prepared)disposable.push(parseReleaseRecord(prepared));
+      }
+      if(!disposable.length)return 0;
+      const common={portfolioId:id,ownerAccountId:actor.accountId,publishSequence:p.publishSequence,
+        activeReleaseId:p.activeReleaseId};
+      const locked=await this.db.collection<PortfolioRecord>('portfolios').findOneAndUpdate({
+        ...common,releaseMaintenanceVersion:p.releaseMaintenanceVersion??0},
+        {$inc:{releaseMaintenanceVersion:1}},{session,returnDocument:'after'});
+      if(!locked){const legacy=await this.db.collection<PortfolioRecord>('portfolios').findOneAndUpdate({
+        ...common,releaseMaintenanceVersion:{$exists:false}},{$set:{releaseMaintenanceVersion:1}},
+        {session,returnDocument:'after'});
+        if(!legacy)throw new PersistenceConflict();}
+      let removed=0;
+      for(const row of disposable){
+        // Recheck active pointer in the same transaction after locking the control record.
+        if(row.releaseId===p.activeReleaseId||row.sequence>p.publishSequence+1)continue;
+        const result=await this.db.collection<ReleaseRecord>('releases').deleteOne({portfolioId:id,
+          releaseId:row.releaseId,publicationOperationId:row.publicationOperationId,
+          sequence:row.sequence},{session});
+        removed+=result.deletedCount;
+      }
+      return removed;
+    });
+  }
   async insertPrepared(actor:VerifiedActor,release:ReleaseRecord):Promise<{kind:'created'|'existing'|'conflict';release?:ReleaseRecord}>{
     verified(actor);const safe=parseReleaseRecord(release);
     const portfolio=await this.owned(actor,safe.portfolioId);
-    if(!portfolio||portfolio.status!=='active'||safe.sequence!==portfolio.publishSequence+1)
+    if(!portfolio||!['active','onboarding'].includes(portfolio.status)||safe.sequence!==portfolio.publishSequence+1)
       return {kind:'conflict'};
     const operation=await this.db.collection<PublishOperationRecord>('publishOperations').findOne({
       portfolioId:safe.portfolioId,ownerAccountId:actor.accountId,operationId:safe.publicationOperationId,
@@ -195,47 +341,102 @@ export class MongoPublicationRepository implements PublicationRepository {
     return {kind:'conflict'}; // Prepared sequence occupied by another op: conservative blocking, never leak.
   }
   async activate(actor:VerifiedActor,p:{portfolioId:PortfolioId;operationId:OperationId;releaseId:ReleaseId;
-    expectedActiveReleaseId:ReleaseId|null;expectedSecurityVersion:number;expectedPublishSequence:number}):Promise<ActivateResult>{
+    expectedActiveReleaseId:ReleaseId|null;expectedSecurityVersion:number;expectedPublishSequence:number;
+    expectedDraftRevision?:number;leaseOwner?:string;fencingToken?:number;authenticatedActor?:AuthenticatedActor},session?:unknown):Promise<ActivateResult>{
     const owner=verified(actor);parseOperationId(p.operationId);parseReleaseId(p.releaseId);
-    const portfolio=await this.owned(actor,p.portfolioId);if(!portfolio)return {kind:'not_found'};
+    const portfolio=session?await this.db.collection<PortfolioRecord>('portfolios').findOne({
+      portfolioId:p.portfolioId,ownerAccountId:owner},{session}):await this.owned(actor,p.portfolioId);
+    if(!portfolio)return {kind:'not_found'};
+    parsePortfolioRecord(portfolio);
     // Lost response after CAS: authoritative pointer/marker wins, never re-activate or duplicate release.
     if(portfolio.activeReleaseId===p.releaseId&&portfolio.lastActivatedOperationId===p.operationId)
       return {kind:'already_activated',portfolio};
-    if(portfolio.status!=='active'||portfolio.publishSequence!==p.expectedPublishSequence||
+    if(!['active','onboarding'].includes(portfolio.status)||portfolio.publishSequence!==p.expectedPublishSequence||
       portfolio.securityVersion!==p.expectedSecurityVersion||portfolio.activeReleaseId!==p.expectedActiveReleaseId)
       return {kind:'conflict'};
     const operationRaw=await this.db.collection<PublishOperationRecord>('publishOperations').findOne({
-      operationId:p.operationId,portfolioId:p.portfolioId,ownerAccountId:owner});
+      operationId:p.operationId,portfolioId:p.portfolioId,ownerAccountId:owner},session?{session}:undefined);
     if(!operationRaw)return {kind:'not_ready'};
     const operation=parsePublishOperationRecord(operationRaw);
     if(!['prepared','activating'].includes(operation.stage)||operation.preparedReleaseId!==p.releaseId||
-      operation.expectedPreviousReleaseId!==p.expectedActiveReleaseId)return {kind:'not_ready'};
+      operation.expectedPreviousReleaseId!==p.expectedActiveReleaseId||
+      (p.leaseOwner!==undefined&&(operation.lease?.owner!==p.leaseOwner||
+       operation.lease?.fencingToken!==p.fencingToken)))return {kind:'not_ready'};
     const releaseRaw=await this.db.collection<ReleaseRecord>('releases').findOne({
       portfolioId:p.portfolioId,releaseId:p.releaseId,publicationOperationId:p.operationId,
-      sequence:p.expectedPublishSequence+1});
+      sequence:p.expectedPublishSequence+1},session?{session}:undefined);
     if(!releaseRaw)return {kind:'not_ready'};
-    parseReleaseRecord(releaseRaw); // reject invalid hash/unsupported serializer/version
+    const validRelease=parseReleaseRecord(releaseRaw); // reject invalid hash/unsupported serializer/version
+    // The draft/media write fences, pointer write, and audit insert share ONE official transaction.
+    // A concurrent autosave or privacy erase now creates a Mongo write conflict instead of a
+    // TOCTOU window between revision/media validation and publication activation.
+    if(session){
+      if(p.expectedDraftRevision===undefined||!p.authenticatedActor||
+        p.authenticatedActor.accountId!==actor.accountId||
+        !Number.isSafeInteger(p.expectedDraftRevision)||p.expectedDraftRevision!==validRelease.createdFromDraftRevision)
+        return {kind:'not_ready'};
+      const auth=p.authenticatedActor,now=this.now();
+      const account=await this.db.collection<import('../../domain/persistence/models.ts').AccountRecord>('accounts').findOne({
+        accountId:auth.accountId,securityVersion:auth.securityVersion,status:'active'},{session});
+      const activeSession=await this.db.collection<import('../../domain/persistence/models.ts').SessionRecord>('sessions').findOne({
+        sessionId:auth.sessionId,sessionLookupId:auth.sessionLookupId,accountId:auth.accountId,
+        securityVersion:auth.securityVersion,revokedAt:{$exists:false},expiresAt:{$gt:now},
+        idleExpiresAt:{$gt:now},absoluteExpiresAt:{$gt:now}},{session});
+      if(!account||!activeSession)return {kind:'conflict'};
+      const draft=await this.db.collection<DraftRecord>('drafts').findOne({portfolioId:p.portfolioId,
+        revision:p.expectedDraftRevision},{session});
+      if(!draft)return {kind:'conflict'};
+      parseDraftRecord(draft);
+      const touched=await this.db.collection<DraftRecord>('drafts').updateOne({portfolioId:p.portfolioId,
+        revision:p.expectedDraftRevision},{$inc:{publicationFence:1}},{session});
+      if(touched.matchedCount!==1)throw new PersistenceConflict();
+      for(const mediaId of validRelease.mediaRefs){
+        const row=await this.db.collection<MediaRecord>('mediaAssets').findOne({portfolioId:p.portfolioId,
+          mediaId,uploadedByAccountId:owner,state:'ready_public',privacyErasedAt:{$exists:false}},{session});
+        if(!row||parseMediaRecord(row).state!=='ready_public')return {kind:'conflict'};
+        const touchedMedia=await this.db.collection<MediaRecord>('mediaAssets').updateOne({portfolioId:p.portfolioId,
+          mediaId,uploadedByAccountId:owner,state:'ready_public',privacyErasedAt:{$exists:false}},
+          {$inc:{publicationFence:1}},{session});
+        if(touchedMedia.matchedCount!==1)throw new PersistenceConflict();
+      }
+    }
     try{
       const moderations=await this.db.collection<ModerationPolicyRecord>('moderationPolicies').find({
-        portfolioId:p.portfolioId,active:true}).sort({issuedAt:-1}).limit(101).toArray();
+        portfolioId:p.portfolioId,active:true},session?{session}:undefined).sort({issuedAt:-1}).limit(101).toArray();
       if(moderations.length>100)return {kind:'unavailable'};
       for(const m of moderations){const policy=parseModerationPolicyRecord(m);
         if(!policy.expiresAt||policy.expiresAt>this.now())return {kind:'conflict'};}
     }catch{return {kind:'unavailable'};}
     const raw=await this.db.collection<PortfolioRecord>('portfolios').findOneAndUpdate({
-      portfolioId:p.portfolioId,ownerAccountId:owner,status:'active',
+      portfolioId:p.portfolioId,ownerAccountId:owner,status:portfolio.status,
       activeReleaseId:p.expectedActiveReleaseId,securityVersion:p.expectedSecurityVersion,
       publishSequence:p.expectedPublishSequence},
-      {$set:{activeReleaseId:p.releaseId,lastActivatedOperationId:p.operationId,updatedAt:this.now().toISOString()},
-       $inc:{publishSequence:1}}, {returnDocument:'after'});
+      {$set:{activeReleaseId:p.releaseId,lastActivatedOperationId:p.operationId,status:'active',updatedAt:this.now().toISOString()},
+       $inc:{publishSequence:1}}, {...(session?{session}:{}),returnDocument:'after'});
     if(!raw){const current=await this.owned(actor,p.portfolioId);
       if(current?.activeReleaseId===p.releaseId&&current.lastActivatedOperationId===p.operationId)
         return {kind:'already_activated',portfolio:current};
       return {kind:'conflict'};}
+    // Stale AI knowledge is invalidated in the SAME transaction as the pointer. AI generation
+    // is optional and not enabled here; no old ready context may remain eligible for a new
+    // active release. The future Issue 16 reader still rechecks active release and approval.
+    if(session){
+      const old=await this.db.collection<AIContextRecord>('aiContexts').find({portfolioId:p.portfolioId,
+        status:'ready'},{session}).sort({createdAt:-1}).limit(101).toArray();
+      if(old.length>100)throw new PersistenceUnavailable();
+      for(const context of old){
+        if(context.releaseId===p.releaseId)continue;
+        const changed=await this.db.collection<AIContextRecord>('aiContexts').updateOne({
+          portfolioId:p.portfolioId,contextId:context.contextId,releaseId:context.releaseId,status:'ready'},
+          {$set:{status:'invalidated'}},{session});
+        if(changed.matchedCount!==1)throw new PersistenceConflict();
+      }
+    }
     // Operation status update is a recoverable journal side effect. NEVER roll back the pointer if it fails.
     try{await this.db.collection<PublishOperationRecord>('publishOperations').updateOne({
       operationId:p.operationId,portfolioId:p.portfolioId,ownerAccountId:owner},
-      {$set:{stage:'activated',activatedReleaseId:p.releaseId,updatedAt:this.now().toISOString()}});}catch{}
+      {$set:{stage:'activated',activatedReleaseId:p.releaseId,updatedAt:this.now().toISOString()}},
+      session?{session}:undefined);}catch(e){if(session)throw e;}
     return {kind:'activated',portfolio:parsePortfolioRecord(raw)};
   }
 }

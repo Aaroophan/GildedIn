@@ -1,3 +1,17 @@
+# GildedIn — Issue 13 source implementation
+
+This ZIP contains the **complete updated source through Issues 1–13**, all twelve original normative specifications and the unchanged `13-implementation-plan.md` under `docs/specifications/`. **Production status: NO-GO**; this is a local source implementation with synthetic evidence, not evidence of an operational hosted SaaS.
+
+## New in Issue 13 — immutable release lifecycle
+
+An authenticated owner can open `/dashboard/tools/publishing`, run **authoritative publication checks** on a server-saved draft, review blockers and the exact **102,400 UTF-8 byte** limit, and deliberately confirm a new immutable release. A hashed idempotency key and conditional Mongo transaction prevent double activation or loss-of-acknowledgment confusion. Active release pointers, scoped media readiness and restricted security audits are checked together; the owner sees **propagation pending** until independently verified, not premature “Completed”. Recheck never publishes twice. Three most recent successful releases are retained, with a protected historical review and **restore-as-private-draft** that must be separately republished. An older ready AI context is invalidated on a new activation, but Gilden remains unavailable until Issue 16. Public PDF approval remains disabled pending a reviewed scanner.
+
+Run the offline implementation checks with `npm run verify:issue13:offline`. The last recorded run passed **478/478 synthetic and regression tests** plus requirements/security/static checks and isolated domain/persistence TypeScript; the five isolated TypeScript projects passed using preinstalled Node type definitions, and source syntax passed. Real Next.js/Auth.js install/build, MongoDB transaction semantics, CDN propagation, provider privacy/zero-spend, browser behavior, actual public SSR (Issue 14) and full accessibility remain **BLOCKED / NOT RUN**. No deployment or paid service is authorized. See [Issue 13 setup](engineering/issue-13-setup.md), [publication contracts](engineering/publishing/contracts.md), [verification report](engineering/evidence/issue-13-report.md) and [sub-issue ledger](engineering/evidence/issue-13-status.json).
+
+The ZIP excludes private `.env`, personal/prototype media, local private-object storage, package caches, `node_modules` and build products. Earlier Issue 12 and older documentation below describes the historical state; this section supersedes its statements about publication being unavailable.
+
+---
+
 # GildedIn — Issue 12 source implementation
 
 This ZIP contains the **complete project through Issues 1–12**, all **12 unchanged normative specifications** and the byte-identical `13-implementation-plan.md`. **Production: NO-GO.** Issue 12 adds owner-scoped media upload intents, server-verified private byte staging, Sharp-normalized metadata-stripped raster images, private PDF screening/download, a single global and portfolio quota ledger, idempotent finalization/cancellation, an owner media library with accessible alt/crop/focal controls, draft bindings and **release-reference-aware ordinary deletion**. Privacy erasure requires recent authentication, records a minimal audit and immediately denies served media while physical cleanup is reconciled. Public image media access requires the current active release and live visibility policy, not a guessed media ID. No upload automatically publishes or makes content AI-visible.

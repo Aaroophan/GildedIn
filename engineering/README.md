@@ -1,3 +1,9 @@
+# GildedIn engineering — Issue 13
+
+**Current milestone:** validated immutable publication, owner operation status, safe cache recheck and three-release restoration. Start with [Issue 13 setup](issue-13-setup.md), [publishing contracts](publishing/contracts.md), [local evidence](evidence/issue-13-report.md), [per-sub-issue ledger](evidence/issue-13-status.json). The owner dashboard publishes **only after explicit server validation and approval**, and restored history remains private until republished. Propagation **pending** is not a cache confirmation. Real MongoDB/browser/CDN/provider gates are **BLOCKED**; **PRODUCTION NO-GO**. The twelve specifications and the plan are preserved unchanged. Historical Issue 12 text follows.
+
+---
+
 # GildedIn engineering navigation — Issue 12
 
 **Current milestone: secure private media ingestion, quotas and lifecycle.** Start with [Issue 12 setup](issue-12-setup.md), [media contracts](media/contracts.md), [storage provider due diligence](media/provider-due-diligence.md), [verification evidence](evidence/issue-12-report.md) and the [12.1–12.10 completion ledger](evidence/issue-12-status.json).

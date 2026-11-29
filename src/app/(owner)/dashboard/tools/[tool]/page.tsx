@@ -1,6 +1,7 @@
 import {notFound,redirect} from 'next/navigation';
 import {requireOwnerPage} from '@/server/owner/context.ts';
 import {OWNER_TOOLS} from '@/ui/owner/shell.tsx';
+import PublicationManager from '@/ui/owner/publication-manager.tsx';
 export const dynamic='force-dynamic';
 const labels:Record<string,[string,string]>={
   sections:['Sections & collections','The visual section manager will arrive with the canvas editor. You can edit your initial Hero content now.'],
@@ -14,7 +15,12 @@ const labels:Record<string,[string,string]>={
 export default async function ToolPage({params}:{params:Promise<{tool:string}>}){
   const tool=(await params).tool;
   if(!OWNER_TOOLS.includes(tool))notFound();
-  const {portfolio}=await requireOwnerPage();if(!portfolio)redirect('/dashboard/onboarding');
+  const {account,portfolio}=await requireOwnerPage();if(!portfolio)redirect('/dashboard/onboarding');
+  if(tool==='publishing')return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">OWNER-ONLY / PUBLICATION</p>
+    <h1>Publications</h1><p>Validate, deliberately activate and restore immutable revisions. Draft changes never publish themselves.</p>
+    <PublicationManager portfolioId={portfolio.portfolioId} accountId={account.accountId}
+      initialDraftRevision={portfolio.draftRevision} initialActiveReleaseId={portfolio.activeReleaseId}
+      canonicalUrl={portfolio.canonicalUrl}/></main>;
   const [title,description]=labels[tool];
   return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">OWNER WORKSPACE</p><h1>{title}</h1>
     <div className="gi-owner-panel"><p>{description}</p><p>No unsaved or unpublished data is exposed on this page.</p>

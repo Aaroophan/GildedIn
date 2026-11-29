@@ -25,8 +25,10 @@ function matches(doc:Doc,filter:MongoFilter):boolean{
         else if(op==='$ne'&&eq(x,arg))return false;
         else if(op==='$gt'&&!(x instanceof Date&&arg instanceof Date?x>arg:(x as number)>(arg as number)))return false;
         else if(op==='$gte'&&!(x instanceof Date&&arg instanceof Date?x>=arg:(x as number)>=(arg as number)))return false;
+        else if(op==='$lte'&&!(x instanceof Date&&arg instanceof Date?x<=arg:(x as number)<=(arg as number)))return false;
+        else if(op==='$lt'&&!(x instanceof Date&&arg instanceof Date?x<arg:(x as number)<(arg as number)))return false;
         else if(op==='$exists'&&((x!==undefined)!==arg))return false;
-        else if(!['$in','$ne','$gt','$gte','$exists'].includes(op))throw new Error('FAKE_UNSUPPORTED_OPERATOR');
+        else if(!['$in','$ne','$gt','$gte','$lte','$lt','$exists'].includes(op))throw new Error('FAKE_UNSUPPORTED_OPERATOR');
       }
     }else if(!eq(x,test))return false;
   }
