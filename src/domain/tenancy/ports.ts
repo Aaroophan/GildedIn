@@ -5,7 +5,8 @@ import type {ReleaseRecord,PortfolioRecord} from '../persistence/models.ts';
 import type {PublicRoute} from './routing.ts';
 export type PublicRouteResult={kind:'allowed';portfolioId:PortfolioId;slug:CanonicalSlug;
   release:ReleaseRecord;route:PublicRoute;visibility:'public'|'unlisted';canonicalUrl:string;
-  navigationPath:string;robots:'index'|'noindex';securityVersion:number}|
+  navigationPath:string;robots:'index'|'noindex';securityVersion:number;
+  suppressedContentIds:readonly string[];suppressedRoutes:readonly string[];suppressedMediaIds:readonly string[];}|
   {kind:'redirect';location:string;status:308}|{kind:'not_found'|'unavailable'};
 export interface PublicDirectoryItem {portfolioId:PortfolioId;slug:CanonicalSlug;
   canonicalUrl:string;title:string;releaseId:string;}

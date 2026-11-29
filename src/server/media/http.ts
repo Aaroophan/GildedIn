@@ -6,6 +6,8 @@ import {MediaDenied,safeMediaResponseHeaders} from '../../domain/media/contracts
 import {parsePortfolioId,parseMediaId} from '../../shared/domain/identifiers.ts';
 import {newRequestId} from '../security/crypto.ts';
 import {resolveServerPublicPage} from '../tenancy/public.ts';
+import {mediaIdsForSuppressedItems} from '../../domain/delivery/public-artifacts.ts';
+import {loadServerEnvironment} from '../config/server.ts';
 const headers=()=>({'Cache-Control':'private, no-store, max-age=0','Vary':'Host, Cookie, Origin',
   'X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow, noarchive',
   'X-Request-Id':newRequestId()});
@@ -92,10 +94,16 @@ export async function getReleasedMediaBytes(req:Request,slug:string,rawMediaId:s
     [...query.keys()].some(x=>query.getAll(x).length!==1))throw new MediaDenied('MEDIA_INVALID');
   const variant=query.get('variant')??'display',download=query.get('download');
   if(download!==null&&download!=='1')throw new MediaDenied('MEDIA_INVALID');
-  const resolved=await resolveServerPublicPage({slug,path:'/',form:'path',
+  const env=loadServerEnvironment();const apex=new URL(env.APP_CANONICAL_ORIGIN).host;
+  const host=req.headers.get('host')?.toLowerCase()??'';
+  const form=host.endsWith(`.${apex}`)?'subdomain':'path';
+  const resolved=await resolveServerPublicPage({slug,path:'/',form,
     host:req.headers.get('host'),forwardedHost:req.headers.get('x-forwarded-host'),
     forwardedProto:req.headers.get('x-forwarded-proto')});
   if(resolved.kind!=='allowed')throw new MediaDenied('MEDIA_NOT_FOUND');
+  if(resolved.suppressedMediaIds.includes(rawMediaId)||
+    mediaIdsForSuppressedItems(resolved.release,resolved.suppressedContentIds).has(rawMediaId))
+    throw new MediaDenied('MEDIA_NOT_FOUND');
   const file=await (await requireMediaWorkspace()).publicBytes(resolved.portfolioId,mid(rawMediaId),
     resolved.release,variant);
   return new Response(Buffer.from(file.bytes),{status:200,headers:{

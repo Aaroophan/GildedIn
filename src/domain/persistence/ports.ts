@@ -22,7 +22,8 @@ export interface TenantRepositories {
 /** A verified host/slug resolve result issued server-side, never the raw browser slug or portfolio ID. */
 export interface VerifiedPublicPortfolio {readonly portfolioId:PortfolioId;readonly hostResolutionVerified:true;}
 export type PublicReadDecision = {kind:'allowed';portfolioId:PortfolioId;
-  activeReleaseId:ReleaseId;release:ReleaseRecord;securityVersion:number;visibility:'public'|'unlisted'}|
+  activeReleaseId:ReleaseId;release:ReleaseRecord;securityVersion:number;visibility:'public'|'unlisted';
+  suppressedContentIds:readonly string[];suppressedRoutes:readonly string[];suppressedMediaIds:readonly string[];}|
   {kind:'denied';reason:'no_active_release'|'suppressed'|'missing'|'policy_unavailable'|'unsupported_release'};
 export interface PublicReleaseReader {getCurrentPublicRelease(identity:VerifiedPublicPortfolio):Promise<PublicReadDecision>;}
 export interface PublicationRepository {

@@ -11,6 +11,9 @@ import {COMPONENT_REGISTRY_VERSION,COMPOSITION_SERIALIZER_VERSION,COMPOSITION_CO
 import type {CompilationIssue} from '../composition/types.ts';
 import {readOwnerTheme} from '../design/theme.ts';
 import {canonicalJson,PRODUCT_LIMITS,utf8ByteCount} from '../../shared/domain/limits.ts';
+import {compilePublicSearch} from '../delivery/public-artifacts.ts';
+import {composeOgSvg} from '../delivery/og.ts';
+import {readOwnerSeo} from '../delivery/seo-settings.ts';
 
 export interface PublishValidationReport {valid:boolean;revision:number;canonicalPayloadBytes:number;
   limitBytes:number;blockers:CompilationIssue[];warnings:CompilationIssue[];mediaRefs:string[];routes:string[];}
@@ -140,6 +143,11 @@ export function compilePublishRelease(draft:DraftRecord,media:readonly MediaReco
     'Approve the media or remove its public reference.'));
   const routes=['/'];
   if(visible){
+    // Only explicitly visible released sections can expose secondary routes.
+    if(visible.sections.some(s=>s.type==='projects'))routes.push('/projects');
+    if(visible.sections.some(s=>s.type==='experience'))routes.push('/experience');
+    if(visible.sections.some(s=>s.type==='references'))routes.push('/references');
+    routes.push('/search');
     const seen=new Set<string>();
     for(const col of visible.contentCollections){
       const def=visible.collectionDefinitions.find(d=>d.collectionId===col.collectionId);
@@ -152,14 +160,25 @@ export function compilePublishRelease(draft:DraftRecord,media:readonly MediaReco
   }
   const safeTheme=readOwnerTheme(draft.theme);
   const display=safeText(source.profile.displayName,100),identity=safeText(source.profile.identityLabel,120),intro=safeText(source.profile.introduction,800);
-  const seoArtifact={title:`${display} | ${identity}`.slice(0,200),description:intro.slice(0,200),
-    canonicalPath:`/${slug}`,routes:[...routes]};
-  const searchable=visible?.contentCollections.flatMap(col=>col.items.filter(i=>i.searchable).map(i=>({
-    sourceId:i.contentId,route:i.slug?`/projects/${i.slug}`:'/',
-    text:Object.values(i.fields).filter(v=>typeof v==='string').join(' ').slice(0,500)
-  })))??[];
-  const searchArtifact={version:1,documents:[{sourceId:'hero',route:'/',text:[display,identity,intro].join(' ').slice(0,1200)},
-    ...searchable.slice(0,100)]};
+  // Owner SEO preferences never override live visibility, moderation or active-release checks.
+  const seo=readOwnerSeo(draft.seo);
+  const cleanSeo=(v:unknown,max:number)=>typeof v==='string'&&v.length>0&&v.length<=max&&
+    !/[<>\u0000-\u001f\u007f]/.test(v)?v:undefined;
+  const projectOg:Record<string,string>={};
+  for(const c of visible?.contentCollections??[]){
+    const def=visible?.collectionDefinitions.find(d=>d.collectionId===c.collectionId);
+    if(def?.kind!=='projects')continue;
+    for(const item of c.items){if(!item.slug||!routes.includes(`/projects/${item.slug}`))continue;
+      const title=typeof item.fields.title==='string'&&item.publicFieldIds.includes('title')?
+        item.fields.title.slice(0,90):'';
+      if(title)projectOg[item.slug]=composeOgSvg(title,display);
+    }
+  }
+  const seoArtifact={title:cleanSeo(seo.title,160)??`${display} | ${identity}`.slice(0,160),
+    description:cleanSeo(seo.description,300)??intro.slice(0,200),
+    canonicalPath:`/${slug}`,routes:[...routes],indexingEnabled:seo.indexingEnabled===true,
+    ogSvg:composeOgSvg(display,identity),projectOg};
+  const searchArtifact=compilePublicSearch(visible??source,routes);
   const publicMedia=[...mediaRefs].filter(id=>approved.has(id)).sort().map(id=>{
     const m=safeMedia.get(id)!;return {mediaId:id,kind:m.kind,variant:m.kind==='image'?'display':'pdf',
       ...(m.kind==='image'?{alt:m.altText??'',decorative:m.decorative??false}:{}),

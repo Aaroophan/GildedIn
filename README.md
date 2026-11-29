@@ -1,3 +1,15 @@
+# GildedIn - Issue 14 source implementation
+
+**Current source milestone: Issues 1-14. Production: NO-GO.** The full source is updated for release-only, server-rendered public portfolio homepages, bounded section/detail routes, owner-approved search, SEO metadata and social preview generation, host-aware robots/sitemap, and live-policy moderation/visibility. Every public read is driven from an active immutable release, never an editable draft. Conditional public media remains image-only; public PDFs remain denied without vetted scanning.
+
+**Observed local verification:** `npm run verify:issue14:offline` passed **492 of 492 synthetic, fake-Mongo and regression tests**, with zero failures or skips, including 14 new Issue 14 tests. Domain TypeScript and source/security/static checks passed; 218 TypeScript/TSX files were syntax-parsed. These results do **not** prove Next.js build/hydration, live MongoDB and OAuth, real CDN propagation, wildcard DNS/TLS, actual Open Graph image rasterization, accessibility, no-JS behavior or Web Vitals. Those remain **BLOCKED** and are listed in the [Issue 14 evidence report](engineering/evidence/issue-14-report.md) and [subissue ledger](engineering/evidence/issue-14-status.json).
+
+**New ownership boundary:** `/dashboard/tools/seo` saves bounded SEO preferences to the **private revisioned draft**. Public indexing can be explicitly opted into, but is always suppressed for unlisted, disabled and moderated portfolios. SEO changes affect the public site **only after explicit Publish**. Cross-origin and unapproved data remain denied; no paid service or production deployment is authorized.
+
+Read [Issue 14 setup](engineering/issue-14-setup.md), [delivery contracts](engineering/delivery/contracts.md), [Issue 14 verification](engineering/evidence/issue-14-report.md), and [complete 14.1-14.10 statuses](engineering/evidence/issue-14-status.json). All thirteen canonical Markdown specification/roadmap documents are retained **unchanged** under `docs/specifications/`. The older Issue 13 and earlier milestone prose below is preserved as historical evidence; statements that public delivery is not implemented refer to earlier ZIPs and are superseded by this section.
+
+---
+
 # GildedIn — Issue 13 source implementation
 
 This ZIP contains the **complete updated source through Issues 1–13**, all twelve original normative specifications and the unchanged `13-implementation-plan.md` under `docs/specifications/`. **Production status: NO-GO**; this is a local source implementation with synthetic evidence, not evidence of an operational hosted SaaS.

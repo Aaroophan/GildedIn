@@ -10,7 +10,7 @@ import {parsePortfolioId,parseAccountId,parseSectionId,parseContentId} from '../
 import type {AccountId,PortfolioId} from '../../shared/domain/identifiers.ts';
 import {parseCanonicalSlug} from '../../shared/domain/validation.ts';
 import {initialHeroSection} from '../../domain/content/model.ts';
-import {projectCollectionDefinition} from '../../domain/content/projects.ts';
+import {projectCollectionDefinition,suggestProjectSlug} from '../../domain/content/projects.ts';
 import type {SectionDefinition,ContentItem} from '../../domain/content/types.ts';
 import type {CanonicalSlug} from '../../shared/domain/validation.ts';
 import type {MongoDatabase} from './driver.ts';
@@ -111,6 +111,7 @@ export class MongoTenancyRepository {
         layoutPreset:'default',publicAnchor:'projects',schemaDefinitionId:projectSchema.schemaId}:undefined;
       const initialProject:ContentItem|undefined=cmd.firstProject&&projectSchema?{
         contentId:parseContentId(uuid()),collectionId:'projects',schemaVersion:1,
+        slug:suggestProjectSlug(cmd.firstProject.title),
         fields:{title:cmd.firstProject.title,...(cmd.firstProject.summary?{summary:cmd.firstProject.summary}:{})},
         categoryIds:[],sortOrder:0,featured:false,ownerVisibility:'draft_only',searchable:false,
         publicFieldIds:[],aiApprovedFieldIds:[],createdAt:now.toISOString(),updatedAt:now.toISOString()}:undefined;
@@ -283,7 +284,15 @@ export class MongoTenancyRepository {
       // Current-owner and policy pointer must match the exact snapshot read by the live gate.
       if(live.activeReleaseId!==p.activeReleaseId||live.securityVersion!==p.securityVersion)
         return {kind:'unavailable'};
-      if(!manifestIncludesRoute(live.release.manifest.enabledRoutes,route))return {kind:'not_found'};
+      if(!manifestIncludesRoute(live.release.manifest.enabledRoutes,route)||
+        live.suppressedRoutes.includes(route.path))return {kind:'not_found'};
+      if(route.kind==='project-detail') {
+        // Manifest is the route authority. The delivery projector separately verifies
+        // that this route still resolves to an eligible item before emitting HTML.
+        const item=(live.release.payload.contentCollections as {items?:{slug?:string;contentId?:string}[]}[]|undefined)
+          ?.flatMap(x=>Array.isArray(x.items)?x.items:[]).find(x=>x.slug===route.slug);
+        if(item?.contentId&&live.suppressedContentIds.includes(item.contentId))return {kind:'not_found'};
+      }
       const currentClaim=await this.db.collection<SlugClaimRecord>('slugClaims').findOne({
         portfolioId:p.portfolioId,kind:'current'});
       if(!currentClaim||currentClaim.slugNormalized!==p.slug)return {kind:'unavailable'};
@@ -302,8 +311,38 @@ export class MongoTenancyRepository {
       return {kind:'allowed',portfolioId:p.portfolioId,slug:parseCanonicalSlug(p.slug),
         release:live.release,route,visibility:live.visibility,canonicalUrl:url,
         navigationPath:form==='subdomain'?route.path:`/${p.slug}${route.path==='/'?'':route.path}`,
-        robots:live.visibility==='public'?'index':'noindex',securityVersion:live.securityVersion};
+        robots:live.visibility==='public'&&live.release.seoArtifact.indexingEnabled===true?'index':'noindex',
+        securityVersion:live.securityVersion,suppressedContentIds:live.suppressedContentIds,
+        suppressedRoutes:live.suppressedRoutes,suppressedMediaIds:live.suppressedMediaIds};
     }catch{return {kind:'unavailable'};}
+  }
+  /** Live indexability gate: no snapshots of directory/SEO permission are cached.
+   * Bounded candidate scan keeps anonymous crawlers from forcing an unbounded DB walk. */
+  async publicSitemap(origin:string,limit=100):Promise<{url:string;modified:string}[]>{
+    if(!Number.isSafeInteger(limit)||limit<1||limit>100)throw new TenancyDenied('INVALID_COMMAND');
+    try{
+      const candidates=await this.db.collection<PortfolioRecord>('portfolios').find({
+        status:'active',visibility:'public',activeReleaseId:{$ne:null}}).sort({createdAt:-1}).limit(limit).toArray();
+      const entries:{url:string;modified:string}[]=[];
+      for(const raw of candidates){
+        const p=parsePortfolioRecord(raw),root=parsePublicRoute('/');if(!root)continue;
+        const first=await this.resolvePublic(parseCanonicalSlug(p.slug),root,'path',origin);
+        if(first.kind!=='allowed'||first.robots!=='index')continue;
+        const generated=first.release.manifest.enabledRoutes.filter(path=>path!=='/search'&&
+          !first.suppressedRoutes.includes(path)&&!!parsePublicRoute(path) &&
+          !(path.startsWith('/projects/') && first.suppressedContentIds.some(id=>
+            (first.release.payload.contentCollections as {items?:{contentId?:string;slug?:string}[]}[]|undefined)
+            ?.some(c=>c.items?.some(item=>item.contentId===id && `/projects/${item.slug}`===path)))));
+        const final=await this.resolvePublic(parseCanonicalSlug(p.slug),root,'path',origin);
+        if(final.kind!=='allowed'||final.robots!=='index'||final.securityVersion!==first.securityVersion||
+          final.release.releaseId!==first.release.releaseId)continue;
+        for(const path of generated.slice(0,50)){
+          const route=parsePublicRoute(path);if(!route)continue;
+          entries.push({url:canonicalApexUrl(origin,first.slug,route),modified:first.release.createdAt});
+        }
+      }
+      return entries;
+    }catch{throw new TenancyDenied('UNAVAILABLE');}
   }
   async directory(origin:string,limit=20):Promise<PublicDirectoryItem[]>{
     if(!Number.isSafeInteger(limit)||limit<1||limit>20)throw new TenancyDenied('INVALID_COMMAND');

@@ -1,7 +1,7 @@
 /** Portable, immutable route grammar and canonical builder. No untrusted Location/host interpolation. */
 import {parseCanonicalSlug} from '../../shared/domain/validation.ts';
 import type {CanonicalSlug} from '../../shared/domain/validation.ts';
-export type PublicRoute = {kind:'root'|'projects'|'project-detail'|'experience'|'references';
+export type PublicRoute = {kind:'root'|'projects'|'project-detail'|'experience'|'references'|'search';
   path:string;slug?:CanonicalSlug};
 const safeSegment=/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/;
 export function parsePublicRoute(path:string):PublicRoute|null {
@@ -13,6 +13,7 @@ export function parsePublicRoute(path:string):PublicRoute|null {
   if(parts.length===1&&parts[0]==='projects')return {kind:'projects',path:'/projects'};
   if(parts.length===1&&parts[0]==='experience')return {kind:'experience',path:'/experience'};
   if(parts.length===1&&parts[0]==='references')return {kind:'references',path:'/references'};
+  if(parts.length===1&&parts[0]==='search')return {kind:'search',path:'/search'};
   if(parts.length===2&&parts[0]==='projects'){
     try {const slug=parseCanonicalSlug(parts[1]);return {kind:'project-detail',path:`/projects/${slug}`,slug};}
     catch{return null;}

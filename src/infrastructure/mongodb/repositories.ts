@@ -6,6 +6,7 @@ import type {AccountId,PortfolioId,ReleaseId,MediaId,OperationId} from '../../sh
 import type {AuthenticatedActor} from '../../domain/identity/contracts.ts';
 import {parsePortfolioId,parseReleaseId,parseOperationId} from '../../shared/domain/identifiers.ts';
 import {canonicalJson,PRODUCT_LIMITS} from '../../shared/domain/limits.ts';
+import {parsePublicRoute} from '../../domain/tenancy/routing.ts';
 import {assertSafeJsonValue,parseUtcTimestamp} from '../../shared/domain/validation.ts';
 import type {VerifiedActor,VerifiedPublicPortfolio,PublicReadDecision,SaveDraftResult,ActivateResult,
   TenantRepositories,PublicReleaseReader,PublicationRepository,PrivacyRepositories} from '../../domain/persistence/ports.ts';
@@ -125,17 +126,38 @@ export class MongoPublicReleaseReader implements PublicReleaseReader {
       const restrictions=await this.db.collection<ModerationPolicyRecord>('moderationPolicies')
         .find({portfolioId:id,active:true},{projection:{_id:0}}).sort({issuedAt:-1}).limit(101).toArray();
       if(restrictions.length>100)return {kind:'denied',reason:'policy_unavailable'};
-      for(const raw of restrictions){const m=parseModerationPolicyRecord(raw);
-        if(!m.expiresAt||m.expiresAt>this.now()){
-          // Item-level masking belongs to the semantic release renderer (Issue 14); until then deny all.
-          if(m.effect==='deny_public'||m.effect==='quarantine'||m.effect==='suspend')return {kind:'denied',reason:'suppressed'};
-        }
+      const suppressedContentIds=new Set<string>(),suppressedRoutes=new Set<string>(),suppressedMediaIds=new Set<string>();
+      for(const raw of restrictions){
+        const m=parseModerationPolicyRecord(raw);
+        if(m.expiresAt&&m.expiresAt<=this.now())continue;
+        if(m.effect==='deny_ai')continue;
+        if(!['deny_public','quarantine','suspend'].includes(m.effect))continue;
+        if(m.scope==='portfolio')return {kind:'denied',reason:'suppressed'};
+        if(!m.targetId)return {kind:'denied',reason:'policy_unavailable'};
+        if(m.scope==='content_item')suppressedContentIds.add(m.targetId);
+        else if(m.scope==='route'){
+          if(!parsePublicRoute(m.targetId))return {kind:'denied',reason:'policy_unavailable'};
+          suppressedRoutes.add(m.targetId);
+        } else if(m.scope==='media')suppressedMediaIds.add(m.targetId);
+        else return {kind:'denied',reason:'policy_unavailable'};
       }
       const release=await this.db.collection<ReleaseRecord>('releases').findOne({portfolioId:id,releaseId:p.activeReleaseId});
       if(!release)return {kind:'denied',reason:'unsupported_release'};
       const ready=parseReleaseRecord(release);
+      // An unresolved content-targeted moderation record is ambiguous. Deny instead
+      // of silently ignoring a sanction for a prior/malformed release representation.
+      if(suppressedContentIds.size){
+        const contents=ready.payload.contentCollections;
+        const ids=new Set<string>();
+        if(!Array.isArray(contents))return {kind:'denied',reason:'policy_unavailable'};
+        for(const c of contents)if(c&&typeof c==='object'&&Array.isArray(c.items))
+          for(const item of c.items)if(item&&typeof item.contentId==='string')ids.add(item.contentId);
+        for(const id of suppressedContentIds)if(!ids.has(id))return {kind:'denied',reason:'policy_unavailable'};
+      }
       return {kind:'allowed',portfolioId:id,activeReleaseId:p.activeReleaseId,
-        release:ready,securityVersion:p.securityVersion,visibility:p.visibility};
+        release:ready,securityVersion:p.securityVersion,visibility:p.visibility,
+        suppressedContentIds:[...suppressedContentIds],suppressedRoutes:[...suppressedRoutes],
+        suppressedMediaIds:[...suppressedMediaIds]};
     }catch{return {kind:'denied',reason:'policy_unavailable'};}
   }
 }

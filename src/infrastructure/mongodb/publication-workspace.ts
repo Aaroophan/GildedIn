@@ -173,9 +173,19 @@ export class MongoPublicationWorkspace {
       }
       const already=live.activeReleaseId?await this.db.collection<ReleaseRecord>('releases').findOne({
         portfolioId:id,releaseId:live.activeReleaseId}):null;
-      if(already&&parseReleaseRecord(already).contentHash===createHash('sha256').update(canonicalJson(compiled.prepared.payload)).digest('hex')){
-        await this.repo.advance(actor,id,current.operationId,ownerTag,token,'failed_terminal',{errorCode:'NO_PUBLIC_CHANGES'});
-        throw new PublicationDenied('PUBLISH_NO_CHANGE');
+      if(already){
+        const previous=parseReleaseRecord(already);
+        // Metadata and search are also immutable publication outputs. A changed
+        // SEO title/indexing decision must not be rejected merely because the
+        // semantic page payload has not changed.
+        const unchanged=previous.contentHash===createHash('sha256').update(canonicalJson(compiled.prepared.payload)).digest('hex')&&
+          canonicalJson(previous.seoArtifact)===canonicalJson(compiled.prepared.seoArtifact)&&
+          canonicalJson(previous.searchArtifact)===canonicalJson(compiled.prepared.searchArtifact)&&
+          canonicalJson(previous.manifest)===canonicalJson(compiled.prepared.manifest);
+        if(unchanged){
+          await this.repo.advance(actor,id,current.operationId,ownerTag,token,'failed_terminal',{errorCode:'NO_PUBLIC_CHANGES'});
+          throw new PublicationDenied('PUBLISH_NO_CHANGE');
+        }
       }
       await this.repo.advance(actor,id,current.operationId,ownerTag,token,'preparing');
       const release:ReleaseRecord=parseReleaseRecord({releaseId:current.preparedReleaseId!,
@@ -249,7 +259,9 @@ export class MongoPublicationWorkspace {
       if(!release)throw new Error('RELEASE_MISSING');
       const safe=parseReleaseRecord(release);
       const result=await this.cache.revalidate([`/${portfolio.slug}`,...safe.manifest.enabledRoutes.map(x=>
-        `/${portfolio.slug}${x==='/'?'':x}`),'/']);
+        `/${portfolio.slug}${x==='/'?'':x}`),
+        `/api/v1/public/og/${portfolio.slug}`,`/api/v1/public/${portfolio.slug}/search`,
+        '/sitemap.xml','/robots.txt','/']);
       verified=result.verified;
     }catch{verified=false;}
     // A framework cache revalidation is NOT CDN confirmation, so runtime truthfully stays pending.

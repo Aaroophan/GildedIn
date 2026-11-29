@@ -1,0 +1,275 @@
+{
+  "project": "GildedIn",
+  "issue": 14,
+  "date": "2026-11-29",
+  "overall": "SOURCE_IMPLEMENTATION_AND_492_SYNTHETIC_TESTS_PASS_EXTERNAL_ACCEPTANCE_BLOCKED",
+  "productionDecision": "NO_GO",
+  "authorities": [
+    "01-system-overview.md",
+    "02-requirements-and-scope.md",
+    "03-ui-ux.md",
+    "04-c4-diagrams.md",
+    "05-data-model.md",
+    "06-api-design.md",
+    "07-security-design.md",
+    "08-storage-and-sync-strategy.md",
+    "09-error-handling-and-logging.md",
+    "10-deployment-strategy.md",
+    "11-testing-strategy.md",
+    "12-architecture-decision-record.md",
+    "13-implementation-plan.md"
+  ],
+  "checks": {
+    "offlineCommand": "npm run verify:issue14:offline",
+    "offline": "PASS",
+    "totalSyntheticTests": 492,
+    "priorIssueRegressions": 478,
+    "newIssue14SyntheticTests": 14,
+    "testFailures": 0,
+    "testSkipped": 0,
+    "requirementsInventory": "PASS",
+    "moduleBoundaryCheck": "PASS",
+    "sourceSecretCheck": "PASS",
+    "supplyChainStatic": "PASS",
+    "ciStatic": "PASS",
+    "publicDeliveryStaticContracts": "PASS",
+    "isolatedDomainTypeScript": "PASS",
+    "sourceSyntaxFilesParsed": 218,
+    "syntaxErrors": 0
+  },
+  "releaseGates": {
+    "fullApplicationDependencyInstallTypecheckAndNextBuild": "BLOCKED",
+    "realMongoDBAndAtomicReleaseActivation": "BLOCKED",
+    "realOAuthSessionHostAndCookieCSRF": "BLOCKED",
+    "browserSSRNoJSFocusDialogKeyboardZoomMobileAndScreenReader": "BLOCKED",
+    "realCDNLivePolicyRevocationAndPropagation": "BLOCKED",
+    "wildcardDNSAndTLS": "BLOCKED",
+    "LighthouseLcpInpClsAndImageWeight": "BLOCKED",
+    "managedMediaAndPngOgRuntime": "BLOCKED",
+    "providerEligibilityAbsoluteZeroCostAndPrivacy": "BLOCKED",
+    "ownerOverrideForOgArtwork": "NOT_RUN (requires approved media/design contract)",
+    "409vs412SpecConflict": "OPEN (SPEC-CONFLICT-001)",
+    "nativeFullPublicPdf": "BLOCKED (vetted scanner not proven)"
+  },
+  "subissues": [
+    {
+      "id": "14.1",
+      "planTitle": "Build server-first portfolio homepage from one active release",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "CNT-006",
+        "PRF-003",
+        "PUB-002",
+        "SEO-001"
+      ],
+      "canonicalChecks": [
+        "T-CNT-06",
+        "T-PRF-03",
+        "T-PUB-02",
+        "T-SEO-01"
+      ],
+      "threatOrADRIds": [
+        "ADR-002"
+      ],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.2",
+      "planTitle": "Implement public section navigation and custom section rendering",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "CNT-001",
+        "CNT-004",
+        "EDT-007"
+      ],
+      "canonicalChecks": [
+        "T-CNT-01",
+        "T-CNT-04",
+        "T-EDT-07"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.3",
+      "planTitle": "Implement dedicated project case-study pages and galleries",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "CNT-009",
+        "MED-001",
+        "SEO-001"
+      ],
+      "canonicalChecks": [
+        "T-CNT-09",
+        "T-MED-01",
+        "T-SEO-01"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.4",
+      "planTitle": "Implement experience, references and content-specific public pages",
+      "sourceImplementation": "PARTIAL_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "CNT-003",
+        "CNT-006",
+        "SEC-008"
+      ],
+      "canonicalChecks": [
+        "T-CNT-03",
+        "T-CNT-06",
+        "T-SEC-08"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.5",
+      "planTitle": "Generate per-portfolio and per-project canonical metadata",
+      "sourceImplementation": "PARTIAL_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "PUB-002",
+        "SEO-001",
+        "SEO-002"
+      ],
+      "canonicalChecks": [
+        "T-PUB-02",
+        "T-SEO-01",
+        "T-SEO-02"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.6",
+      "planTitle": "Implement robots and XML sitemaps per verified host",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "SEO-001",
+        "SEO-002",
+        "TEN-009"
+      ],
+      "canonicalChecks": [
+        "T-SEO-01",
+        "T-SEO-02",
+        "T-TEN-09"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.7",
+      "planTitle": "Implement compact release-generated portfolio search",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "CNT-011",
+        "SEC-008",
+        "SEO-002"
+      ],
+      "canonicalChecks": [
+        "T-CNT-11",
+        "T-SEC-08",
+        "T-SEO-02"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.8",
+      "planTitle": "Implement public visibility, 404, 410 and redirect behaviors",
+      "sourceImplementation": "IMPLEMENTED_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "PUB-007",
+        "PUB-008",
+        "SEO-002",
+        "TEN-009"
+      ],
+      "canonicalChecks": [
+        "T-PUB-07",
+        "T-PUB-08",
+        "T-SEO-02",
+        "T-TEN-09"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.9",
+      "planTitle": "Implement public performance and accessibility progressive enhancement",
+      "sourceImplementation": "PARTIAL_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "PRF-001",
+        "PRF-002",
+        "PRF-003"
+      ],
+      "canonicalChecks": [
+        "T-PRF-01",
+        "T-PRF-02",
+        "T-PRF-03"
+      ],
+      "threatOrADRIds": [],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    },
+    {
+      "id": "14.10",
+      "planTitle": "Verify public delivery security and SEO matrix",
+      "sourceImplementation": "PARTIAL_LOCAL",
+      "deterministicLocalChecks": "PASS (source/unit/integration contracts where applicable)",
+      "fullNextBrowserLiveHostVerification": "BLOCKED",
+      "releaseClosure": "BLOCKED",
+      "requirements": [
+        "CNT-011",
+        "PUB-002",
+        "SEO-001",
+        "SEO-002",
+        "TEN-009"
+      ],
+      "canonicalChecks": [
+        "T-CNT-11",
+        "T-PUB-02",
+        "T-SEO-01",
+        "T-SEO-02",
+        "T-TEN-09"
+      ],
+      "threatOrADRIds": [
+        "TH-18"
+      ],
+      "evidence": "engineering/evidence/issue-14-report.md"
+    }
+  ],
+  "notes": [
+    "Source checks and fake-Mongo tests do not prove actual deployment, browser or provider behavior.",
+    "No user credentials, live data, services or external publication were used.",
+    "No native dedicated experience item deep URL: published experience and references landing pages use current release lists; no unapproved detail fallback.",
+    "410 is optional and not claimed. Unpublished and removed resources return 404.",
+    "Existing Issue 11 409 vs 412 specification discrepancy remains recorded; no specification changed."
+  ]
+}

@@ -1,3 +1,9 @@
+# Current engineering milestone - Issue 14
+
+Public pages, project case studies, experience/reference listings, release-only search, SEO, OG images, current-policy sitemap/robots and the owner-only SEO draft editor are source-implemented and covered by 492 passing offline regression/synthetic tests. This **does not close** browser, real provider or release-security acceptance; production remains **NO-GO**. Read [Issue 14 setup](issue-14-setup.md), [public delivery contracts](delivery/contracts.md), [Issue 14 evidence](evidence/issue-14-report.md) and [Issue 14 status ledger](evidence/issue-14-status.json). Earlier milestones below are retained as historical records.
+
+---
+
 # GildedIn engineering — Issue 13
 
 **Current milestone:** validated immutable publication, owner operation status, safe cache recheck and three-release restoration. Start with [Issue 13 setup](issue-13-setup.md), [publishing contracts](publishing/contracts.md), [local evidence](evidence/issue-13-report.md), [per-sub-issue ledger](evidence/issue-13-status.json). The owner dashboard publishes **only after explicit server validation and approval**, and restored history remains private until republished. Propagation **pending** is not a cache confirmation. Real MongoDB/browser/CDN/provider gates are **BLOCKED**; **PRODUCTION NO-GO**. The twelve specifications and the plan are preserved unchanged. Historical Issue 12 text follows.

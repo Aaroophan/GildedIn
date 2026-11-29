@@ -14,6 +14,7 @@ import {IntroHeading} from '../../ui/design/intro.tsx';
 import {COMPONENT_REGISTRY_VERSION,COMPOSITION_COMPILER_VERSION,COMPOSITION_SERIALIZER_VERSION} from '../../domain/composition/types.ts';
 import {TabsIsland,CarouselIsland,ActionIsland} from '../../ui/composition/client-islands.tsx';
 interface RenderOptions {plan:SemanticRenderPlan;nonce:string;basePath:string;pauseMotion?:boolean;mediaUrl?:(id:string)=>string|null;
+  sectionExtras?:ReadonlyMap<string,ReactNode>;
   modalTargets?:ReadonlySet<string>;theme?:DesignTheme;sceneGraph?:SceneGraph;enableCinematic?:boolean;}
 function hrefForPlan(href:unknown,basePath:string):string|undefined{
   if(typeof href!=='string')return undefined;
@@ -50,7 +51,7 @@ function richInline(items:readonly RichInline[],base:string):ReactNode{
       <span key={i}>{richInline(item.children,base)}</span>;
   });
 }
-function renderRichText(doc:RichTextDoc,options:RenderOptions):ReactNode{
+export function renderRichText(doc:RichTextDoc,options:Pick<RenderOptions,'basePath'|'mediaUrl'>):ReactNode{
   return doc.blocks.map((block,i)=>{
     switch(block.type){
       case 'paragraph':return <p key={i}>{richInline(block.children,options.basePath)}</p>;
@@ -142,7 +143,8 @@ function renderNode(node:SemanticNode,options:RenderOptions):ReactNode{
   if(node.role==='decorative')return <div id={id} key={node.nodeId} className={className} aria-hidden="true">{content}</div>;
   return <div id={id} key={node.nodeId} className={className}>{content}</div>;
 }
-export function SemanticComposition({plan,nonce,mediaUrl,basePath,theme,sceneGraph,enableCinematic=false,pauseMotion=false}:RenderOptions){
+export function SemanticComposition({plan,nonce,mediaUrl,basePath,theme,sceneGraph,sectionExtras,
+  enableCinematic=false,pauseMotion=false}:RenderOptions){
   if(plan.schemaVersion!==1||plan.compilerVersion!==COMPOSITION_COMPILER_VERSION||plan.registryVersion!==COMPONENT_REGISTRY_VERSION||
     plan.serializerVersion!==COMPOSITION_SERIALIZER_VERSION||!/^[A-Za-z0-9+/=_-]{16,96}$/.test(nonce))
     throw new Error('UNSUPPORTED_SEMANTIC_RENDER_PLAN');
@@ -162,6 +164,7 @@ export function SemanticComposition({plan,nonce,mediaUrl,basePath,theme,sceneGra
     {plan.sections.map(section=><section className="gi-composition-section" key={section.sectionId}
       id={`gi-section-${section.sectionId.replace(/-/g,'')}`}>
       {section.nodes.map(n=>renderNode(n,options))}
+      {sectionExtras?.get(section.sectionId)??null}
     </section>)}
     </div></MotionProvider></ThemeScope>;
 }
