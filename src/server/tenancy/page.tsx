@@ -21,6 +21,7 @@ import {parseEmbed} from '../../domain/integrations/feed.ts';
 import GildenWidget from '../../ui/gilden/widget.tsx';
 import {publicGildenWidgetSettings} from '../gilden/available.ts';
 import ContactForm from '../../ui/delivery/contact-form.tsx';
+import ReportPortfolio from '../../ui/delivery/report-portfolio.tsx';
 import InteractionTracker from '../../ui/delivery/interaction-tracker.tsx';
 import {requireEngagementWorkspace} from '../../bootstrap/identity-runtime.ts';
 import {loadServerEnvironment} from '../config/server.ts';
@@ -232,6 +233,7 @@ export async function publicPage(options:PageOptions){
   }catch{/* Feature off until environment attested. */}
   const interactionEndpoint=options.form==='subdomain'?'/api/v1/public/interaction':`/api/v1/public/${result.slug}/interaction`;
   const contactEndpoint=options.form==='subdomain'?'/api/v1/public/contact':`/api/v1/public/${result.slug}/contact`;
+  const reportEndpoint=options.form==='subdomain'?'/api/v1/public/report':`/api/v1/public/${result.slug}/report`;
   const publishedProjects=model.items.filter(x=>x.kind==='projects'&&x.slug&&
     result.release.manifest.enabledRoutes.includes(`/projects/${x.slug}`)).slice(0,20)
     .map(x=>({slug:x.slug!,contentId:x.contentId}));
@@ -334,6 +336,7 @@ export async function publicPage(options:PageOptions){
       chatPath={options.form==='subdomain'?'/api/v1/public/gilden':`/api/v1/public/${result.slug}/gilden`}
       sessionPath={options.form==='subdomain'?'/api/v1/public/gilden/session':`/api/v1/public/${result.slug}/gilden/session`}/>:null}
     <footer className="gi-public-footer"><p>Published with GildedIn</p>
+      <ReportPortfolio endpoint={reportEndpoint} publicRoute={result.route.path} turnstileSiteKey={turnstileSiteKey}/>
       <a href={pageHref(result,options.form,'/')}>Back to portfolio</a></footer>
   </ThemeScope>;
 }

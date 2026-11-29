@@ -53,12 +53,14 @@ export const INDEX_MANIFEST:readonly IndexSpec[] = Object.freeze([
   idx('moderationPolicies','ix_live_moderation',{portfolioId:1,active:1}),
   idx('abuseReports','uq_abuse_report',{reportId:1},{unique:true}),
   idx('abuseReports','ix_abuse_queue',{status:1,createdAt:-1}),
+  idx('abuseReports','ttl_abuse_report',{expiresAt:1},{expireAfterSeconds:0}),
   idx('auditEvents','uq_audit_event',{eventId:1},{unique:true}),
   idx('auditEvents','uq_audit_operation_kind',{operationId:1,kind:1},{unique:true}),
   idx('auditEvents','ttl_audit',{expiresAt:1},{expireAfterSeconds:0}),
   idx('externalFeeds','uq_one_feed_owner',{portfolioId:1},{unique:true}),
   idx('deletionOperations','uq_deletion_operation',{operationId:1},{unique:true}),
   idx('deletionOperations','ix_deletion_owner',{accountId:1,stage:1}),
+  idx('deletionOperations','uq_deletion_owner',{accountId:1},{unique:true}),
 ]);
 
 // Data-level validators protect against accidental bypass of app parsers; they cannot enforce all
@@ -146,9 +148,12 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
   moderationPolicies:fixedRecord(['policyId','portfolioId','scope','effect','active','securityVersion','schemaVersion'],{
     policyId:str(100),portfolioId:uuid,scope:str(30),targetId:str(160),effect:str(40),reasonCode:str(80),
     issuedByAdminAccountId:uuid,active:{bsonType:'bool'},issuedAt:utc,liftedAt:utc,expiresAt:date,securityVersion:number(),
+    previousStatus:{enum:['onboarding','active','owner_disabled','suspended','deleting']},
     internalNoteRef:str(160)}),
-  abuseReports:fixedRecord(['reportId','portfolioId','status','createdAt','schemaVersion'],{
-    reportId:str(100),portfolioId:uuid,status:str(40),reasonCode:str(80),createdAt:utc,expiresAt:date}),
+  abuseReports:fixedRecord(['reportId','portfolioId','kind','status','reasonCode','publicRoute','createdAt','expiresAt','schemaVersion'],{
+    reportId:str(100),portfolioId:uuid,reportedContentId:str(160),publicRoute:str(160),kind:{enum:['visitor','owner_appeal']},
+    status:{enum:['new','under_review','resolved','dismissed']},reasonCode:str(80),description:str(500),
+    createdAt:utc,expiresAt:date,reviewedAt:utc,reviewedBy:uuid,resolutionCode:str(80)}),
   auditEvents:fixedRecord(['eventId','operationId','kind','accountId','createdAt','expiresAt','schemaVersion'],{
     eventId:str(100),operationId:uuid,kind:str(50),accountId:uuid,portfolioId:uuid,
     createdAt:date,expiresAt:date,result:str(40),reasonCode:str(80)}),
@@ -158,8 +163,9 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
     kind:{enum:['rss_url','medium_username']},configuredSource:str(2048),updatedAt:utc,
     lastAttemptAt:utc,lastSuccessAt:utc,syncLeaseUntil:utc,lastErrorCode:str(80),lastGithubAttemptAt:utc,
     previews:{bsonType:'array',maxItems:20},githubCache:{bsonType:'array',maxItems:10}}),
-  deletionOperations:fixedRecord(['operationId','accountId','stage','schemaVersion'],{
-    operationId:uuid,accountId:uuid,stage:str(40),updatedAt:utc}),
+  deletionOperations:fixedRecord(['operationId','accountId','idempotencyHash','stage','attemptCount','createdAt','updatedAt','schemaVersion'],{
+    operationId:uuid,accountId:uuid,idempotencyHash:str(64),stage:{enum:['requested','processing','completed','failed_retryable']},
+    checkpoint:str(64),portfolioId:uuid,attemptCount:number(),createdAt:utc,updatedAt:utc,finishedAt:utc,lastErrorCode:str(80)}),
   authLinkIntents:fixedRecord(['intentHash','accountId','sessionLookupId','provider','state','expiresAt','schemaVersion'],{
     intentHash:str(64),accountId:uuid,sessionLookupId:str(160),provider:{enum:['google','github']},
     state:{enum:['issued','consumed']},createdAt:date,expiresAt:date,consumedAt:date}),

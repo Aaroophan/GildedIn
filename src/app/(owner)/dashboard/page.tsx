@@ -7,7 +7,7 @@ export default async function Dashboard(){
   if(!portfolio)return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">YOUR WORKSPACE</p>
     <h1>Create your first portfolio.</h1><p>You have an account, but no portfolio yet. Start with your name, a professional label and a short introduction. Projects and employment history are optional.</p>
     <p><a className="gi-link-button" href="/dashboard/onboarding">Create your portfolio</a></p>
-    <p className="gi-small-copy">Creating a portfolio saves a private draft. Nothing becomes public automatically.</p></main>;
+    <p className="gi-small-copy">If your existing portfolio has been suspended, use <a href="/dashboard/appeal">Request a suspension review</a>. Creating a portfolio saves a private draft. Nothing becomes public automatically.</p></main>;
   const status=ownerLifecycle(portfolio),quota=ownerQuota(portfolio);
   return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">PORTFOLIO OVERVIEW</p>
     <h1>{account.displayName}&apos;s workspace</h1><p>Your portfolio: <strong>{portfolio.slug}</strong></p>

@@ -2,7 +2,7 @@
  * visitor identifier is stored in analyticsDaily or contactMessages. */
 import {createHmac} from 'node:crypto';
 import {EngagementDenied} from '../../domain/engagement/contracts.ts';
-export type EngagementAction='contact'|'analytics';
+export type EngagementAction='contact'|'analytics'|'report';
 const LUA=`local limits={tonumber(ARGV[1]),tonumber(ARGV[2]),tonumber(ARGV[3])}
 for i=1,3 do if tonumber(redis.call('GET',KEYS[i]) or '0')>=limits[i] then return 0 end end
 for i=1,3 do local n=redis.call('INCR',KEYS[i]); if n==1 then redis.call('EXPIRE',KEYS[i],tonumber(ARGV[i+3])) end end
@@ -19,14 +19,14 @@ export class RedisEngagementAdmission {
       throw new EngagementDenied('UNAVAILABLE');
   }
   async admit(action:EngagementAction,portfolioId:string,address:string,now:Date){
-    if(!['contact','analytics'].includes(action)||!/^[a-f0-9-]{36}$/i.test(portfolioId)||
+    if(!['contact','analytics','report'].includes(action)||!/^[a-f0-9-]{36}$/i.test(portfolioId)||
       !address||address.length>100)throw new EngagementDenied('INVALID_INPUT');
     const hash=createHmac('sha256',this.secret).update(address).digest('hex');
-    const period=action==='contact'?60:5,epoch=bucket(now,period);
+    const period=action==='analytics'?5:60,epoch=bucket(now,period);
     const date=now.toISOString().slice(0,10),keys=[
       `gi:${action}:coarse:${epoch}:${hash}`,`gi:${action}:portfolio:${date}:${portfolioId}`,
       `gi:${action}:platform:${date}`];
-    const limits=action==='contact'?[3,40,400]:[30,500,2000],ttls=[period*60+60,90000,90000];
+    const limits=action==='contact'?[3,40,400]:action==='report'?[2,25,250]:[30,500,2000],ttls=[period*60+60,90000,90000];
     let res:Response;try{res=await this.fetcher(this.endpoint,{method:'POST',redirect:'error',
       headers:{Authorization:`Bearer ${this.token}`,'Content-Type':'application/json'},
       body:JSON.stringify(['EVAL',LUA,3,...keys,...limits,...ttls]),signal:AbortSignal.timeout(2200)});

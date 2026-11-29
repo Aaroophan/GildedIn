@@ -6,12 +6,14 @@ export function makeSecurityHeaders(routeClass: RouteSecurityClass, options: {
   readonly verifiedTls?: boolean;
   readonly hostReadyForSubdomains?: boolean;
   readonly publicCacheApproved?: boolean;
+  readonly turnstileHostVerified?: boolean;
 }): Readonly<Record<string,string>> {
   if (!/^[A-Za-z0-9+/=_-]{16,96}$/.test(options.nonce)) throw new Error('INVALID_CSP_NONCE');
-  // No 'unsafe-eval', third-party script, wildcard iframe or owner-defined JavaScript.
-  const csp=["default-src 'none'",`script-src 'self' 'nonce-${options.nonce}'`,
+  // Turnstile is conditional on actual host verification, not an unconditional wildcard CSP.
+  const challenge=routeClass==='public'&&options.turnstileHostVerified===true;
+  const csp=["default-src 'none'",`script-src 'self' 'nonce-${options.nonce}'${challenge?' https://challenges.cloudflare.com':''}`,
     `style-src 'self' 'nonce-${options.nonce}'`,"img-src 'self' data:","font-src 'self'",
-    "connect-src 'self'",...(routeClass==='public'?["frame-src https://www.youtube-nocookie.com"]:[]),"form-action 'self'",`frame-ancestors '${routeClass==='preview'?'self':'none'}'`,"base-uri 'none'","object-src 'none'",...(options.verifiedTls?['upgrade-insecure-requests']:[])].join('; ');
+    `connect-src 'self'${challenge?' https://challenges.cloudflare.com':''}`,...(routeClass==='public'?[`frame-src https://www.youtube-nocookie.com${challenge?' https://challenges.cloudflare.com':''}`]:[]),"form-action 'self'",`frame-ancestors '${routeClass==='preview'?'self':'none'}'`,"base-uri 'none'","object-src 'none'",...(options.verifiedTls?['upgrade-insecure-requests']:[])].join('; ');
   const headers: Record<string,string>={
     'Content-Security-Policy':csp,
     'X-Content-Type-Options':'nosniff',

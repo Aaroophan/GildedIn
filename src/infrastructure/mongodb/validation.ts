@@ -195,13 +195,14 @@ export function parseAnalyticsRecord(raw:unknown):AnalyticsDailyRecord{
 }
 export function parseModerationPolicyRecord(raw:unknown):ModerationPolicyRecord{
   try{const r=obj(raw,['policyId','portfolioId','scope','targetId','effect','reasonCode',
-    'issuedByAdminAccountId','active','issuedAt','liftedAt','expiresAt','securityVersion','schemaVersion']);version(r);
+    'issuedByAdminAccountId','active','issuedAt','liftedAt','expiresAt','securityVersion','previousStatus','schemaVersion']);version(r);
     text(r.policyId,100);ids.portfolio(r.portfolioId);ids.account(r.issuedByAdminAccountId);
     en(r.scope,['portfolio','content_item','route','media','ai']);
     en(r.effect,['deny_public','deny_ai','quarantine','suspend']);
     if(r.targetId!==undefined)text(r.targetId,160);text(r.reasonCode,80);
     bool(r.active);utc(r.issuedAt);if(r.liftedAt!==undefined)utc(r.liftedAt);
     if(r.expiresAt!==undefined)date(r.expiresAt);integer(r.securityVersion);
+    if(r.previousStatus!==undefined)en(r.previousStatus,['onboarding','active','owner_disabled','suspended','deleting']);
     return r as unknown as ModerationPolicyRecord;
   }catch{throw new PersistedRecordRejected();}
 }
@@ -217,5 +218,32 @@ export function parseAIContextRecord(raw:unknown):AIContextRecord{
       text(v.approvedText,6000);text(v.citationTarget,500);integer(v.sourceVersion);if(v.contentId!==undefined)text(v.contentId,160);}
     utc(r.createdAt);if(r.expiresAt!==undefined)date(r.expiresAt);
     return r as unknown as AIContextRecord;
+  }catch{throw new PersistedRecordRejected();}
+}
+
+/** Issue 18: explicit allowlist parsers for privileged moderation and deletion journals. */
+export function parseAbuseReportRecord(raw:unknown):import('../../domain/persistence/models.ts').AbuseReportRecord{
+  try{const r=obj(raw,['reportId','portfolioId','reportedContentId','publicRoute','kind','status','reasonCode',
+    'description','createdAt','expiresAt','reviewedAt','reviewedBy','resolutionCode','schemaVersion']);version(r);
+    if(!/^report_[a-f0-9]{32}$/.test(String(r.reportId)))throw new Error();ids.portfolio(r.portfolioId);
+    en(r.kind,['visitor','owner_appeal']);en(r.status,['new','under_review','resolved','dismissed']);
+    text(r.publicRoute,160);text(r.reasonCode,80);utc(r.createdAt);date(r.expiresAt);
+    if(r.reportedContentId!==undefined)text(r.reportedContentId,160);
+    if(r.description!==undefined)text(r.description,500);
+    if(r.reviewedAt!==undefined)utc(r.reviewedAt);if(r.reviewedBy!==undefined)ids.account(r.reviewedBy);
+    if(r.resolutionCode!==undefined)text(r.resolutionCode,80);
+    return r as unknown as import('../../domain/persistence/models.ts').AbuseReportRecord;
+  }catch{throw new PersistedRecordRejected();}
+}
+export function parseDeletionOperationRecord(raw:unknown):import('../../domain/persistence/models.ts').DeletionOperationRecord{
+  try{const r=obj(raw,['operationId','accountId','idempotencyHash','stage','checkpoint','portfolioId','attemptCount',
+    'createdAt','updatedAt','finishedAt','lastErrorCode','schemaVersion']);version(r);
+    ids.operation(r.operationId);ids.account(r.accountId);
+    if(!/^[a-f0-9]{64}$/.test(String(r.idempotencyHash)))throw new Error();
+    en(r.stage,['requested','processing','completed','failed_retryable']);integer(r.attemptCount,1000);
+    utc(r.createdAt);utc(r.updatedAt);
+    if(r.checkpoint!==undefined)text(r.checkpoint,64);if(r.portfolioId!==undefined)ids.portfolio(r.portfolioId);
+    if(r.finishedAt!==undefined)utc(r.finishedAt);if(r.lastErrorCode!==undefined)text(r.lastErrorCode,80);
+    return r as unknown as import('../../domain/persistence/models.ts').DeletionOperationRecord;
   }catch{throw new PersistedRecordRejected();}
 }

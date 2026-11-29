@@ -2,7 +2,7 @@
   "name": "gildedin",
   "version": "0.1.0",
   "private": true,
-  "description": "GildedIn - Issues 1-17: consent-based contact, aggregate analytics and opt-in public discovery (production NO-GO)",
+  "description": "GildedIn - Issues 1-18: audited administration, moderation, private exports and reconciled account deletion (production NO-GO)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -76,7 +76,10 @@
     "verify:issue16:full": "npm run verify:issue16:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
     "check:engagement-contracts": "node scripts/check-engagement-contracts.mjs",
     "verify:issue17:offline": "npm run verify:issue16:offline && npm run check:engagement-contracts && npm run typecheck:domain",
-    "verify:issue17:full": "npm run verify:issue17:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
+    "verify:issue17:full": "npm run verify:issue17:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
+    "check:governance-contracts": "node scripts/check-governance-contracts.mjs",
+    "verify:issue18:offline": "npm run verify:issue17:offline && npm run check:governance-contracts && npm run typecheck:domain",
+    "verify:issue18:full": "npm run verify:issue18:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
   },
   "dependencies": {
     "next": "16.2.4",

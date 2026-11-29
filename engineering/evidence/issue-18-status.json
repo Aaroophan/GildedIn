@@ -1,0 +1,238 @@
+{
+  "project": "GildedIn",
+  "issue": 18,
+  "date": "2026-11-29",
+  "overall": "SOURCE_IMPLEMENTED_669_SYNTHETIC_TESTS_PASS_PRODUCTION_ACCEPTANCE_BLOCKED",
+  "productionDecision": "NO_GO",
+  "sourceAuthority": [
+    "01-system-overview.md",
+    "02-requirements-and-scope.md",
+    "03-ui-ux.md",
+    "04-c4-diagrams.md",
+    "05-data-model.md",
+    "06-api-design.md",
+    "07-security-design.md",
+    "08-storage-and-sync-strategy.md",
+    "09-error-handling-and-logging.md",
+    "10-deployment-strategy.md",
+    "11-testing-strategy.md",
+    "12-architecture-decision-record.md",
+    "13-implementation-plan.md"
+  ],
+  "checks": {
+    "offlineCommand": "npm run verify:issue18:offline",
+    "offline": "PASS",
+    "totalSyntheticTests": 669,
+    "priorIssuesSyntheticTests": 612,
+    "newIssue18UnitTests": 31,
+    "newIssue18FakeMongoTests": 26,
+    "failures": 0,
+    "skipped": 0,
+    "governanceContracts": "PASS",
+    "sourceBoundaries": "PASS_305_modules",
+    "domainTypeScript": "PASS",
+    "sourceTsTsxParseCount": 357,
+    "sourceSyntaxErrors": 0,
+    "canonicalDocuments": "13_UNCHANGED_SHA256_MATCH",
+    "fullApplicationTypecheck": "FAIL_DEPENDENCIES_ABSENT",
+    "productionBuild": "NOT_RUN"
+  },
+  "riskGates": {
+    "actualMongoTransactionsValidatorsTtl": "BLOCKED",
+    "actualObjectStoreDeleteReadBackAndBackups": "BLOCKED",
+    "actualLiveCDNAllPublicSurfaces": "BLOCKED",
+    "actualIdentityBrowserCsrfAndCookie": "BLOCKED",
+    "actualSharedRedisAndIngressTrust": "BLOCKED",
+    "actualTurnstileCspAndReplay": "BLOCKED",
+    "browserAccessibilityAndNextBuild": "BLOCKED",
+    "legalPrivacyAndRetentionReview": "BLOCKED",
+    "providerZeroChargeAndTerms": "BLOCKED",
+    "previousIssueLaunchGates": "BLOCKED"
+  },
+  "subissues": [
+    {
+      "id": "18.1",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "IAM-006",
+        "SEC-002",
+        "SEC-010",
+        "ADM-003"
+      ],
+      "verificationIds": [
+        "T-IAM-06",
+        "T-SEC-02",
+        "T-SEC-10",
+        "T-ADM-03"
+      ],
+      "notes": "Apex-only current-role admin authorization and restricted reads; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.2",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ADM-002",
+        "SEC-009"
+      ],
+      "verificationIds": [
+        "T-ADM-02",
+        "T-SEC-09"
+      ],
+      "notes": "Anonymous bounded abuse report, approved release, restricted queue and hard admission; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.3",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ADM-001",
+        "TEN-009",
+        "AI-004",
+        "SEC-010"
+      ],
+      "verificationIds": [
+        "T-ADM-01",
+        "T-TEN-09",
+        "T-AI-04",
+        "T-SEC-10"
+      ],
+      "notes": "Live whole-portfolio policy generation and audited transactional suspension; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.4",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ADM-001",
+        "CNT-006",
+        "SEC-010"
+      ],
+      "verificationIds": [
+        "T-ADM-01",
+        "T-CNT-06",
+        "T-SEC-10"
+      ],
+      "notes": "Live per-item policy overlay with immutable release and public projection filtering; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.5",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ADM-002",
+        "ADM-003",
+        "SEC-010"
+      ],
+      "verificationIds": [
+        "T-ADM-02",
+        "T-ADM-03",
+        "T-SEC-10"
+      ],
+      "notes": "Conditional moderation decision, bounded owner appeal, redacted security audit; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.6",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ADM-003",
+        "OPS-004",
+        "OPS-005"
+      ],
+      "verificationIds": [
+        "T-ADM-03",
+        "T-OPS-04",
+        "T-OPS-05"
+      ],
+      "notes": "Admin-only compact service status and honest unknown provider health; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.7",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "SEC-012",
+        "OPS-006",
+        "OPS-007",
+        "AI-002"
+      ],
+      "verificationIds": [
+        "T-SEC-12",
+        "T-OPS-06",
+        "T-OPS-07",
+        "T-AI-02"
+      ],
+      "notes": "Observed data-use privacy notice, owner release/AI/contact/statistics controls; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.8",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ACC-001",
+        "TEN-002",
+        "SEC-012"
+      ],
+      "verificationIds": [
+        "T-ACC-01",
+        "T-TEN-02",
+        "T-SEC-12"
+      ],
+      "notes": "Recent-auth owner scoped portable ZIP; verified media manifest and private response; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.9",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ACC-002",
+        "PUB-008",
+        "TEN-009",
+        "SEC-012"
+      ],
+      "verificationIds": [
+        "T-ACC-02",
+        "T-PUB-08",
+        "T-TEN-09",
+        "T-SEC-12"
+      ],
+      "notes": "Immediate account/public denial, idempotent cleanup and verified object deletion; live host/provider/browser/legal acceptance not performed"
+    },
+    {
+      "id": "18.10",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ADM-001",
+        "ADM-002",
+        "ADM-003",
+        "ACC-001",
+        "ACC-002",
+        "SEC-010",
+        "SEC-012"
+      ],
+      "verificationIds": [
+        "T-ADM-01",
+        "T-ADM-02",
+        "T-ADM-03",
+        "T-ACC-01",
+        "T-ACC-02",
+        "T-SEC-10",
+        "T-SEC-12"
+      ],
+      "notes": "Synthetic regression and cross-boundary threat evidence; live host/provider/browser/legal acceptance not performed"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ export function proxy(request:NextRequest){
   const tenantPublicMedia=decision.kind==='tenant-host'&&request.method==='GET'&&
     /^\/api\/v1\/public\/media\/[a-z0-9-]+\/[a-f0-9-]+$/.test(path);
   const tenantEngagement=decision.kind==='tenant-host'&&
-    ((request.method==='POST'&&['/api/v1/public/contact','/api/v1/public/interaction'].includes(path))||
+    ((request.method==='POST'&&['/api/v1/public/contact','/api/v1/public/interaction','/api/v1/public/report'].includes(path))||
       (request.method==='GET'&&path==='/api/v1/public/statistics'));
   const tenantGilden=decision.kind==='tenant-host'&&
     ((request.method==='POST'&&path==='/api/v1/public/gilden')||
@@ -41,7 +41,8 @@ export function proxy(request:NextRequest){
   const bytes=new Uint8Array(18);crypto.getRandomValues(bytes);
   const nonce=btoa(String.fromCharCode(...bytes));
   const security={...makeSecurityHeaders(classifyRoute(path),{
-    nonce,verifiedTls:false,publicCacheApproved:false})};
+    nonce,verifiedTls:false,publicCacheApproved:false,
+    turnstileHostVerified:process.env.APP_TURNSTILE_HOST_VERIFIED==='true'})};
   // Active public page metadata is policy-derived in Node; unlisted pages emit noindex there.
   // Do not set a contradictory edge noindex on otherwise indexable release HTML.
   const forwarded=new Headers(request.headers);

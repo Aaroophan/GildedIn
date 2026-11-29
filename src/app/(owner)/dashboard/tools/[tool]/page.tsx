@@ -7,6 +7,7 @@ import FeedSettings from '@/ui/owner/feed-settings.tsx';
 import GildenSettings from '@/ui/owner/gilden-settings.tsx';
 import OwnerInbox from '@/ui/owner/inbox.tsx';
 import OwnerAnalytics from '@/ui/owner/analytics.tsx';
+import OwnerExportDeletion from '@/ui/owner/export-deletion.tsx';
 export const dynamic='force-dynamic';
 const labels:Record<string,[string,string]>={
   sections:['Sections & collections','The visual section manager will arrive with the canvas editor. You can edit your initial Hero content now.'],
@@ -17,11 +18,14 @@ const labels:Record<string,[string,string]>={
   analytics:['Analytics','Aggregate-only recorded page and click counts, subject to operator privacy checks; visitor profiling is not enabled.'],
   seo:['SEO & discovery','Search-engine preferences are saved privately and become active only after explicit publication.'],
   feeds:['Writing & integrations','One RSS or Medium feed, owner-reviewed summaries, and public GitHub metadata.'],
-  exports:['Exports & deletion','Secure export and irreversible deletion, with recent-auth safeguards, will arrive with Issue 18. No data operation is initiated here.']};
+  exports:['Exports & deletion','Account-level portable export and irreversible deletion with fresh authentication and explicit confirmation.']};
 export default async function ToolPage({params}:{params:Promise<{tool:string}>}){
   const tool=(await params).tool;
   if(!OWNER_TOOLS.includes(tool))notFound();
-  const {account,portfolio}=await requireOwnerPage();if(!portfolio)redirect('/dashboard/onboarding');
+  const {account,portfolio}=await requireOwnerPage();
+  if(tool==='exports')return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">PRIVATE / DATA RIGHTS</p>
+    <h1>Exports &amp; account deletion</h1><OwnerExportDeletion/></main>;
+  if(!portfolio)redirect('/dashboard/onboarding');
   if(tool==='publishing')return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">OWNER-ONLY / PUBLICATION</p>
     <h1>Publications</h1><p>Validate, deliberately activate and restore immutable revisions. Draft changes never publish themselves.</p>
     <PublicationManager portfolioId={portfolio.portfolioId} accountId={account.accountId}

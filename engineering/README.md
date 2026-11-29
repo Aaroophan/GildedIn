@@ -1,3 +1,9 @@
+# Current engineering milestone — Issue 18: administration, moderation and privacy lifecycle
+
+Source-implemented restricted apex admin, safety reporting, live moderation overlays, owner appeals, private export ZIPs and account-deletion journal with provider-confirmed physical cleanup. **669/669 synthetic tests passed**, plus architecture/source checks. Deletion first denies public/AI access; completion is never claimed while media deletion remains unverified. **Production NO-GO** until real runtime, database transactions, provider erasure, CDN/host, legal and browser acceptance. Read [Issue 18 setup](issue-18-setup.md), [governance contracts](administration/contracts.md), [evidence](evidence/issue-18-report.md) and [status ledger](evidence/issue-18-status.json). All specifications remain unchanged; earlier milestones below are historical.
+
+---
+
 # Current engineering milestone — Issue 17: contact, aggregate analytics and discovery
 
 Source-implemented owner-consented, text-only public contact; private 30-day inbox; shared fail-closed abuse admission; optional aggregate-only interaction metrics; draft-selected plus live-opted public stats; and currently eligible owner-opted directory discovery. **612/612 synthetic tests pass. Production NO-GO** until the real provider, browser, legal and zero-charge gates are verified. Read [Issue 17 setup](issue-17-setup.md), [trust contracts](engagement/contracts.md), [verification report](evidence/issue-17-report.md), and [status ledger](evidence/issue-17-status.json). All canonical specifications remain unchanged. Prior Issue 16 and older sections below are historical.

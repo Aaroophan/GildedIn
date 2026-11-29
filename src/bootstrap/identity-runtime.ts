@@ -147,3 +147,20 @@ export async function requireEngagementAdmission(){
   const {RedisEngagementAdmission}=await import('../infrastructure/engagement/redis-admission.ts');
   return new RedisEngagementAdmission(env.REDIS_REST_URL,env.REDIS_REST_TOKEN,env.AUTH_SECRET);
 }
+
+/** Issue 18 live privileged actions. No HTTP handler imports raw Mongo collections. */
+export async function requireModerationWorkspace(){
+  const runtime=await loadRuntime();
+  const {MongoModerationWorkspace}=await import('../infrastructure/mongodb/moderation-workspace.ts');
+  return new MongoModerationWorkspace(runtime.db,runtime.transactions);
+}
+
+/** Export is in-memory, session-authorized and never staged publicly. Production original
+ * media byte export/physical deletion remains blocked until a reviewed private provider exists. */
+export async function requireAccountLifecycle(){
+  const env=loadServerEnvironment(),runtime=await loadRuntime();
+  const {MongoAccountLifecycle}=await import('../infrastructure/mongodb/account-lifecycle.ts');
+  const objects=env.APP_ENV==='local'&&env.MEDIA_PROVIDER==='filesystem'?
+    new LocalPrivateObjectStore(resolve(process.cwd(),'.gildedin-local-media')):null;
+  return new MongoAccountLifecycle(runtime.db,runtime.transactions,objects);
+}

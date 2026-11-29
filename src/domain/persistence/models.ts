@@ -117,7 +117,7 @@ export interface ModerationPolicyRecord {policyId:string;portfolioId:PortfolioId
   scope:'portfolio'|'content_item'|'route'|'media'|'ai';targetId?:string;
   effect:'deny_public'|'deny_ai'|'quarantine'|'suspend';reasonCode:string;
   issuedByAdminAccountId:AccountId;active:boolean;issuedAt:UTC;liftedAt?:UTC;
-  expiresAt?:Date;securityVersion:number;schemaVersion:1;}
+  expiresAt?:Date;securityVersion:number;previousStatus?:PortfolioStatus;schemaVersion:1;}
 export interface ContactMessageRecord {messageId:string;portfolioId:PortfolioId;receivedAt:UTC;
   expiresAt:Date;sender:{name:string;email:string;organization?:string};subject?:string;
   body:string;consentNoticeVersion:string;status:'new'|'read'|'flagged'|'deleted';
@@ -131,7 +131,12 @@ export interface ExternalFeedRecord {feedId:'primary';portfolioId:PortfolioId;pr
   updatedAt:UTC;lastAttemptAt?:UTC;lastSuccessAt?:UTC;lastErrorCode?:string;
   lastGithubAttemptAt?:UTC;githubCache?:GitHubPublicPreview[];
   previews:ArticlePreview[];schemaVersion:1;}
-export interface AbuseReportRecord {reportId:string;portfolioId:PortfolioId;status:'open'|'triaged'|'closed';
-  reasonCode:string;createdAt:UTC;expiresAt?:Date;schemaVersion:1;}
+export interface AbuseReportRecord {reportId:string;portfolioId:PortfolioId;
+  reportedContentId?:string;publicRoute:string;kind:'visitor'|'owner_appeal';
+  status:'new'|'under_review'|'resolved'|'dismissed';reasonCode:string;
+  description?:string;createdAt:UTC;expiresAt:Date;reviewedAt?:UTC;
+  reviewedBy?:AccountId;resolutionCode?:string;schemaVersion:1;}
 export interface DeletionOperationRecord {operationId:OperationId;accountId:AccountId;
-  stage:'requested'|'processing'|'completed'|'failed_retryable';updatedAt:UTC;schemaVersion:1;}
+  idempotencyHash:string;stage:'requested'|'processing'|'completed'|'failed_retryable';
+  checkpoint?:string;portfolioId?:PortfolioId;attemptCount:number;createdAt:UTC;
+  updatedAt:UTC;finishedAt?:UTC;lastErrorCode?:string;schemaVersion:1;}

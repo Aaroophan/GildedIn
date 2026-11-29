@@ -697,3 +697,19 @@ img,svg,video{max-width:100%}
 .gi-analytics-table th,.gi-analytics-table td {border-bottom:1px solid var(--gi-border,#476078);padding:.6rem;text-align:left;}
 .gi-directory-page>h1 {margin-bottom:1rem;}
 .gi-directory-search input {width:min(100%,600px);}
+/* Issue 18: safety and administrative interfaces use ordinary accessible controls. */
+.gi-public-report{max-width:32rem;margin:1rem 0;text-align:left}
+.gi-public-report summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.gi-public-report form,.gi-admin-detail,.gi-admin-console section{display:grid;gap:.9rem}
+.gi-public-report label,.gi-admin-console label,.gi-owner-panel label{display:grid;gap:.35rem;min-width:0}
+.gi-public-report input,.gi-public-report select,.gi-public-report textarea,
+.gi-admin-console input,.gi-admin-console select,.gi-owner-panel input,.gi-owner-panel textarea{
+  max-width:100%;box-sizing:border-box;min-height:2.6rem;color:inherit;background:transparent;
+  border:1px solid var(--gi-border, #64748b);border-radius:.35rem;padding:.5rem}
+.gi-admin-console{display:grid;gap:1.25rem;max-width:100%}
+.gi-admin-console .gi-owner-panel,.gi-admin-detail{min-width:0;overflow-wrap:anywhere}
+.gi-admin-diagnostics{white-space:pre-wrap;overflow:auto;max-height:19rem;font-size:.82rem}
+.gi-admin-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.gi-public-report button,.gi-admin-console button,.gi-owner-panel button{min-height:2.5rem}
+.gi-public-report :focus-visible,.gi-admin-console :focus-visible,.gi-owner-panel :focus-visible{
+  outline:3px solid var(--gi-focus, #58a6ff);outline-offset:3px}

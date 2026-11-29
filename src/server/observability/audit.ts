@@ -1,7 +1,7 @@
 /** Bounded security audit port. The Mongo durability implementation belongs to Issue 3. */
 import type { AccountId, PortfolioId, OperationId } from '../../shared/domain/identifiers.ts';
 export type SecurityAuditKind =
-  'session.issue'|'provider.register'|'provider.link'|'provider.unlink'|'session.revoke'|'account.delete'|'publication.activate'|
+  'account.export'|'session.issue'|'provider.register'|'provider.link'|'provider.unlink'|'session.revoke'|'account.delete'|'publication.activate'|
   'portfolio.create'|'portfolio.rename'|'portfolio.visibility.change'|'portfolio.disable'|'portfolio.enable'|'portfolio.engagement.change'|
   'ai.approval.change'|'media.erase'|'moderation.change'|'admin.access'|'admin.role.change'|'secret.rotate';
 export type SecurityAuditOutcome = 'intent'|'accepted'|'denied'|'failed';
@@ -19,7 +19,7 @@ export interface SecurityAuditEvent {
 export class AuditStorageUnavailable extends Error {
   constructor() {super('AUDIT_STORAGE_UNAVAILABLE');this.name='AuditStorageUnavailable';}
 }
-const securityKinds=new Set(['session.issue','provider.register','provider.link','provider.unlink','session.revoke','account.delete','publication.activate',
+const securityKinds=new Set(['account.export','session.issue','provider.register','provider.link','provider.unlink','session.revoke','account.delete','publication.activate',
 'portfolio.create','portfolio.rename','portfolio.visibility.change','portfolio.disable','portfolio.enable','portfolio.engagement.change',
 'ai.approval.change','media.erase','moderation.change','admin.access','admin.role.change','secret.rotate']);
 export function projectSecurityAudit(source:SecurityAuditEvent):SecurityAuditEvent {
