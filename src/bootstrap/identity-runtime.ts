@@ -80,6 +80,15 @@ export async function requireMediaWorkspace():Promise<MongoMediaWorkspace>{
 }
 
 /** An injected Next revalidation call is a hint, not a CDN propagation proof. */
+export async function requireFeedWorkspace():Promise<import('../infrastructure/mongodb/feed-workspace.ts').MongoFeedWorkspace>{
+  const env=loadServerEnvironment(),runtime=await loadRuntime();
+  const {MongoFeedWorkspace}=await import('../infrastructure/mongodb/feed-workspace.ts');
+  // On production this may only be enabled after egress proof on that exact host.
+  // Without it the safe manual metadata path remains usable, never a raw fetch fallback.
+  return new MongoFeedWorkspace(runtime.db,runtime.content,{remoteEnabled:
+    env.FEATURE_RSS_SYNC==='on'&&env.APP_PINNED_EGRESS_VERIFIED==='true'&&
+    (env.APP_ENV==='local'||env.APP_ENV==='production')});
+}
 export async function requirePublicationWorkspace():Promise<MongoPublicationWorkspace>{
   const env=loadServerEnvironment();
   if(!env.AUTH_SECRET)throw new ConfigurationDenied('publication-requires-auth-secret');

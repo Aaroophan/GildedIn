@@ -1,3 +1,9 @@
+# Current engineering milestone — Issue 15
+
+One owner RSS/Medium feed, owner-reviewed manual links, SSRF-protected optional refresh, GitHub public metadata and release-bound Blog/search are source-implemented. **529/529 local synthetic regression tests pass; 0 failures.** Remote fetching stays disabled until actual egress pinning is proven on the chosen host. Full Next/browser/Mongo/OAuth/provider/rights acceptance remains **BLOCKED**, production **NO-GO**. Refer to [Issue 15 setup](issue-15-setup.md), [trust contracts](integrations/contracts.md), [evidence](evidence/issue-15-report.md) and [per-subissue status](evidence/issue-15-status.json). Issue 14 and older records below are retained as historical evidence.
+
+---
+
 # Current engineering milestone - Issue 14
 
 Public pages, project case studies, experience/reference listings, release-only search, SEO, OG images, current-policy sitemap/robots and the owner-only SEO draft editor are source-implemented and covered by 492 passing offline regression/synthetic tests. This **does not close** browser, real provider or release-security acceptance; production remains **NO-GO**. Read [Issue 14 setup](issue-14-setup.md), [public delivery contracts](delivery/contracts.md), [Issue 14 evidence](evidence/issue-14-report.md) and [Issue 14 status ledger](evidence/issue-14-status.json). Earlier milestones below are retained as historical records.

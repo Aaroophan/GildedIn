@@ -4,7 +4,7 @@ import type {OwnerPageContext} from '../../server/owner/context.ts';
 import {ownerLifecycle} from '../../domain/onboarding/model.ts';
 import DashboardSignOut from './sign-out.tsx';
 const tools=[['sections','Sections & collections'],['media','Media'],['publishing','Publications'],
-  ['gilden','Gilden privacy'],['inbox','Inbox'],['analytics','Analytics'],['seo','SEO & discovery'],
+  ['gilden','Gilden privacy'],['inbox','Inbox'],['analytics','Analytics'],['seo','SEO & discovery'],['feeds','Writing & integrations'],
   ['exports','Exports & deletion']] as const;
 export const OWNER_TOOLS:readonly string[]=tools.map(x=>x[0]);
 export function OwnerShell({ctx,children}:{ctx:OwnerPageContext;children:ReactNode}){

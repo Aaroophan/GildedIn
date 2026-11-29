@@ -1,0 +1,170 @@
+{
+  "project": "GildedIn",
+  "issue": 15,
+  "date": "2026-11-29",
+  "overall": "SOURCE_IMPLEMENTED_529_SYNTHETIC_TESTS_PASS_PRODUCTION_ACCEPTANCE_BLOCKED",
+  "productionDecision": "NO_GO",
+  "sourceAuthority": [
+    "02-requirements-and-scope.md",
+    "07-security-design.md",
+    "05-data-model.md",
+    "06-api-design.md",
+    "08-storage-and-sync-strategy.md",
+    "03-ui-ux.md",
+    "01-system-overview.md",
+    "04-c4-diagrams.md",
+    "09-error-handling-and-logging.md",
+    "10-deployment-strategy.md",
+    "11-testing-strategy.md",
+    "12-architecture-decision-record.md",
+    "13-implementation-plan.md"
+  ],
+  "checks": {
+    "offlineCommand": "npm run verify:issue15:offline",
+    "offline": "PASS",
+    "totalSyntheticTests": 529,
+    "priorIssuesSyntheticTests": 492,
+    "newIssue15UnitTests": 20,
+    "newIssue15FakeMongoTests": 17,
+    "failures": 0,
+    "skipped": 0,
+    "integrationContracts": "PASS",
+    "sourceBoundaries": "PASS",
+    "domainTypeScript": "PASS",
+    "sourceTsTsxParseCount": 275,
+    "sourceSyntaxErrors": 0,
+    "fullApplicationTypecheck": "FAIL_DEPENDENCIES_ABSENT",
+    "productionBuild": "NOT_RUN"
+  },
+  "riskGates": {
+    "actualPinnedHostEgressAndDNSRebinding": "BLOCKED",
+    "actualExternalFeedAndGitHubRequests": "BLOCKED",
+    "realMongoDBTransactionsAndIndexes": "BLOCKED",
+    "realOAuthCookieAndCSP": "BLOCKED",
+    "realNextProductionBuild": "BLOCKED",
+    "browserNoJavascriptAndKeyboard": "BLOCKED",
+    "externalMediaLicensingAndConsent": "BLOCKED",
+    "wildcardDnsTlsCdnLiveRevocation": "BLOCKED",
+    "absoluteZeroChargeProviderEligibility": "BLOCKED"
+  },
+  "subissues": [
+    {
+      "id": "15.1",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CNT-010",
+        "SEC-005"
+      ],
+      "notes": "One typed feed config/owner UI and schema. Live session and Mongo behavior blocked."
+    },
+    {
+      "id": "15.2",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "SEC-005",
+        "SEC-004"
+      ],
+      "notes": "HTTPS, all-address DNS vetting, connect pin, redirect and size/time limits; host-specific egress proof blocked."
+    },
+    {
+      "id": "15.3",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CNT-010",
+        "SEC-004",
+        "SEC-005"
+      ],
+      "notes": "Closed-vocabulary RSS/Atom parser, DTD/ENTITY denial, sanitized metadata; real external feeds blocked."
+    },
+    {
+      "id": "15.4",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "PARTIAL_BLOCKED",
+      "requirements": [
+        "CNT-010",
+        "SEC-005"
+      ],
+      "notes": "Manual owner-reviewed HTTPS article links and persistence; optional remote link-preview enrichment deferred, manual remains usable."
+    },
+    {
+      "id": "15.5",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CNT-010",
+        "OPS-005"
+      ],
+      "notes": "Explicit leased sync, cooldown and last good cache. Remote sync disabled pending verified host."
+    },
+    {
+      "id": "15.6",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CNT-010",
+        "PUB-002"
+      ],
+      "notes": "Stale IDs flagged and source change clears cache without deleting selected or released articles."
+    },
+    {
+      "id": "15.7",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CNT-009",
+        "SEC-005",
+        "OPS-005"
+      ],
+      "notes": "Public GitHub repository metadata adapter, cache, rate control, optional selected draft snapshot. Live egress/rate-limit not verified."
+    },
+    {
+      "id": "15.8",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CNT-010",
+        "PUB-002",
+        "SEO-001"
+      ],
+      "notes": "Selected articles frozen into valid immutable release and Blog HTML/search; real Next SSR/CDN blocked."
+    },
+    {
+      "id": "15.9",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "SEC-005",
+        "SEC-007"
+      ],
+      "notes": "Narrow YouTube consent island with fallback; publisher rights and browser/CSP validation blocked."
+    },
+    {
+      "id": "15.10",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CNT-010",
+        "SEC-005",
+        "OPS-005"
+      ],
+      "notes": "20 unit +17 fake-Mongo tests plus 492 prior tests. Live abuse/privacy/provider gates blocked."
+    }
+  ],
+  "openSpecificationConflict": "ADR-032/409-versus-412 retained; not rewritten",
+  "noRealProviderEvidenceClaimed": true,
+  "sourceDocsModified": false,
+  "baselineIssue14Correction": "Deleted obsolete src/app/robots.ts conflicting with host-aware route"
+}

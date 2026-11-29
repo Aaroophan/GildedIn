@@ -17,6 +17,7 @@ import type {PortfolioId,ReleaseId,OperationId,MediaId} from '../../shared/domai
 import {parsePortfolioId,parseReleaseId,parseOperationId} from '../../shared/domain/identifiers.ts';
 import {canonicalJson} from '../../shared/domain/limits.ts';
 import {compilePublishRelease,restorableContent} from '../../domain/publishing/compiler.ts';
+import {parseSelectedArticles,parseGithubSnapshots} from '../../domain/integrations/feed.ts';
 import type {PublishValidationReport} from '../../domain/publishing/compiler.ts';
 import {PublicationDenied} from '../../domain/publishing/errors.ts';
 import {ContentDenied} from '../../domain/content/errors.ts';
@@ -340,7 +341,9 @@ export class MongoPublicationWorkspace {
           {$inc:{publicationFence:1}},{session});
         if(fence.matchedCount!==1)throw new PublicationDenied('PUBLISH_MEDIA_UNAVAILABLE');
       }
-      const candidate:DraftRecord={...current,...restored,theme:release.payload.theme as Record<string,unknown>,
+      const candidate:DraftRecord={...current,...restored,externalArticles:parseSelectedArticles(release.payload.externalArticles??[]),
+        githubPublicPreviews:parseGithubSnapshots(release.payload.githubPublicPreviews??[]),
+        theme:release.payload.theme as Record<string,unknown>,
         navigation:{},seo:{},aiApprovals:{},rendererVersion:release.rendererVersion,
         revision:current.revision+1,updatedAt:this.now().toISOString(),updatedBy:a.accountId,
         draftMutationId:mutationId,draftMutationFingerprint:finger,

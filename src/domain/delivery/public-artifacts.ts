@@ -7,6 +7,8 @@ import {COMPOSITION_SCHEMA_VERSION,COMPOSITION_COMPILER_VERSION,COMPONENT_REGIST
   COMPOSITION_SERIALIZER_VERSION} from '../composition/types.ts';
 import {parsePublicRoute} from '../tenancy/routing.ts';
 import {parseCanonicalSlug} from '../../shared/domain/validation.ts';
+import {parseSelectedArticles,parseGithubSnapshots} from '../integrations/feed.ts';
+import type {SelectedArticle,GitHubPublicPreview} from '../integrations/feed.ts';
 
 export type SearchKind='hero'|'projects'|'experience'|'education'|'skills'|'references'|'publications'|'other';
 export interface PublicSearchEntry {sourceId:string;kind:SearchKind;route:string;title:string;text:string;}
@@ -17,7 +19,7 @@ export interface PublicItem {contentId:string;collectionId:string;kind:string;sl
 export interface PublicMedia {mediaId:string;alt:string;decorative:boolean;width?:number;height?:number;}
 export interface PublicContent {profile:{displayName:string;identityLabel:string;introduction:string};
   sections:PublicSection[];items:PublicItem[];plan:SemanticRenderPlan;mediaIds:ReadonlySet<string>;media:ReadonlyMap<string,PublicMedia>;
-  searchIndex:PublicSearchIndex;}
+  searchIndex:PublicSearchIndex;articles:SelectedArticle[];githubPreviews:GitHubPublicPreview[];}
 export interface PublicSuppression {contentIds?:readonly string[];routes?:readonly string[];mediaIds?:readonly string[];}
 
 const SAFE_KINDS=new Set<SearchKind>(['hero','projects','experience','education','skills','references','publications','other']);
@@ -193,6 +195,16 @@ export function publicContentFromRelease(release:ReleaseRecord,suppression:Publi
   const routes=release.manifest.enabledRoutes.filter(r=>!suppression.routes?.includes(r));
   const searchIndex=compilePublicSearch(stableSource,routes);
   searchIndex.documents=searchIndex.documents.filter(d=>!blocked.has(d.sourceId));
+  // No live feed reads: only selected metadata from the SAME immutable release.
+  const blog=sections.find(s=>s.type==='blog');
+  const articles=blog?parseSelectedArticles(payload.externalArticles??[]).filter(a=>a.visible&&!blocked.has(a.contentId)):[];
+  const blogDefinition=definitions.find(s=>s.type==='blog');
+  if(blog&&blogDefinition?.searchEligible===true)for(const a of articles)if(a.searchEligible&&searchIndex.documents.length<100)
+    searchIndex.documents.push({sourceId:a.contentId,kind:'other',route:'/',title:a.title,
+      text:`${a.title} ${a.excerpt}`.slice(0,700)});
+  const publicProjectUrls=new Set(publicItems(payload,sections,blocked)
+    .filter(i=>i.kind==='projects'&&typeof i.fields.source_url==='string').map(i=>i.fields.source_url as string));
+  const githubPreviews=parseGithubSnapshots(payload.githubPublicPreviews??[]).filter(p=>publicProjectUrls.has(p.canonicalUrl));
   const blockedMedia=new Set([...suppression.mediaIds??[],...mediaIdsForSuppressedItems(release,suppression.contentIds??[])]);
   const mediaIds=new Set<string>(),media=new Map<string,PublicMedia>();
   for(const m of recordArray(payload.publishedMedia,30))if(typeof m.mediaId==='string'&&
@@ -201,5 +213,5 @@ export function publicContentFromRelease(release:ReleaseRecord,suppression:Publi
       decorative:m.decorative===true,
       ...(typeof m.width==='number'?{width:m.width}:{}),...(typeof m.height==='number'?{height:m.height}:{})});
   }
-  return {profile,sections,items:publicItems(payload,sections,blocked),plan,mediaIds,media,searchIndex};
+  return {profile,sections,items:publicItems(payload,sections,blocked),plan,mediaIds,media,searchIndex,articles,githubPreviews};
 }

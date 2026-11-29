@@ -614,3 +614,17 @@ img,svg,video{max-width:100%}
 .gi-public-gallery-dialog form{display:flex;justify-content:flex-end;margin-bottom:.75rem}
 .gi-public-gallery-dialog img{max-width:100%;max-height:72dvh;object-fit:contain;display:block;margin:auto}
 .gi-public-gallery-dialog figcaption{text-align:center;padding-top:.75rem}
+
+/* Issue 15: released external previews remain legible without script or remote media. */
+.gi-public-video-preview{margin-block:1.5rem;padding:1.25rem;border:1px solid var(--gi-border,#4d6681);border-radius:12px}
+.gi-public-video-preview iframe{width:100%;aspect-ratio:16/9;border:0;max-width:860px;display:block;margin-block:1rem}
+.gi-public-video-preview button{min-height:44px;padding:.7rem 1rem;cursor:pointer}
+.gi-public-video-preview a:focus-visible,.gi-public-video-preview button:focus-visible{outline:3px solid #ffdb70;outline-offset:3px}
+.gi-feed-workspace{display:grid;gap:1rem;max-width:980px}
+.gi-feed-workspace fieldset{border:0;padding:0;display:grid;gap:.5rem;margin-block:1rem}
+.gi-feed-workspace input:not([type=checkbox]),.gi-feed-workspace textarea,.gi-feed-workspace select{min-width:0;width:100%;max-width:100%;padding:.75rem;border:1px solid #52738c;border-radius:.5rem;background:#111f32;color:#f5f8fc}
+.gi-feed-workspace .gi-feed-entry{border-top:1px solid #48627b;padding:1rem 0;overflow-wrap:anywhere}
+.gi-feed-workspace button{min-height:44px;margin:.25rem;padding:.65rem .9rem;cursor:pointer}
+.gi-feed-workspace button:focus-visible,.gi-feed-workspace input:focus-visible,.gi-feed-workspace a:focus-visible{outline:3px solid #ffdc81;outline-offset:3px}
+.gi-feed-workspace button:disabled{opacity:.55;cursor:not-allowed}
+.gi-feed-workspace .gi-feed-entry label{display:inline-flex;gap:.35rem;align-items:center;margin-right:.8rem}

@@ -21,6 +21,8 @@ import {parseOwnerSeo} from '../../domain/delivery/seo-settings.ts';
 import {importJsonSchema,parseCollectionDefinition} from '../../domain/content/schema.ts';
 import {previewSchemaChange} from '../../domain/content/migration.ts';
 import {ContentDenied} from '../../domain/content/errors.ts';
+import {parseSelectedArticles,parseGithubSnapshots} from '../../domain/integrations/feed.ts';
+import type {SelectedArticle,GitHubPublicPreview} from '../../domain/integrations/feed.ts';
 import {parseRichText} from '../../domain/content/rich-text.ts';
 import type {ContentDraftShape,FieldDefinition,CollectionDefinition} from '../../domain/content/types.ts';
 import {shape,integer,string,ensureJson} from '../../domain/content/strict.ts';
@@ -228,8 +230,27 @@ export class MongoContentRepository {
     return this.save(actor,id,{expectedRevision,clientMutationId,operations:[{type:'putSeo',seo}]},
       async stored=>({...parseContentDraft(stored),seo:seo as unknown as Record<string,unknown>}));
   }
+  /** Owner reviewed external previews become part of one revision-controlled PRIVATE draft.
+   * The feed cache itself does not modify published releases or owner-authored selections. */
+  async putExternalArticles(actor:AuthenticatedActor,id:PortfolioId,raw:unknown,
+    expectedRevision:number,clientMutationId:string):Promise<ContentSaveResult>{
+    const articles=parseSelectedArticles(raw);
+    if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0||
+       !/^[A-Za-z0-9_-]{8,96}$/.test(clientMutationId))throw new ContentDenied('CONTENT_INVALID');
+    return this.save(actor,id,{expectedRevision,clientMutationId,operations:[{type:'putExternalArticles',articles}]},
+      async stored=>({...parseContentDraft(stored),externalArticles:articles}));
+  }
+  async putGithubPreviews(actor:AuthenticatedActor,id:PortfolioId,raw:unknown,
+    expectedRevision:number,clientMutationId:string):Promise<ContentSaveResult>{
+    const githubPublicPreviews=parseGithubSnapshots(raw);
+    if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0||
+       !/^[A-Za-z0-9_-]{8,96}$/.test(clientMutationId))throw new ContentDenied('CONTENT_INVALID');
+    return this.save(actor,id,{expectedRevision,clientMutationId,
+      operations:[{type:'putGithubPreviews',githubPublicPreviews}]},
+      async stored=>({...parseContentDraft(stored),githubPublicPreviews}));
+  }
   private async save(actor:AuthenticatedActor,id:PortfolioId,cmd:MutationCommand,
-    make:(stored:DraftRecord)=>Promise<ContentDraftShape & {theme?:Record<string,unknown>;seo?:Record<string,unknown>}>):Promise<ContentSaveResult>{
+    make:(stored:DraftRecord)=>Promise<ContentDraftShape & {theme?:Record<string,unknown>;seo?:Record<string,unknown>;externalArticles?:SelectedArticle[];githubPublicPreviews?:GitHubPublicPreview[]}>):Promise<ContentSaveResult>{
     const fingerprint=sha256({expectedRevision:cmd.expectedRevision,operations:cmd.operations});
     return this.transaction(async session=>{
       const stored=await this.readOwned(actor,id,session,false);
@@ -246,11 +267,15 @@ export class MongoContentRepository {
         parseDesignTheme(output.theme) as unknown as Record<string,unknown>;
       const seo=output.seo===undefined?stored.seo:
         parseOwnerSeo(output.seo) as unknown as Record<string,unknown>;
+      const externalArticles=output.externalArticles===undefined?stored.externalArticles:
+        parseSelectedArticles(output.externalArticles);
+      const githubPublicPreviews=output.githubPublicPreviews===undefined?stored.githubPublicPreviews:
+        parseGithubSnapshots(output.githubPublicPreviews);
       await this.verifyMedia(actor,id,candidate,session);
       const timestamp=this.validTime();
       const normalized:DraftRecord={...stored,profile:candidate.profile,sections:candidate.sections,
         collectionDefinitions:candidate.collectionDefinitions,contentCollections:candidate.contentCollections,
-        nodes:candidate.nodes,mediaRefs:candidate.mediaRefs,theme,seo,revision:stored.revision+1,
+        nodes:candidate.nodes,mediaRefs:candidate.mediaRefs,theme,seo,externalArticles,githubPublicPreviews,revision:stored.revision+1,
         draftMutationId:cmd.clientMutationId,draftMutationFingerprint:fingerprint,
         draftMutationLedger:[...(stored.draftMutationLedger??[]),
           {clientMutationId:cmd.clientMutationId,fingerprint,revision:stored.revision+1}].slice(-16),

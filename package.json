@@ -67,7 +67,10 @@
     "verify:issue13:full": "npm run verify:issue13:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
     "check:public-contracts": "node scripts/check-public-contracts.mjs",
     "verify:issue14:offline": "npm run verify:issue13:offline && npm run check:public-contracts && npm run typecheck:domain",
-    "verify:issue14:full": "npm run verify:issue14:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
+    "verify:issue14:full": "npm run verify:issue14:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
+    "check:integrations-contracts": "node scripts/check-integrations-contracts.mjs",
+    "verify:issue15:offline": "npm run verify:issue14:offline && npm run check:integrations-contracts && npm run typecheck:domain",
+    "verify:issue15:full": "npm run verify:issue15:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
   },
   "dependencies": {
     "next": "16.2.4",

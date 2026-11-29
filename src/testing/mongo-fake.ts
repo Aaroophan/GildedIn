@@ -40,6 +40,7 @@ function mutate(doc:Doc,update:MongoMutation){
     for(const [key,value] of Object.entries(body)){
       if(key.includes('.')||key==='__proto__')throw new Error('FAKE_UNSAFE_UPDATE_KEY');
       if(operator==='$set')doc[key]=copy(value);
+      else if(operator==='$unset')delete doc[key];
       else if(operator==='$inc')doc[key]=((doc[key] as number)??0)+(value as number);
       else throw new Error('FAKE_UNSUPPORTED_UPDATE');
     }

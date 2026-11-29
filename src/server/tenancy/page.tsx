@@ -16,6 +16,8 @@ import {TechnicalFrame} from '../../ui/design/technical-frame.tsx';
 import {ThemeScope} from '../../ui/design/theme-scope.tsx';
 import {IntroHeading} from '../../ui/design/intro.tsx';
 import {GalleryLightbox} from '../../ui/delivery/gallery-lightbox.tsx';
+import {ConsentVideoEmbed} from '../../ui/delivery/consent-video-embed.tsx';
+import {parseEmbed} from '../../domain/integrations/feed.ts';
 
 interface PageOptions {slug:string;rest?:string[];form:'path'|'subdomain';query?:string;category?:string;}
 type Allowed=Extract<PublicRouteResult,{kind:'allowed'}>;
@@ -122,6 +124,12 @@ function DetailFields({item,result,model,form}:{item:PublicItem;result:Allowed;m
     </dl>
     {links.length?<div className="gi-public-externals">{links.map(x=><a key={x.key} href={x.url!}
       rel="noopener noreferrer" target="_blank">{x.label} <span aria-hidden="true">↗</span></a>)}</div>:null}
+    {model.githubPreviews.filter(p=>p.canonicalUrl===fields.source_url).map(p=><aside
+      key={p.repoKey} className="gi-public-detail-section" aria-label="Public GitHub repository metadata">
+      <h2>Public repository</h2><p><strong>{p.title}</strong>{p.language?` · ${p.language}`:''}</p>
+      {p.description?<p>{p.description}</p>:null}
+      <p><a href={p.canonicalUrl} rel="noopener noreferrer external" target="_blank">Visit source on GitHub</a></p>
+    </aside>)}
     {extras.map(key=>{
       const label=key[0].toUpperCase()+key.slice(1),value=fields[key];let content:ReactNode=null;
       try{
@@ -132,8 +140,22 @@ function DetailFields({item,result,model,form}:{item:PublicItem;result:Allowed;m
       }catch{content=null;}
       return content?<section key={key} className="gi-public-detail-section"><h2>{label}</h2>{content}</section>:null;
     })}
+    {typeof fields.video_url==='string'?<SafeProjectVideo url={fields.video_url}/>:null}
     <ProjectGallery item={item} model={model} result={result}/>
   </>;
+}
+function SafeProjectVideo({url}:{url:string}){
+  try{return <ConsentVideoEmbed preview={parseEmbed({url,title:'Project video'})}/>;}catch{return null;}
+}
+function BlogCards({model}:{model:PublicContent}){
+  return <div className="gi-public-cards">{model.articles.length?model.articles.map(a=><TechnicalFrame
+    key={a.contentId} as="article" className="gi-public-card" intensity="subtle">
+    <p className="gi-public-categories">{a.source==='manual'?'Owner selected':'Feed preview'} · {a.sourceLabel}</p>
+    <h3>{a.title}</h3>{a.publishedAt?<time dateTime={a.publishedAt}>{a.publishedAt.slice(0,10)}</time>:null}
+    {a.excerpt?<p>{a.excerpt}</p>:null}
+    <a href={a.canonicalUrl} target="_blank" rel="noopener noreferrer external">
+      Read original article <span aria-hidden="true">↗</span></a>
+  </TechnicalFrame>):<p className="gi-public-muted">No reviewed articles have been published.</p>}</div>;
 }
 function ItemCards({items,result,form}:{items:readonly PublicItem[];result:Allowed;form:PageOptions['form']}):ReactNode{
   if(!items.length)return <p className="gi-public-muted">No published entries are available in this section.</p>;
@@ -191,7 +213,7 @@ export async function publicPage(options:PageOptions){
   const root=result.route.kind==='root';
   const extras=new Map<string,ReactNode>();
   for(const s of model.sections){
-    if(!s.hasVisualNodes&&s.type!=='hero'){
+    if(!s.hasVisualNodes&&s.type!=='hero'&&s.type!=='blog'){
       const items=model.items.filter(i=>i.kind===s.type);
       extras.set(s.sectionId,<div className="gi-public-fallback-section" key={s.sectionId}>
         <h2>{s.title}</h2>{items.length?<ItemCards items={items} result={result} form={options.form}/>:
@@ -223,6 +245,12 @@ export async function publicPage(options:PageOptions){
         <SemanticComposition plan={model.plan} nonce={nonce} basePath={basePath} theme={theme}
           sectionExtras={extras} mediaUrl={id=>model.mediaIds.has(id)?mediaPath(result,id):null}
           enableCinematic={true}/>
+        {model.sections.some(s=>s.type==='blog')?<section aria-labelledby="gi-blog-title" className="gi-public-directory">
+          <p className="gi-eyebrow">External writing / Released links</p>
+          <h2 id="gi-blog-title">Writing & articles</h2>
+          <p className="gi-public-muted">Summaries only. Articles open at their original publishers.</p>
+          <BlogCards model={model}/>
+        </section>:null}
         {result.release.manifest.enabledRoutes.includes('/search')?<SearchForm result={result} form={options.form}/>:null}
       </>:null}
       {result.route.kind==='project-detail'&&item?<article className="gi-public-article">

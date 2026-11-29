@@ -104,6 +104,7 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
     collectionDefinitions:{bsonType:'array',maxItems:100},contentCollections:{bsonType:'array',maxItems:100},
     nodes:{bsonType:'array',maxItems:20},theme:{bsonType:'object'},navigation:{bsonType:'object'},
     seo:{bsonType:'object'},aiApprovals:{bsonType:'object'},mediaRefs:{bsonType:'array',maxItems:30},
+    externalArticles:{bsonType:'array',maxItems:20},githubPublicPreviews:{bsonType:'array',maxItems:10},
     createdAt:utc,updatedAt:utc,updatedBy:uuid}),
   releases:fixedRecord(['releaseId','portfolioId','sequence','publicationOperationId','contentHash','canonicalPayloadBytes','payload','schemaVersion'],{
     releaseId:uuid,portfolioId:uuid,sequence:number(),publicationOperationId:uuid,
@@ -151,9 +152,12 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
   auditEvents:fixedRecord(['eventId','operationId','kind','accountId','createdAt','expiresAt','schemaVersion'],{
     eventId:str(100),operationId:uuid,kind:str(50),accountId:uuid,portfolioId:uuid,
     createdAt:date,expiresAt:date,result:str(40),reasonCode:str(80)}),
-  externalFeeds:fixedRecord(['feedId','portfolioId','provider','state','schemaVersion'],{
-    feedId:str(100),portfolioId:uuid,provider:str(50),state:str(40),updatedAt:utc,expiresAt:date,
-    previews:{bsonType:'array',maxItems:20}}),
+  externalFeeds:fixedRecord(['feedId','portfolioId','provider','state','revision','enabled','syncing','schemaVersion'],{
+    feedId:{enum:['primary']},portfolioId:uuid,provider:{enum:['medium_rss']},
+    state:{enum:['disabled','ready','error']},revision:number(),enabled:{bsonType:'bool'},syncing:{bsonType:'bool'},
+    kind:{enum:['rss_url','medium_username']},configuredSource:str(2048),updatedAt:utc,
+    lastAttemptAt:utc,lastSuccessAt:utc,syncLeaseUntil:utc,lastErrorCode:str(80),lastGithubAttemptAt:utc,
+    previews:{bsonType:'array',maxItems:20},githubCache:{bsonType:'array',maxItems:10}}),
   deletionOperations:fixedRecord(['operationId','accountId','stage','schemaVersion'],{
     operationId:uuid,accountId:uuid,stage:str(40),updatedAt:utc}),
   authLinkIntents:fixedRecord(['intentHash','accountId','sessionLookupId','provider','state','expiresAt','schemaVersion'],{

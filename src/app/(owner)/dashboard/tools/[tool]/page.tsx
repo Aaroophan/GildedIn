@@ -3,6 +3,7 @@ import {requireOwnerPage} from '@/server/owner/context.ts';
 import {OWNER_TOOLS} from '@/ui/owner/shell.tsx';
 import PublicationManager from '@/ui/owner/publication-manager.tsx';
 import SeoSettings from '@/ui/owner/seo-settings.tsx';
+import FeedSettings from '@/ui/owner/feed-settings.tsx';
 export const dynamic='force-dynamic';
 const labels:Record<string,[string,string]>={
   sections:['Sections & collections','The visual section manager will arrive with the canvas editor. You can edit your initial Hero content now.'],
@@ -12,6 +13,7 @@ const labels:Record<string,[string,string]>={
   inbox:['Contact inbox','Consent-based contact submissions and owner-only inbox will arrive with Issue 17. No messages are currently served here.'],
   analytics:['Analytics','Privacy-conscious aggregate analytics are not enabled until Issue 17. No visitor tracking is activated by this page.'],
   seo:['SEO & discovery','Search-engine preferences are saved privately and become active only after explicit publication.'],
+  feeds:['Writing & integrations','One RSS or Medium feed, owner-reviewed summaries, and public GitHub metadata.'],
   exports:['Exports & deletion','Secure export and irreversible deletion, with recent-auth safeguards, will arrive with Issue 18. No data operation is initiated here.']};
 export default async function ToolPage({params}:{params:Promise<{tool:string}>}){
   const tool=(await params).tool;
@@ -22,6 +24,10 @@ export default async function ToolPage({params}:{params:Promise<{tool:string}>})
     <PublicationManager portfolioId={portfolio.portfolioId} accountId={account.accountId}
       initialDraftRevision={portfolio.draftRevision} initialActiveReleaseId={portfolio.activeReleaseId}
       canonicalUrl={portfolio.canonicalUrl}/></main>;
+  if(tool==='feeds')return <main id="main" className="gi-owner-main">
+    <p className="gi-eyebrow">OWNER-ONLY / EXTERNAL WRITING</p><h1>Writing &amp; integrations</h1>
+    <p>Review remote previews, maintain manual links and save a private article snapshot. Nothing changes publicly until Publish.</p>
+    <FeedSettings portfolioId={portfolio.portfolioId}/></main>;
   if(tool==='seo')return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">OWNER-ONLY / SEARCH</p>
     <h1>SEO &amp; discovery</h1><p>Control the next published release’s search metadata. This never changes the currently active public release.</p>
     <SeoSettings portfolioId={portfolio.portfolioId}/></main>;

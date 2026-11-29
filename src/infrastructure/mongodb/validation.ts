@@ -3,6 +3,7 @@ import {parseAccountId,parsePortfolioId,parseReleaseId,parseMediaId,parseOperati
 import {assertPlainCommand,assertSafeJsonValue,parseCanonicalSlug,parseUtcTimestamp,parseBoundedText} from '../../shared/domain/validation.ts';
 import {canonicalJson,PRODUCT_LIMITS,validatePublishedByteCount} from '../../shared/domain/limits.ts';
 import {PersistedRecordRejected} from './driver.ts';
+import {parseSelectedArticles,parseGithubSnapshots} from '../../domain/integrations/feed.ts';
 import type {AccountRecord,PortfolioRecord,DraftRecord,ReleaseRecord,MediaRecord,PublishOperationRecord,
   ModerationPolicyRecord,ContactMessageRecord,AnalyticsDailyRecord,AIContextRecord} from '../../domain/persistence/models.ts';
 
@@ -26,13 +27,15 @@ function validateSafeDraftNested(data:Record<string,unknown>){
   for(const key of ['profile','theme','navigation','seo','aiApprovals'])obj(data[key],Object.keys((data[key]??{}) as object));
   for(const key of ['sections','collectionDefinitions','contentCollections','nodes'])array(data[key],key==='nodes'?20:100);
   array(data.mediaRefs,PRODUCT_LIMITS.originalMediaFilesPerPortfolio).forEach(parseMediaId);
+  if(data.externalArticles!==undefined)parseSelectedArticles(data.externalArticles);
+  if(data.githubPublicPreviews!==undefined)parseGithubSnapshots(data.githubPublicPreviews);
   // Full bounded data engine authoring schemas arrive in Issue 6; reject unsafe JSON now.
   for(const key of ['profile','sections','collectionDefinitions','contentCollections','nodes','theme','navigation','seo','aiApprovals'])
     assertSafeJsonValue(data[key],16);
   // Snapshot transport has its own bound; the 100 KiB public limit applies to RELEASE only.
   if(Buffer.byteLength(canonicalJson({profile:data.profile,sections:data.sections,
     collectionDefinitions:data.collectionDefinitions,contentCollections:data.contentCollections,nodes:data.nodes,
-    theme:data.theme,navigation:data.navigation,seo:data.seo,aiApprovals:data.aiApprovals}), 'utf8')>512*1024)
+    theme:data.theme,navigation:data.navigation,seo:data.seo,aiApprovals:data.aiApprovals,externalArticles:data.externalArticles??[],githubPublicPreviews:data.githubPublicPreviews??[]}), 'utf8')>512*1024)
     throw new PersistedRecordRejected();
 }
 
@@ -76,7 +79,9 @@ export function parsePortfolioRecord(raw:unknown):PortfolioRecord{
 export function parseDraftRecord(raw:unknown):DraftRecord{
   try{const r=obj(raw,['portfolioId','revision','schemaVersion','rendererVersion','draftMutationId',
     'draftMutationFingerprint','draftMutationLedger','publicationFence','profile','sections','collectionDefinitions','contentCollections','nodes',
-    'theme','navigation','seo','aiApprovals','mediaRefs','createdAt','updatedAt','updatedBy']);version(r);
+    'theme','navigation','seo','aiApprovals','mediaRefs','externalArticles','githubPublicPreviews','createdAt','updatedAt','updatedBy']);version(r);
+    if(r.externalArticles!==undefined)parseSelectedArticles(r.externalArticles);
+    if(r.githubPublicPreviews!==undefined)parseGithubSnapshots(r.githubPublicPreviews);
     ids.portfolio(r.portfolioId);ids.account(r.updatedBy);integer(r.revision);if(r.publicationFence!==undefined)integer(r.publicationFence);text(r.rendererVersion,40);
     if(r.draftMutationId!==undefined)text(r.draftMutationId,96);
     if(r.draftMutationFingerprint!==undefined&&!/^[a-f0-9]{64}$/.test(String(r.draftMutationFingerprint)))throw new Error();

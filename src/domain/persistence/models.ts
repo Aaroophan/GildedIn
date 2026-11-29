@@ -1,5 +1,6 @@
 /** Domain-owned persistence record shapes. No Mongo driver or web framework dependencies. */
 import type { AccountId, PortfolioId, ReleaseId, MediaId, OperationId } from '../../shared/domain/identifiers.ts';
+import type {ArticlePreview,SelectedArticle,GitHubPublicPreview} from '../integrations/feed.ts';
 
 export type UTC = string;
 export type AccountStatus = 'active'|'suspended'|'deleting';
@@ -45,6 +46,9 @@ export interface DraftRecord {
   contentCollections:unknown[]; nodes:unknown[]; theme:Record<string,unknown>;
   navigation:Record<string,unknown>; seo:Record<string,unknown>;
   aiApprovals:Record<string,unknown>; mediaRefs:MediaId[];
+  /** Private snapshot of owner-reviewed metadata. Included only on explicit Publish. */
+  externalArticles?:SelectedArticle[];
+  githubPublicPreviews?:GitHubPublicPreview[];
   createdAt:UTC; updatedAt:UTC; updatedBy:AccountId;
 }
 export interface ReleaseRecord {
@@ -119,9 +123,12 @@ export interface ContactMessageRecord {messageId:string;portfolioId:PortfolioId;
 export interface AnalyticsDailyRecord {portfolioId:PortfolioId;day:string;
   metricKey:'page_view'|'project_click'|'outbound_click'|'ai_start'|'ai_success'|'ai_unavailable';
   targetId?:string;count:number;updatedAt:UTC;schemaVersion:1;}
-export interface ExternalFeedRecord {feedId:string;portfolioId:PortfolioId;provider:'medium_rss'|'github_public';
-  state:'disabled'|'ready'|'error';updatedAt:UTC;expiresAt?:Date;
-  previews:{title:string;canonicalUrl:string;publishedAt?:UTC}[];schemaVersion:1;}
+export interface ExternalFeedRecord {feedId:'primary';portfolioId:PortfolioId;provider:'medium_rss';
+  state:'disabled'|'ready'|'error';revision:number;kind?:'rss_url'|'medium_username';
+  configuredSource?:string;enabled:boolean;syncing:boolean;syncLeaseUntil?:UTC;
+  updatedAt:UTC;lastAttemptAt?:UTC;lastSuccessAt?:UTC;lastErrorCode?:string;
+  lastGithubAttemptAt?:UTC;githubCache?:GitHubPublicPreview[];
+  previews:ArticlePreview[];schemaVersion:1;}
 export interface AbuseReportRecord {reportId:string;portfolioId:PortfolioId;status:'open'|'triaged'|'closed';
   reasonCode:string;createdAt:UTC;expiresAt?:Date;schemaVersion:1;}
 export interface DeletionOperationRecord {operationId:OperationId;accountId:AccountId;

@@ -1,3 +1,13 @@
+# GildedIn — Issue 15 source implementation
+
+This updated project contains **Issues 1–15**, all **12 unchanged canonical specifications** and the unchanged implementation plan. Issue 15 adds one configurable Medium/RSS source, a bounded SSRF-safe network adapter, hardened RSS/Atom previews, manual article links, an owner writing/integrations workspace, reviewed public GitHub metadata, immutable release-only Blog cards/search, and a consent-gated YouTube player. No public render fetches remote sources. **Production: NO-GO**.
+
+**Local evidence:** `npm run verify:issue15:offline` passed **529/529 synthetic and regression tests**, 0 failed/0 skipped. Domain TypeScript, 230 source import boundaries, contract/security/CI checks and 275 TS/TSX parser checks passed. `npm run typecheck` could not pass because the application environment lacks required npm libraries, so no full Next.js build/live OAuth/Mongo/browser/host proof is claimed. Remote RSS/GitHub fetching defaults OFF until real pinned-egress eligibility is proved; manual links remain available.
+
+Begin with [Issue 15 setup](engineering/issue-15-setup.md), [integration trust contract](engineering/integrations/contracts.md), [actual evidence](engineering/evidence/issue-15-report.md) and [subissue status ledger](engineering/evidence/issue-15-status.json). The existing host-aware robots route was restored by removing its conflicting legacy `robots.ts` sibling. All pre-Issue-15 README material below is historical. No uploaded `.env`, personal/prototype media or dependencies are redistributed.
+
+---
+
 # GildedIn - Issue 14 source implementation
 
 **Current source milestone: Issues 1-14. Production: NO-GO.** The full source is updated for release-only, server-rendered public portfolio homepages, bounded section/detail routes, owner-approved search, SEO metadata and social preview generation, host-aware robots/sitemap, and live-policy moderation/visibility. Every public read is driven from an active immutable release, never an editable draft. Conditional public media remains image-only; public PDFs remain denied without vetted scanning.

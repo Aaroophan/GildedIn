@@ -14,6 +14,7 @@ import {canonicalJson,PRODUCT_LIMITS,utf8ByteCount} from '../../shared/domain/li
 import {compilePublicSearch} from '../delivery/public-artifacts.ts';
 import {composeOgSvg} from '../delivery/og.ts';
 import {readOwnerSeo} from '../delivery/seo-settings.ts';
+import {parseSelectedArticles,parseGithubSnapshots,parseGithubRepo} from '../integrations/feed.ts';
 
 export interface PublishValidationReport {valid:boolean;revision:number;canonicalPayloadBytes:number;
   limitBytes:number;blockers:CompilationIssue[];warnings:CompilationIssue[];mediaRefs:string[];routes:string[];}
@@ -174,18 +175,42 @@ export function compilePublishRelease(draft:DraftRecord,media:readonly MediaReco
       if(title)projectOg[item.slug]=composeOgSvg(title,display);
     }
   }
+  // Only explicitly selected, visible, owner-reviewed metadata can enter this release.
+  // A feed outage/sync after this point cannot change these bytes.
+  let publicArticles=[] as ReturnType<typeof parseSelectedArticles>;
+  try{
+    const hasBlog=visible?.sections.some(s=>s.type==='blog')??false;
+    publicArticles=hasBlog?parseSelectedArticles(draft.externalArticles??[]).filter(a=>a.visible):[];
+  }catch{blockers.push(issue('external_article_invalid','externalArticles',
+    'Review article metadata before publication.','Remove invalid or duplicate external articles.'));}
+  let githubPreviews=[] as ReturnType<typeof parseGithubSnapshots>;
+  try{
+    const approvedUrls=new Set((visible?.contentCollections??[]).flatMap(c=>{
+      const def=visible?.collectionDefinitions.find(d=>d.collectionId===c.collectionId);
+      return def?.kind==='projects'?c.items.filter(i=>i.publicFieldIds.includes('source_url')&&
+        typeof i.fields.source_url==='string').map(i=>i.fields.source_url as string):[];
+    }));
+    githubPreviews=parseGithubSnapshots(draft.githubPublicPreviews??[]).filter(p=>
+      approvedUrls.has(p.canonicalUrl));
+  }catch{blockers.push(issue('github_preview_invalid','githubPublicPreviews',
+    'Review public repository metadata before publishing.','Remove unapproved or invalid repository previews.'));}
   const seoArtifact={title:cleanSeo(seo.title,160)??`${display} | ${identity}`.slice(0,160),
     description:cleanSeo(seo.description,300)??intro.slice(0,200),
     canonicalPath:`/${slug}`,routes:[...routes],indexingEnabled:seo.indexingEnabled===true,
     ogSvg:composeOgSvg(display,identity),projectOg};
   const searchArtifact=compilePublicSearch(visible??source,routes);
+  if(visible?.sections.some(s=>s.type==='blog'&&s.searchEligible)){
+    for(const article of publicArticles)if(article.searchEligible&&searchArtifact.documents.length<100)
+      searchArtifact.documents.push({sourceId:article.contentId,kind:'other',route:'/',title:article.title,
+        text:`${article.title} ${article.excerpt}`.slice(0,700)});
+  }
   const publicMedia=[...mediaRefs].filter(id=>approved.has(id)).sort().map(id=>{
     const m=safeMedia.get(id)!;return {mediaId:id,kind:m.kind,variant:m.kind==='image'?'display':'pdf',
       ...(m.kind==='image'?{alt:m.altText??'',decorative:m.decorative??false}:{}),
       ...(m.image?{width:m.image.width,height:m.image.height}:{})};
   });
   const payload:Record<string,unknown>={profile:{displayName:display,identityLabel:identity,introduction:intro},
-    sections:visible?.sections??[],contentCollections:visible?.contentCollections??[],
+    sections:visible?.sections??[],contentCollections:visible?.contentCollections??[],externalArticles:publicArticles,githubPublicPreviews:githubPreviews,
     composition:plan.plan??null,theme:safeTheme,
     publicSettings:{navigation:['/'],robots:'policy-controlled'},publishedMedia:publicMedia,
     restoreSource:{...(visible??{profile:{},sections:[],collectionDefinitions:[],contentCollections:[],nodes:[],mediaRefs:[]}),

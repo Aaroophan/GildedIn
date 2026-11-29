@@ -34,6 +34,8 @@ export const serverEnvironmentSchema = z.object({
   FEATURE_AI_PLATFORM: switchFlag,
   FEATURE_UPLOADS_PLATFORM: switchFlag,
   FEATURE_RSS_SYNC: switchFlag,
+  // Operator attestation after host-specific pinned TCP egress and DNS tests (not auto-approved).
+  APP_PINNED_EGRESS_VERIFIED: z.enum(['true','false']).default('false'),
   FEATURE_REGISTRATION: switchFlag,
   AI_GLOBAL_MESSAGE_LIMIT: positiveInt.max(100000).default(100),
   MEDIA_GLOBAL_SAFE_BYTES: positiveInt.max(10737418240).default(15728640),
@@ -68,5 +70,5 @@ export function redactedEnvironmentSummary(env: ServerEnvironment) {
     providerKeysConfigured: { google: Boolean(env.AUTH_GOOGLE_SECRET), github: Boolean(env.AUTH_GITHUB_SECRET),
       redis: Boolean(env.REDIS_REST_TOKEN), groq: Boolean(env.GROQ_API_KEY) },
     features: { ai: env.FEATURE_AI_PLATFORM, uploads: env.FEATURE_UPLOADS_PLATFORM,
-      rss: env.FEATURE_RSS_SYNC, registration: env.FEATURE_REGISTRATION } });
+      rss: env.FEATURE_RSS_SYNC, pinnedEgressVerified:env.APP_PINNED_EGRESS_VERIFIED==='true', registration: env.FEATURE_REGISTRATION } });
 }

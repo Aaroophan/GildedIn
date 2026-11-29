@@ -1,6 +1,7 @@
 /** MongoDB-backed tenant repositories. All queries are constructed server-side with fixed names and
  * predicates; never pass through client Mongo filters, projections, operators or owner identifiers.
  */
+import {parseSelectedArticles} from '../../domain/integrations/feed.ts';
 import {createHash} from 'node:crypto';
 import type {AccountId,PortfolioId,ReleaseId,MediaId,OperationId} from '../../shared/domain/identifiers.ts';
 import type {AuthenticatedActor} from '../../domain/identity/contracts.ts';
@@ -152,6 +153,15 @@ export class MongoPublicReleaseReader implements PublicReleaseReader {
         if(!Array.isArray(contents))return {kind:'denied',reason:'policy_unavailable'};
         for(const c of contents)if(c&&typeof c==='object'&&Array.isArray(c.items))
           for(const item of c.items)if(item&&typeof item.contentId==='string')ids.add(item.contentId);
+        // Issue 15: reviewed Blog article IDs also belong to this immutable release.
+        // Keep the unresolved-target fail-closed rule; do not authorize arbitrary
+        // moderation identifiers merely because an external feed exists.
+        const sections=ready.payload.sections;
+        if(Array.isArray(sections)&&sections.some(s=>s&&typeof s==='object'&&
+          s.type==='blog'&&s.visible===true)){
+          const articles=parseSelectedArticles(ready.payload.externalArticles??[]);
+          for(const article of articles)if(article.visible)ids.add(article.contentId);
+        }
         for(const id of suppressedContentIds)if(!ids.has(id))return {kind:'denied',reason:'policy_unavailable'};
       }
       return {kind:'allowed',portfolioId:id,activeReleaseId:p.activeReleaseId,

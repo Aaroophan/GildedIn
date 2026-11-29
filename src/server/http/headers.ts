@@ -11,7 +11,7 @@ export function makeSecurityHeaders(routeClass: RouteSecurityClass, options: {
   // No 'unsafe-eval', third-party script, wildcard iframe or owner-defined JavaScript.
   const csp=["default-src 'none'",`script-src 'self' 'nonce-${options.nonce}'`,
     `style-src 'self' 'nonce-${options.nonce}'`,"img-src 'self' data:","font-src 'self'",
-    "connect-src 'self'","form-action 'self'",`frame-ancestors '${routeClass==='preview'?'self':'none'}'`,"base-uri 'none'","object-src 'none'",...(options.verifiedTls?['upgrade-insecure-requests']:[])].join('; ');
+    "connect-src 'self'",...(routeClass==='public'?["frame-src https://www.youtube-nocookie.com"]:[]),"form-action 'self'",`frame-ancestors '${routeClass==='preview'?'self':'none'}'`,"base-uri 'none'","object-src 'none'",...(options.verifiedTls?['upgrade-insecure-requests']:[])].join('; ');
   const headers: Record<string,string>={
     'Content-Security-Policy':csp,
     'X-Content-Type-Options':'nosniff',
