@@ -16,7 +16,8 @@ const features=[
 ] as const;
 async function publishedExamples():Promise<PublicDirectoryItem[]>{
   try{const env=loadServerEnvironment();
-    return (await (await requireTenancyRepository()).directory(env.APP_CANONICAL_ORIGIN)).slice(0,3);
+    return (await (await requireTenancyRepository()).searchDirectory(env.APP_CANONICAL_ORIGIN,
+      {query:'',tag:'',cursor:null,limit:3})).items;
   }catch{return [];} // Missing provider is not evidence of an eligible published example.
 }
 export default async function HomePage(){
@@ -45,6 +46,7 @@ export default async function HomePage(){
         </TechnicalFrame>)}
       </div>
     </section>
+    <p><a className="gi-link-button" href="/directory">Browse the public portfolio directory</a></p>
     <section id="gi-portfolios" className="gi-feature-section" aria-labelledby="gi-portfolios-heading">
       <p className="gi-eyebrow">RELEASED WORK ONLY</p><h2 className="gi-section-heading" id="gi-portfolios-heading">Published portfolios</h2>
       {examples.length?<div className="gi-feature-grid">{examples.map(e=><TechnicalFrame key={e.portfolioId} as="article" className="gi-feature-card">

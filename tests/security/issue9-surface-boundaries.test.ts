@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const src=(name:string)=>readFileSync(new URL(`../../${name}`,import.meta.url),'utf8');
 test('9.1 marketing only reads policy-filtered public directory, not raw drafts or owner accounts',()=>{
   const page=src('src/app/(platform)/page.tsx');
-  assert.match(page,/\.directory\(env.APP_CANONICAL_ORIGIN\)/);
+  assert.match(page,/\.searchDirectory\(env.APP_CANONICAL_ORIGIN/);
   assert.match(page,/Create your portfolio/);
   assert.doesNotMatch(page,/getOwnedDraft|readPrivateAccount|\.collection\(|PRIVATE_PROJECT_SENTINEL/);
 });

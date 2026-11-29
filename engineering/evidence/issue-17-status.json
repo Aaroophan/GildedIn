@@ -1,0 +1,221 @@
+{
+  "project": "GildedIn",
+  "issue": 17,
+  "date": "2026-11-29",
+  "overall": "SOURCE_IMPLEMENTED_612_SYNTHETIC_TESTS_PASS_PRODUCTION_ACCEPTANCE_BLOCKED",
+  "productionDecision": "NO_GO",
+  "sourceAuthority": [
+    "01-system-overview.md",
+    "02-requirements-and-scope.md",
+    "03-ui-ux.md",
+    "04-c4-diagrams.md",
+    "05-data-model.md",
+    "06-api-design.md",
+    "07-security-design.md",
+    "08-storage-and-sync-strategy.md",
+    "09-error-handling-and-logging.md",
+    "10-deployment-strategy.md",
+    "11-testing-strategy.md",
+    "12-architecture-decision-record.md",
+    "13-implementation-plan.md"
+  ],
+  "checks": {
+    "offlineCommand": "npm run verify:issue17:offline",
+    "offline": "PASS",
+    "totalSyntheticTests": 612,
+    "priorIssuesSyntheticTests": 574,
+    "newIssue17UnitTests": 16,
+    "newIssue17FakeMongoTests": 22,
+    "failures": 0,
+    "skipped": 0,
+    "engagementContracts": "PASS",
+    "sourceBoundaries": "PASS",
+    "domainTypeScript": "PASS",
+    "sourceTsTsxParseCount": 328,
+    "sourceSyntaxErrors": 0,
+    "fullApplicationTypecheck": "FAIL_DEPENDENCIES_ABSENT",
+    "productionBuild": "NOT_RUN"
+  },
+  "riskGates": {
+    "actualRedisLuaAndHardZeroCharge": "BLOCKED",
+    "actualTrustedIngressIp": "BLOCKED",
+    "realTurnstileHostnameReplayAndCsp": "BLOCKED",
+    "realMongoValidationTtlTransactions": "BLOCKED",
+    "realNextBuildApiHydration": "BLOCKED",
+    "wcagKeyboardFocusZoom": "BLOCKED",
+    "realGpcDntNoVisitorIdentity": "BLOCKED",
+    "actualHostAndCdnLivePolicy": "BLOCKED",
+    "legalPrivacyAndRetentionReview": "BLOCKED",
+    "previousIssueLaunchGates": "BLOCKED"
+  },
+  "subissues": [
+    {
+      "id": "17.1",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CON-001",
+        "SEC-004",
+        "SEC-009"
+      ],
+      "verificationIds": [
+        "T-CON-01",
+        "T-SEC-04",
+        "T-SEC-09"
+      ],
+      "notes": "Consent, strict form, release and owner-private acknowledged storage; real HTTP/DB pending"
+    },
+    {
+      "id": "17.2",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "SEC-009",
+        "CON-001",
+        "OPS-001"
+      ],
+      "verificationIds": [
+        "T-SEC-09",
+        "T-CON-01",
+        "T-OPS-01"
+      ],
+      "notes": "Atomic simulated quotas and conditional Turnstile; actual host/proxy/Redis not verified"
+    },
+    {
+      "id": "17.3",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CON-001",
+        "TEN-002",
+        "SEC-002"
+      ],
+      "verificationIds": [
+        "T-CON-01",
+        "T-TEN-02",
+        "T-SEC-02"
+      ],
+      "notes": "Owner-only bounded inbox, status, delete and single export; real browser blocked"
+    },
+    {
+      "id": "17.4",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CON-001",
+        "ACC-002",
+        "SEC-012"
+      ],
+      "verificationIds": [
+        "T-CON-01",
+        "T-ACC-02",
+        "T-SEC-12"
+      ],
+      "notes": "Read-time 30-day expiry and TTL manifest plus bounded cleanup; real Mongo TTL not run"
+    },
+    {
+      "id": "17.5",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ANA-001",
+        "SEC-009",
+        "SEC-012"
+      ],
+      "verificationIds": [
+        "T-ANA-01",
+        "T-SEC-09",
+        "T-SEC-12"
+      ],
+      "notes": "Three allowlisted events stored only as daily aggregates; real edge/tracker unverified"
+    },
+    {
+      "id": "17.6",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ANA-001",
+        "TEN-002"
+      ],
+      "verificationIds": [
+        "T-ANA-01",
+        "T-TEN-02"
+      ],
+      "notes": "Owner aggregate dashboard with range bounds and no visitor history; browser blocked"
+    },
+    {
+      "id": "17.7",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "ANA-001",
+        "SEC-012",
+        "TEN-009"
+      ],
+      "verificationIds": [
+        "T-ANA-01",
+        "T-SEC-12",
+        "T-TEN-09"
+      ],
+      "notes": "Live opt-in and release-frozen keys with low-traffic suppression; real SSR/CSP blocked"
+    },
+    {
+      "id": "17.8",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "SEO-002",
+        "TEN-009",
+        "PRF-001"
+      ],
+      "verificationIds": [
+        "T-SEO-02",
+        "T-TEN-09",
+        "T-PRF-01"
+      ],
+      "notes": "Current-policy searchable directory excludes unlisted and private metadata; live CDN/browser blocked"
+    },
+    {
+      "id": "17.9",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "AI-008",
+        "CON-001"
+      ],
+      "verificationIds": [
+        "T-AI-08",
+        "T-CON-01"
+      ],
+      "notes": "Independent consented form no automatic Gilden transfer; keyboard/Zoom browser blocked"
+    },
+    {
+      "id": "17.10",
+      "sourceImplementation": "PASS",
+      "syntheticEvidence": "PASS",
+      "overallClosure": "BLOCKED",
+      "requirements": [
+        "CON-001",
+        "ANA-001",
+        "SEC-009",
+        "SEO-002"
+      ],
+      "verificationIds": [
+        "T-CON-01",
+        "T-ANA-01",
+        "T-SEC-09",
+        "T-SEO-02"
+      ],
+      "notes": "38 focused tests plus 574 inherited pass; full provider/host/browser proof blocked"
+    }
+  ]
+}

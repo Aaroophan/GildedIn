@@ -2,7 +2,7 @@
 /** Owner-only draft SEO preferences. No search or indexing state is activated until Publish. */
 import {useCallback,useEffect,useState} from 'react';
 import {ownerRequest,OwnerRequestError} from './request.ts';
-interface Seo {indexingEnabled:boolean;title?:string;description?:string;}
+interface Seo {indexingEnabled:boolean;title?:string;description?:string;publicStatsMetrics?:('page_view'|'project_click'|'outbound_click')[];directoryTags?:string[];}
 interface ResponsePayload{revision:number;seo:Seo;status?:string;}
 export default function SeoSettings({portfolioId}:{portfolioId:string}){
   const [saved,setSaved]=useState<ResponsePayload|null>(null);
@@ -43,6 +43,10 @@ export default function SeoSettings({portfolioId}:{portfolioId:string}){
       <label htmlFor="gi-seo-title">Search result title (optional, maximum 160 characters)</label>
       <input id="gi-seo-title" maxLength={160} value={seo.title??''}
         onChange={e=>setSeo(s=>({...s,title:e.target.value}))} placeholder="Defaults to your published name and professional label"/>
+      <label htmlFor="gi-directory-tags">Directory tags (optional, up to 8; comma-separated)</label>
+      <input id="gi-directory-tags" maxLength={240} value={(seo.directoryTags??[]).join(', ')}
+        onChange={e=>setSeo(s=>({...s,directoryTags:e.target.value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)}))}
+        placeholder="typescript, design systems"/>
       <label htmlFor="gi-seo-description">Search description (optional, maximum 300 characters)</label>
       <textarea id="gi-seo-description" maxLength={300} rows={3} value={seo.description??''}
         onChange={e=>setSeo(s=>({...s,description:e.target.value}))}

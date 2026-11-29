@@ -224,7 +224,9 @@ export function compilePublishRelease(draft:DraftRecord,media:readonly MediaReco
   const payload:Record<string,unknown>={gildenSources,gildenFaqs,profile:{displayName:display,identityLabel:identity,introduction:intro},
     sections:visible?.sections??[],contentCollections:visible?.contentCollections??[],externalArticles:publicArticles,githubPublicPreviews:githubPreviews,
     composition:plan.plan??null,theme:safeTheme,
-    publicSettings:{navigation:['/'],robots:'policy-controlled'},publishedMedia:publicMedia,
+    publicSettings:{navigation:['/'],robots:'policy-controlled',directoryTags:seo.directoryTags??[]},
+    publicStats:{enabled:!!seo.publicStatsMetrics?.length,metrics:seo.publicStatsMetrics??[]},
+    publishedMedia:publicMedia,
     restoreSource:{...(visible??{profile:{},sections:[],collectionDefinitions:[],contentCollections:[],nodes:[],mediaRefs:[]}),
       mediaRefs:[...mediaRefs].filter(id=>approved.has(id)).sort()}};
   const bytes=utf8ByteCount(canonicalJson(payload));

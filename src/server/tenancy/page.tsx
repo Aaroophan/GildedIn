@@ -20,6 +20,10 @@ import {ConsentVideoEmbed} from '../../ui/delivery/consent-video-embed.tsx';
 import {parseEmbed} from '../../domain/integrations/feed.ts';
 import GildenWidget from '../../ui/gilden/widget.tsx';
 import {publicGildenWidgetSettings} from '../gilden/available.ts';
+import ContactForm from '../../ui/delivery/contact-form.tsx';
+import InteractionTracker from '../../ui/delivery/interaction-tracker.tsx';
+import {requireEngagementWorkspace} from '../../bootstrap/identity-runtime.ts';
+import {loadServerEnvironment} from '../config/server.ts';
 
 interface PageOptions {slug:string;rest?:string[];form:'path'|'subdomain';query?:string;category?:string;}
 type Allowed=Extract<PublicRouteResult,{kind:'allowed'}>;
@@ -190,6 +194,7 @@ function PublicNav({result,model,form}:{result:Allowed;model:PublicContent;form:
       })}
       {routes.map(path=><li key={path}><a href={pageHref(result,form,path)}>{labels[path]}</a></li>)}
       {result.release.manifest.enabledRoutes.includes('/search')?<li><a href={pageHref(result,form,'/search')}>Search</a></li>:null}
+      {result.contactEnabled?<li><a href={`${pageHref(result,form,'/')}#gi-contact`}>Contact</a></li>:null}
     </ul></nav>
   </header>;
 }
@@ -214,6 +219,26 @@ export async function publicPage(options:PageOptions){
   const theme=readOwnerTheme(result.release.payload.theme);
   const gildenSettings=await publicGildenWidgetSettings(result);
   const root=result.route.kind==='root';
+  let publicStats:{from:string;to:string;approximate:boolean;metrics:Record<string,number>}|null=null;
+  try{if(root&&result.publicStatisticsEnabled){
+    publicStats=await (await requireEngagementWorkspace()).publicStatistics(result,30);
+  }}catch{/* Optional counters must never block published HTML. */}
+  let analyticsEnabled=false,turnstileSiteKey:undefined|string;
+  try{const env=loadServerEnvironment();analyticsEnabled=env.FEATURE_ANALYTICS_PLATFORM==='on'&&
+    env.APP_ANALYTICS_PRIVACY_VERIFIED==='true'&&env.APP_REDIS_QUOTA_VERIFIED==='true'&&
+    env.APP_TRUSTED_IP_HEADER_VERIFIED==='true'&&env.APP_ZERO_CHARGE_APPROVED==='true';
+    if(env.APP_TURNSTILE_HOST_VERIFIED==='true'&&env.TURNSTILE_SITE_KEY&&env.TURNSTILE_SECRET_KEY)
+      turnstileSiteKey=env.TURNSTILE_SITE_KEY;
+  }catch{/* Feature off until environment attested. */}
+  const interactionEndpoint=options.form==='subdomain'?'/api/v1/public/interaction':`/api/v1/public/${result.slug}/interaction`;
+  const contactEndpoint=options.form==='subdomain'?'/api/v1/public/contact':`/api/v1/public/${result.slug}/contact`;
+  const publishedProjects=model.items.filter(x=>x.kind==='projects'&&x.slug&&
+    result.release.manifest.enabledRoutes.includes(`/projects/${x.slug}`)).slice(0,20)
+    .map(x=>({slug:x.slug!,contentId:x.contentId}));
+  const approvedExternal=[...new Set([...model.items.flatMap(x=>Object.entries(x.fields)
+    .filter(([k,v])=>(k.endsWith('_url')||k==='url')&&typeof v==='string').map(([,v])=>v as string)),
+    ...model.articles.map(x=>x.canonicalUrl),...model.githubPreviews.map(x=>x.canonicalUrl)])].slice(0,60);
+
   const extras=new Map<string,ReactNode>();
   for(const s of model.sections){
     if(!s.hasVisualNodes&&s.type!=='hero'&&s.type!=='blog'){
@@ -293,7 +318,18 @@ export async function publicPage(options:PageOptions){
             <p>{d.text.slice(0,200)}</p></li>)}</ol>
         </section>:<p className="gi-public-muted">Search only the content the owner has published and approved for search.</p>}
       </div>:null}
+      {root&&publicStats&&Object.keys(publicStats.metrics).length>0?<section className="gi-public-directory" aria-labelledby="gi-public-stats-title">
+        <p className="gi-eyebrow">OWNER-APPROVED / AGGREGATE</p>
+        <h2 id="gi-public-stats-title">Published activity snapshot</h2>
+        <p className="gi-public-muted">Approximate recorded totals from {publicStats.from} to {publicStats.to}. Individual visitors are not tracked.</p>
+        <dl className="gi-public-stats">{Object.entries(publicStats.metrics).map(([key,count])=><div key={key}>
+          <dt>{key==='page_view'?'Recorded page views':key==='project_click'?'Project opens':'Outbound link activations'}</dt>
+          <dd>{count.toLocaleString()}</dd></div>)}</dl>
+      </section>:null}
+      {root&&result.contactEnabled?<ContactForm endpoint={contactEndpoint} turnstileSiteKey={turnstileSiteKey}/>:null}
     </main>
+    {analyticsEnabled?<InteractionTracker endpoint={interactionEndpoint} releaseId={result.release.releaseId}
+      projectSlugs={publishedProjects} approvedExternal={approvedExternal}/>:null}
     {gildenSettings?<GildenWidget settings={gildenSettings}
       chatPath={options.form==='subdomain'?'/api/v1/public/gilden':`/api/v1/public/${result.slug}/gilden`}
       sessionPath={options.form==='subdomain'?'/api/v1/public/gilden/session':`/api/v1/public/${result.slug}/gilden/session`}/>:null}

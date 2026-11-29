@@ -54,7 +54,7 @@ export function parseAccountRecord(raw:unknown):AccountRecord{
 }
 export function parsePortfolioRecord(raw:unknown):PortfolioRecord{
   try{const r=obj(raw,['portfolioId','ownerAccountId','slug','displayHandle','status','visibility','activeReleaseId',
-    'publishSequence','securityVersion','lastActivatedOperationId','releaseMaintenanceVersion','aiAccess','publicStatisticsEnabled',
+    'publishSequence','securityVersion','lastActivatedOperationId','releaseMaintenanceVersion','aiAccess','publicStatisticsEnabled','contactEnabled','directoryEnabled',
     'quotaSummary','creationIdempotencyHash','creationRequestFingerprint','lastRenameRequestHash','lastRenameTargetSlug','createdAt','updatedAt','schemaVersion']);version(r);
     ids.portfolio(r.portfolioId);ids.account(r.ownerAccountId);
     if(parseCanonicalSlug(r.slug)!==r.slug)throw new Error();text(r.displayHandle,100);
@@ -75,7 +75,8 @@ export function parsePortfolioRecord(raw:unknown):PortfolioRecord{
     for(const hashKey of ['creationIdempotencyHash','creationRequestFingerprint','lastRenameRequestHash'])
       if(r[hashKey]!==undefined && !/^[a-f0-9]{64}$/.test(String(r[hashKey])))throw new Error();
     if(r.lastRenameTargetSlug!==undefined && parseCanonicalSlug(r.lastRenameTargetSlug)!==r.lastRenameTargetSlug)throw new Error();
-    bool(r.publicStatisticsEnabled);utc(r.createdAt);utc(r.updatedAt);
+    bool(r.publicStatisticsEnabled);if(r.contactEnabled!==undefined)bool(r.contactEnabled);
+    if(r.directoryEnabled!==undefined)bool(r.directoryEnabled);utc(r.createdAt);utc(r.updatedAt);
     return r as unknown as PortfolioRecord;
   }catch{throw new PersistedRecordRejected();}
 }
@@ -172,7 +173,7 @@ export function parseMediaRecord(raw:unknown):MediaRecord{
 }
 export function parseContactRecord(raw:unknown):ContactMessageRecord{
   try{const r=obj(raw,['messageId','portfolioId','receivedAt','expiresAt','sender','subject','body',
-    'consentNoticeVersion','status','antiAbuse','schemaVersion']);version(r);
+    'consentNoticeVersion','status','antiAbuse','submissionFingerprint','schemaVersion']);version(r);
     text(r.messageId,100);ids.portfolio(r.portfolioId);utc(r.receivedAt);date(r.expiresAt);
     if((r.expiresAt as Date).getTime()>Date.parse(r.receivedAt as string)+PRODUCT_LIMITS.contactRetentionDays*86400_000)throw new Error();
     const sender=obj(r.sender,['name','email','organization']);text(sender.name,160);text(sender.email,254);
@@ -180,6 +181,7 @@ export function parseContactRecord(raw:unknown):ContactMessageRecord{
     if(r.subject!==undefined)text(r.subject,200);text(r.body,10000);text(r.consentNoticeVersion,80);
     en(r.status,['new','read','flagged','deleted']);
     const a=obj(r.antiAbuse,['decisionCode']);text(a.decisionCode,64);
+    if(r.submissionFingerprint!==undefined&&!/^[a-f0-9]{64}$/.test(String(r.submissionFingerprint)))throw new Error();
     return r as unknown as ContactMessageRecord;
   }catch{throw new PersistedRecordRejected();}
 }

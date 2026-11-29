@@ -90,7 +90,7 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
     status:{enum:['onboarding','active','owner_disabled','suspended','deleting']},
     visibility:{enum:['public','unlisted']},activeReleaseId:{bsonType:['null','string']},
     publishSequence:number(),securityVersion:number(),lastActivatedOperationId:uuid,releaseMaintenanceVersion:number(),
-    aiAccess:{bsonType:'object'},quotaSummary:{bsonType:'object'},publicStatisticsEnabled:{bsonType:'bool'},
+    aiAccess:{bsonType:'object'},quotaSummary:{bsonType:'object'},publicStatisticsEnabled:{bsonType:'bool'},contactEnabled:{bsonType:'bool'},directoryEnabled:{bsonType:'bool'},
     creationIdempotencyHash:str(64),creationRequestFingerprint:str(64),
     lastRenameRequestHash:str(64),lastRenameTargetSlug:str(30),createdAt:utc,updatedAt:utc}),
   slugClaims:fixedRecord(['slugNormalized','portfolioId','kind','claimedAt','schemaVersion'],{
@@ -140,7 +140,7 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
   contactMessages:fixedRecord(['messageId','portfolioId','receivedAt','expiresAt','sender','body','schemaVersion'],{
     messageId:str(100),portfolioId:uuid,receivedAt:utc,expiresAt:date,sender:{bsonType:'object'},
     body:str(10000),subject:str(200),consentNoticeVersion:str(80),status:{enum:['new','read','flagged','deleted']},
-    antiAbuse:{bsonType:'object'}}),
+    antiAbuse:{bsonType:'object'},submissionFingerprint:str(64)}),
   analyticsDaily:fixedRecord(['portfolioId','day','metricKey','count','schemaVersion'],{
     portfolioId:uuid,day:str(10),metricKey:str(40),targetId:str(100),count:number(),updatedAt:utc}),
   moderationPolicies:fixedRecord(['policyId','portfolioId','scope','effect','active','securityVersion','schemaVersion'],{

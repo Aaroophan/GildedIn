@@ -108,7 +108,8 @@ export async function readPublicDirectory(req:Request):Promise<Response>{
   try{const env=loadServerEnvironment();assertTrustedRequestHost(req,{canonicalOrigin:env.APP_CANONICAL_ORIGIN,
     allowLocalhost:env.APP_ENV==='local',csrfExpectedHash:null});
     if(req.headers.get('host')!==new URL(env.APP_CANONICAL_ORIGIN).host)throw new TenancyDenied('NOT_FOUND');
-    const items=await (await requireTenancyRepository()).directory(env.APP_CANONICAL_ORIGIN);
+    const items=(await (await requireTenancyRepository()).searchDirectory(env.APP_CANONICAL_ORIGIN,
+      {query:'',tag:'',cursor:null,limit:12})).items;
     return respond({items});
   }catch(e){return tenancyError(e);}
 }

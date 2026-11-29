@@ -27,6 +27,9 @@ import {MongoPublicReleaseReader} from './repositories.ts';
 import type {PublicReadDecision} from '../../domain/persistence/ports.ts';
 import {canonicalApexUrl,manifestIncludesRoute,parsePublicRoute} from '../../domain/tenancy/routing.ts';
 import type {PublicRouteResult,PublicDirectoryItem,OwnerPortfolioSummary} from '../../domain/tenancy/ports.ts';
+import type {DirectoryQuery} from '../../domain/engagement/contracts.ts';
+import {publicContentFromRelease} from '../../domain/delivery/public-artifacts.ts';
+import {parseDirectoryTags} from '../../domain/delivery/seo-settings.ts';
 import type {PublicRoute} from '../../domain/tenancy/routing.ts';
 
 interface RenameOperationRecord {operationId:string;portfolioId:PortfolioId;ownerAccountId:AccountId;
@@ -118,7 +121,7 @@ export class MongoTenancyRepository {
       const row:PortfolioRecord={portfolioId,ownerAccountId:actor.accountId,slug:cmd.slug,
         displayHandle:cmd.displayName,status:'onboarding',visibility:'public',activeReleaseId:null,
         publishSequence:0,securityVersion:0,aiAccess:{enabled:false,revocationVersion:0,deniedSourceIds:[]},
-        publicStatisticsEnabled:false,quotaSummary:{originalFileCount:0,usedBytes:0,reservedBytes:0},
+        publicStatisticsEnabled:false,contactEnabled:false,directoryEnabled:false,quotaSummary:{originalFileCount:0,usedBytes:0,reservedBytes:0},
         creationIdempotencyHash:key,creationRequestFingerprint:fingerprint,
         createdAt:now.toISOString(),updatedAt:now.toISOString(),schemaVersion:1};
       const draft:DraftRecord={portfolioId,revision:0,schemaVersion:1,rendererVersion:'1',
@@ -312,6 +315,7 @@ export class MongoTenancyRepository {
         release:live.release,route,visibility:live.visibility,canonicalUrl:url,
         navigationPath:form==='subdomain'?route.path:`/${p.slug}${route.path==='/'?'':route.path}`,
         robots:live.visibility==='public'&&live.release.seoArtifact.indexingEnabled===true?'index':'noindex',
+        contactEnabled:p.contactEnabled===true,publicStatisticsEnabled:p.publicStatisticsEnabled===true,
         securityVersion:live.securityVersion,suppressedContentIds:live.suppressedContentIds,
         suppressedRoutes:live.suppressedRoutes,suppressedMediaIds:live.suppressedMediaIds};
     }catch{return {kind:'unavailable'};}
@@ -342,6 +346,44 @@ export class MongoTenancyRepository {
         }
       }
       return entries;
+    }catch{throw new TenancyDenied('UNAVAILABLE');}
+  }
+  /** Bounded directory scan: no broad account lookup, DB regex or popularity ranking.
+   * Each result is re-authorized against live active release and current moderation. */
+  async searchDirectory(origin:string,query:DirectoryQuery):Promise<{
+    items:PublicDirectoryItem[];nextCursor:string|null;resultCountApproximate:number}>{
+    if(!Number.isInteger(query.limit)||query.limit<1||query.limit>12)throw new TenancyDenied('INVALID_COMMAND');
+    try{
+      // Single bounded read. A result in the top 200 is not a promise of complete global coverage.
+      const rows=await this.db.collection<PortfolioRecord>('portfolios').find({status:'active',
+        visibility:'public',activeReleaseId:{$ne:null},directoryEnabled:true})
+        .sort({slug:1}).limit(201).toArray();
+      const entries:PublicDirectoryItem[]=[];
+      for(const row of rows.slice(0,200)){
+        const p=parsePortfolioRecord(row),route=parsePublicRoute('/');if(!route)continue;
+        const first=await this.resolvePublic(parseCanonicalSlug(p.slug),route,'path',origin);
+        if(first.kind!=='allowed'||first.robots!=='index')continue;
+        let model;try{model=publicContentFromRelease(first.release,{contentIds:first.suppressedContentIds,
+          routes:first.suppressedRoutes,mediaIds:first.suppressedMediaIds});}catch{continue;}
+        const title=model.profile.displayName.slice(0,100),roleLabel=model.profile.identityLabel.slice(0,120),
+          summary=model.profile.introduction.slice(0,200);
+        if(!title||!roleLabel)continue;
+        const setting=first.release.payload.publicSettings;
+        let tags:string[]=[];
+        if(setting&&typeof setting==='object'&&!Array.isArray(setting)){
+          try{tags=parseDirectoryTags((setting as Record<string,unknown>).directoryTags);}catch{continue;}
+        }
+        if(query.query&&!`${title} ${roleLabel} ${summary} ${tags.join(' ')}`.toLowerCase().includes(query.query))continue;
+        if(query.tag&&!tags.includes(query.tag))continue;
+        const final=await this.resolvePublic(parseCanonicalSlug(p.slug),route,'path',origin);
+        if(final.kind!=='allowed'||final.robots!=='index'||final.release.releaseId!==first.release.releaseId||
+          final.securityVersion!==first.securityVersion)continue;
+        entries.push({portfolioId:final.portfolioId,slug:final.slug,releaseId:final.release.releaseId,
+          canonicalUrl:final.canonicalUrl,title,roleLabel,summary,tags});
+      }
+      const after=query.cursor?entries.filter(e=>e.slug>query.cursor!):entries;
+      return {items:after.slice(0,query.limit),nextCursor:after.length>query.limit?
+        after[query.limit-1].slug:null,resultCountApproximate:entries.length};
     }catch{throw new TenancyDenied('UNAVAILABLE');}
   }
   async directory(origin:string,limit=20):Promise<PublicDirectoryItem[]>{

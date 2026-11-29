@@ -130,3 +130,20 @@ export async function readVerifiedGildenContext(
   const runtime=await loadRuntime();
   return new MongoAIContextRepository(runtime.db).getVerifiedCurrentApproved(identity,release);
 }
+
+/** Issue 17. Never infer provider readiness from an environment variable being present.
+ * Anonymous submit/ingest is withheld until the operator verifies trusted IP headers,
+ * Redis atomic admission, zero-charge limits and privacy requirements on the actual host. */
+export async function requireEngagementWorkspace(){
+  const runtime=await loadRuntime();
+  const {MongoEngagementWorkspace}=await import('../infrastructure/mongodb/engagement-workspace.ts');
+  return new MongoEngagementWorkspace(runtime.db,runtime.transactions);
+}
+export async function requireEngagementAdmission(){
+  const env=loadServerEnvironment();
+  if(env.APP_ZERO_CHARGE_APPROVED!=='true'||env.APP_REDIS_QUOTA_VERIFIED!=='true'||
+    env.APP_TRUSTED_IP_HEADER_VERIFIED!=='true'||!env.REDIS_REST_URL||!env.REDIS_REST_TOKEN||!env.AUTH_SECRET)
+    throw new ConfigurationDenied('engagement-admission-unverified');
+  const {RedisEngagementAdmission}=await import('../infrastructure/engagement/redis-admission.ts');
+  return new RedisEngagementAdmission(env.REDIS_REST_URL,env.REDIS_REST_TOKEN,env.AUTH_SECRET);
+}

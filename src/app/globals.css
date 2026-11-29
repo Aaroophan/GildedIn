@@ -667,3 +667,33 @@ img,svg,video{max-width:100%}
 .gi-gilden-suggestions button{font-size:.8rem}
 @media(max-width:600px){.gi-gilden-dialog{width:100vw;max-width:100vw;max-height:90dvh;left:0;right:0;bottom:0;margin:0;border-radius:1rem 1rem 0 0}.gi-gilden-scroll{max-height:43dvh}}
 @media(prefers-reduced-motion:reduce){.gi-gilden-trigger,.gi-gilden-dialog{animation:none!important;transition:none!important}}
+
+/* Issue 17 — opt-in contact, modest directory and readable owner privacy surfaces. */
+.gi-contact details { margin-block: 1rem; border: 1px solid var(--gi-border,#476078); border-radius: 12px; padding: 1rem; }
+.gi-contact summary { cursor:pointer; font-weight:700; }
+.gi-contact-form,.gi-directory-search { display:grid;gap:1rem;max-width:670px;margin-block:1rem; }
+.gi-contact-form label,.gi-directory-search label {display:grid;gap:.35rem;font-weight:600;}
+.gi-contact-form input:not([type="checkbox"]),.gi-contact-form textarea,
+.gi-directory-search input {width:100%;padding:.75rem;min-height:44px;box-sizing:border-box;border-radius:7px;
+ border:1px solid var(--gi-border,#476078);background:var(--gi-surface,#111c2d);color:inherit;font:inherit;}
+.gi-contact-check,.gi-engagement-fields label,.gi-stats-check {display:flex!important;align-items:center;gap:.65rem;}
+.gi-contact-check input,.gi-engagement-fields input,.gi-stats-check input {width:19px;height:19px;}
+.gi-contact-error {color:#ffb7bc;}
+.gi-contact-form button,.gi-directory-search button {width:max-content;max-width:100%;padding:.75rem 1.2rem;}
+.gi-owner-panel + .gi-owner-panel {margin-top:1.4rem;}
+.gi-engagement-fields,.gi-stats-check {display:grid;gap:1rem;margin-block:1rem;}
+.gi-inbox-list {list-style:none;padding:0;display:grid;gap:.7rem;}
+.gi-inbox-list li {border:1px solid var(--gi-border,#476078);padding:.8rem;border-radius:8px;display:grid;gap:.3rem;}
+.gi-inbox-list button {width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;}
+.gi-inbox-detail {border-top:1px solid var(--gi-border,#476078);margin-top:1.4rem;padding-top:1rem;}
+.gi-inbox-detail dl {display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr);gap:.4rem;}
+.gi-inbox-detail dd {min-width:0;overflow-wrap:anywhere;}
+.gi-inbox-body {white-space:pre-wrap;overflow-wrap:anywhere;}
+.gi-analytics-totals,.gi-public-stats {display:flex;gap:1.5rem;flex-wrap:wrap;}
+.gi-analytics-totals div,.gi-public-stats div {min-width:145px;}
+.gi-analytics-totals dt,.gi-public-stats dt {opacity:.85;}
+.gi-analytics-totals dd,.gi-public-stats dd {margin-left:0;font-weight:700;font-size:1.3rem;}
+.gi-analytics-table {display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;}
+.gi-analytics-table th,.gi-analytics-table td {border-bottom:1px solid var(--gi-border,#476078);padding:.6rem;text-align:left;}
+.gi-directory-page>h1 {margin-bottom:1rem;}
+.gi-directory-search input {width:min(100%,600px);}

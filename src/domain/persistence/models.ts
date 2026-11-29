@@ -29,7 +29,7 @@ export interface PortfolioRecord {
   releaseMaintenanceVersion?:number;
   aiAccess:{enabled:boolean; revocationVersion:number; deniedSourceIds:string[]; disabledAt?:UTC;
     settings?:GildenSettings;agreementAt?:UTC};
-  publicStatisticsEnabled:boolean; quotaSummary:{originalFileCount:number;usedBytes:number;reservedBytes:number};
+  publicStatisticsEnabled:boolean; contactEnabled?:boolean; directoryEnabled?:boolean; quotaSummary:{originalFileCount:number;usedBytes:number;reservedBytes:number};
   creationIdempotencyHash?:string; creationRequestFingerprint?:string;
   lastRenameRequestHash?:string; lastRenameTargetSlug?:string;
   createdAt:UTC; updatedAt:UTC; schemaVersion:1;
@@ -121,7 +121,7 @@ export interface ModerationPolicyRecord {policyId:string;portfolioId:PortfolioId
 export interface ContactMessageRecord {messageId:string;portfolioId:PortfolioId;receivedAt:UTC;
   expiresAt:Date;sender:{name:string;email:string;organization?:string};subject?:string;
   body:string;consentNoticeVersion:string;status:'new'|'read'|'flagged'|'deleted';
-  antiAbuse:{decisionCode:string};schemaVersion:1;}
+  antiAbuse:{decisionCode:string};submissionFingerprint?:string;schemaVersion:1;}
 export interface AnalyticsDailyRecord {portfolioId:PortfolioId;day:string;
   metricKey:'page_view'|'project_click'|'outbound_click'|'ai_start'|'ai_success'|'ai_unavailable';
   targetId?:string;count:number;updatedAt:UTC;schemaVersion:1;}

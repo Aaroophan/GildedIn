@@ -5,14 +5,16 @@ import PublicationManager from '@/ui/owner/publication-manager.tsx';
 import SeoSettings from '@/ui/owner/seo-settings.tsx';
 import FeedSettings from '@/ui/owner/feed-settings.tsx';
 import GildenSettings from '@/ui/owner/gilden-settings.tsx';
+import OwnerInbox from '@/ui/owner/inbox.tsx';
+import OwnerAnalytics from '@/ui/owner/analytics.tsx';
 export const dynamic='force-dynamic';
 const labels:Record<string,[string,string]>={
   sections:['Sections & collections','The visual section manager will arrive with the canvas editor. You can edit your initial Hero content now.'],
   media:['Media','Secure image and PDF ingestion, quota reservations and deletion will arrive with Issue 12. New uploads are unavailable.'],
   publishing:['Publications','Release preparation, publication, restoration and propagation tracking will arrive with Issue 13. Your draft cannot be published from this screen.'],
   gilden:['Gilden privacy','Gilden is disabled until explicit field approvals, release binding and AI-provider privacy gates are verified in Issue 16.'],
-  inbox:['Contact inbox','Consent-based contact submissions and owner-only inbox will arrive with Issue 17. No messages are currently served here.'],
-  analytics:['Analytics','Privacy-conscious aggregate analytics are not enabled until Issue 17. No visitor tracking is activated by this page.'],
+  inbox:['Contact inbox','Owner-only short-lived messages, with explicit visitor consent and 30-day retention.'],
+  analytics:['Analytics','Aggregate-only recorded page and click counts, subject to operator privacy checks; visitor profiling is not enabled.'],
   seo:['SEO & discovery','Search-engine preferences are saved privately and become active only after explicit publication.'],
   feeds:['Writing & integrations','One RSS or Medium feed, owner-reviewed summaries, and public GitHub metadata.'],
   exports:['Exports & deletion','Secure export and irreversible deletion, with recent-auth safeguards, will arrive with Issue 18. No data operation is initiated here.']};
@@ -30,6 +32,10 @@ export default async function ToolPage({params}:{params:Promise<{tool:string}>})
     <p>Review exactly what Gilden may know, grant separate field approvals and control live opt-in.
       A paused assistant does not affect your published portfolio.</p>
     <GildenSettings portfolioId={portfolio.portfolioId}/></main>;
+  if(tool==='inbox')return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">OWNER-ONLY / PRIVATE CONTACT</p>
+    <h1>Contact inbox</h1><OwnerInbox portfolioId={portfolio.portfolioId}/></main>;
+  if(tool==='analytics')return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">OWNER-ONLY / PRIVACY-SAFE METRICS</p>
+    <h1>Analytics</h1><OwnerAnalytics portfolioId={portfolio.portfolioId}/></main>;
   if(tool==='feeds')return <main id="main" className="gi-owner-main">
     <p className="gi-eyebrow">OWNER-ONLY / EXTERNAL WRITING</p><h1>Writing &amp; integrations</h1>
     <p>Review remote previews, maintain manual links and save a private article snapshot. Nothing changes publicly until Publish.</p>

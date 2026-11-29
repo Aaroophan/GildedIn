@@ -6,10 +6,11 @@ import type {PublicRoute} from './routing.ts';
 export type PublicRouteResult={kind:'allowed';portfolioId:PortfolioId;slug:CanonicalSlug;
   release:ReleaseRecord;route:PublicRoute;visibility:'public'|'unlisted';canonicalUrl:string;
   navigationPath:string;robots:'index'|'noindex';securityVersion:number;
-  suppressedContentIds:readonly string[];suppressedRoutes:readonly string[];suppressedMediaIds:readonly string[];}|
+  suppressedContentIds:readonly string[];suppressedRoutes:readonly string[];suppressedMediaIds:readonly string[];
+  contactEnabled:boolean;publicStatisticsEnabled:boolean;}|
   {kind:'redirect';location:string;status:308}|{kind:'not_found'|'unavailable'};
 export interface PublicDirectoryItem {portfolioId:PortfolioId;slug:CanonicalSlug;
-  canonicalUrl:string;title:string;releaseId:string;}
+  canonicalUrl:string;title:string;releaseId:string;roleLabel?:string;summary?:string;tags?:string[];}
 
 /** Original Issue 1 domain contracts retained for public-delivery and future content modules.
  * A tenant slug is never itself an owner principal. The verified-public context may

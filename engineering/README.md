@@ -1,3 +1,9 @@
+# Current engineering milestone — Issue 17: contact, aggregate analytics and discovery
+
+Source-implemented owner-consented, text-only public contact; private 30-day inbox; shared fail-closed abuse admission; optional aggregate-only interaction metrics; draft-selected plus live-opted public stats; and currently eligible owner-opted directory discovery. **612/612 synthetic tests pass. Production NO-GO** until the real provider, browser, legal and zero-charge gates are verified. Read [Issue 17 setup](issue-17-setup.md), [trust contracts](engagement/contracts.md), [verification report](evidence/issue-17-report.md), and [status ledger](evidence/issue-17-status.json). All canonical specifications remain unchanged. Prior Issue 16 and older sections below are historical.
+
+---
+
 # Current engineering milestone — Issue 16: opt-in Gilden AI
 
 Gilden is source-implemented behind a strict **default OFF** gate, with explicit owner release/field approvals, immutable knowledge, verified live policy, audited pause/revoke, shared quota admission and a bounded Groq provider port. **574/574 synthetic tests passed**, 0 failures; this is not proof of a full Next.js build, live MongoDB/Redis/Groq, browser compliance, provider privacy/zero-charge eligibility or production readiness. **Production NO-GO.** Start with [Issue 16 setup](issue-16-setup.md), [Gilden trust contracts](gilden/contracts.md), [observed evidence](evidence/issue-16-report.md) and [per-subissue status](evidence/issue-16-status.json). Previous issue status records follow below as historical evidence.
