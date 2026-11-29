@@ -22,6 +22,7 @@ import {importJsonSchema,parseCollectionDefinition} from '../../domain/content/s
 import {previewSchemaChange} from '../../domain/content/migration.ts';
 import {ContentDenied} from '../../domain/content/errors.ts';
 import {parseSelectedArticles,parseGithubSnapshots} from '../../domain/integrations/feed.ts';
+import {parseGildenDraftApprovals,GildenDenied} from '../../domain/gilden/knowledge.ts';
 import type {SelectedArticle,GitHubPublicPreview} from '../../domain/integrations/feed.ts';
 import {parseRichText} from '../../domain/content/rich-text.ts';
 import type {ContentDraftShape,FieldDefinition,CollectionDefinition} from '../../domain/content/types.ts';
@@ -249,8 +250,52 @@ export class MongoContentRepository {
       operations:[{type:'putGithubPreviews',githubPublicPreviews}]},
       async stored=>({...parseContentDraft(stored),githubPublicPreviews}));
   }
+  /** AI approval changes stay in the private draft until an explicit Publish. Whole replacement
+   * prevents stale/implicit section grants and follows the regular transactional draft CAS. */
+  async putGildenApprovals(actor:AuthenticatedActor,id:PortfolioId,raw:unknown,
+    expectedRevision:number,clientMutationId:string):Promise<ContentSaveResult>{
+    const command=shape(raw,['sectionIds','items','faqs','documents','articleIds'],'gilden');
+    if(!Array.isArray(command.sectionIds)||command.sectionIds.length>30||
+      !Array.isArray(command.items)||command.items.length>100||
+      !Number.isSafeInteger(expectedRevision)||expectedRevision<0||
+      !/^[A-Za-z0-9_-]{8,96}$/.test(clientMutationId))throw new ContentDenied('CONTENT_INVALID');
+    const sectionIds=command.sectionIds as unknown[],selectedItems=command.items as unknown[];
+    const normalized=(()=>{try{return parseGildenDraftApprovals({faqs:command.faqs??[],
+      documents:command.documents??[],articleIds:command.articleIds??[]});}
+      catch(e){if(e instanceof GildenDenied)throw new ContentDenied('CONTENT_INVALID');throw e;}})();
+    return this.save(actor,id,{expectedRevision,clientMutationId,operations:[{type:'putGildenApprovals',raw:command}]},
+      async stored=>{
+        const source=parseContentDraft(stored),approvedSections=new Set<string>();
+        for(const selected of sectionIds){
+          if(typeof selected!=='string'||approvedSections.has(selected)||
+            !source.sections.some(s=>s.sectionId===selected&&s.visible))throw new ContentDenied('CONTENT_INVALID');
+          approvedSections.add(selected);
+        }
+        const fields=new Map<string,string[]>();
+        for(const entry of selectedItems){
+          const r=shape(entry,['contentId','fields'],'approvedItem');
+          if(typeof r.contentId!=='string'||fields.has(r.contentId)||!Array.isArray(r.fields)||r.fields.length>20||
+            !r.fields.every(f=>typeof f==='string'&&f.length<=255))throw new ContentDenied('CONTENT_INVALID');
+          const own=source.contentCollections.flatMap(c=>c.items).find(i=>i.contentId===r.contentId);
+          const def=own?source.collectionDefinitions.find(d=>d.collectionId===own.collectionId):undefined;
+          const sec=def?source.sections.find(s=>s.sectionId===def.sectionId)||
+            source.sections.find(s=>s.type===def.kind):undefined;
+          if(!own||!def||!sec||!approvedSections.has(sec.sectionId)||
+            own.ownerVisibility!=='public_candidate')throw new ContentDenied('CONTENT_INVALID');
+          fields.set(r.contentId,r.fields as string[]);
+        }
+        const next={...source,sections:source.sections.map(s=>({...s,aiSectionApproved:approvedSections.has(s.sectionId)})),
+          contentCollections:source.contentCollections.map(c=>({...c,items:c.items.map(i=>({
+            ...i,aiApprovedFieldIds:fields.get(i.contentId)??[]
+          }))})),aiApprovals:normalized as unknown as Record<string,unknown>};
+        // Reparse to enforce explicit nested ancestor approvals, public-field eligibility and
+        // field-level requires_explicit_approval metadata. Never trust a raw selected path.
+        parseContentDraft(next);
+        return next;
+      });
+  }
   private async save(actor:AuthenticatedActor,id:PortfolioId,cmd:MutationCommand,
-    make:(stored:DraftRecord)=>Promise<ContentDraftShape & {theme?:Record<string,unknown>;seo?:Record<string,unknown>;externalArticles?:SelectedArticle[];githubPublicPreviews?:GitHubPublicPreview[]}>):Promise<ContentSaveResult>{
+    make:(stored:DraftRecord)=>Promise<ContentDraftShape & {theme?:Record<string,unknown>;seo?:Record<string,unknown>;aiApprovals?:Record<string,unknown>;externalArticles?:SelectedArticle[];githubPublicPreviews?:GitHubPublicPreview[]}>):Promise<ContentSaveResult>{
     const fingerprint=sha256({expectedRevision:cmd.expectedRevision,operations:cmd.operations});
     return this.transaction(async session=>{
       const stored=await this.readOwned(actor,id,session,false);
@@ -267,6 +312,8 @@ export class MongoContentRepository {
         parseDesignTheme(output.theme) as unknown as Record<string,unknown>;
       const seo=output.seo===undefined?stored.seo:
         parseOwnerSeo(output.seo) as unknown as Record<string,unknown>;
+      const aiApprovals=output.aiApprovals===undefined?stored.aiApprovals:
+        parseGildenDraftApprovals(output.aiApprovals) as unknown as Record<string,unknown>;
       const externalArticles=output.externalArticles===undefined?stored.externalArticles:
         parseSelectedArticles(output.externalArticles);
       const githubPublicPreviews=output.githubPublicPreviews===undefined?stored.githubPublicPreviews:
@@ -275,7 +322,7 @@ export class MongoContentRepository {
       const timestamp=this.validTime();
       const normalized:DraftRecord={...stored,profile:candidate.profile,sections:candidate.sections,
         collectionDefinitions:candidate.collectionDefinitions,contentCollections:candidate.contentCollections,
-        nodes:candidate.nodes,mediaRefs:candidate.mediaRefs,theme,seo,externalArticles,githubPublicPreviews,revision:stored.revision+1,
+        nodes:candidate.nodes,mediaRefs:candidate.mediaRefs,theme,seo,aiApprovals,externalArticles,githubPublicPreviews,revision:stored.revision+1,
         draftMutationId:cmd.clientMutationId,draftMutationFingerprint:fingerprint,
         draftMutationLedger:[...(stored.draftMutationLedger??[]),
           {clientMutationId:cmd.clientMutationId,fingerprint,revision:stored.revision+1}].slice(-16),

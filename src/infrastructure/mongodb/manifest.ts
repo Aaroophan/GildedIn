@@ -136,7 +136,7 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
     removedMedia:{bsonType:'object'},updatedAt:utc}),
   aiContexts:fixedRecord(['contextId','portfolioId','releaseId','approvalPolicyVersion','sources','schemaVersion'],{
     contextId:str(100),portfolioId:uuid,releaseId:uuid,approvalPolicyVersion:number(),
-    contentHash:str(64),status:str(40),sources:{bsonType:'array',maxItems:200},createdAt:utc,expiresAt:date}),
+    contentHash:str(64),status:str(40),compilerVersion:{enum:['gilden-v1']},sources:{bsonType:'array',maxItems:200},createdAt:utc,expiresAt:date}),
   contactMessages:fixedRecord(['messageId','portfolioId','receivedAt','expiresAt','sender','body','schemaVersion'],{
     messageId:str(100),portfolioId:uuid,receivedAt:utc,expiresAt:date,sender:{bsonType:'object'},
     body:str(10000),subject:str(200),consentNoticeVersion:str(80),status:{enum:['new','read','flagged','deleted']},

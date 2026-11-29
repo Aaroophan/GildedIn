@@ -29,7 +29,10 @@ export function proxy(request:NextRequest){
   }
   const tenantPublicMedia=decision.kind==='tenant-host'&&request.method==='GET'&&
     /^\/api\/v1\/public\/media\/[a-z0-9-]+\/[a-f0-9-]+$/.test(path);
-  if(decision.kind==='tenant-host'&&!tenantPublicMedia&&
+  const tenantGilden=decision.kind==='tenant-host'&&
+    ((request.method==='POST'&&path==='/api/v1/public/gilden')||
+      (request.method==='GET'&&path==='/api/v1/public/gilden/session'));
+  if(decision.kind==='tenant-host'&&!tenantPublicMedia&&!tenantGilden&&
     /^\/(?:api|dashboard|owner-preview-frame|admin|login|auth|settings|_next|_tenant)(?:\/|$)/.test(path))
     return denied();
   const bytes=new Uint8Array(18);crypto.getRandomValues(bytes);
@@ -42,7 +45,7 @@ export function proxy(request:NextRequest){
   forwarded.set('x-nonce',nonce);
   forwarded.set('Content-Security-Policy',security['Content-Security-Policy']);
   const hostUtility=path==='/robots.txt'||path==='/sitemap.xml';
-  const next=decision.kind==='tenant-host'&&!tenantPublicMedia&&!hostUtility?
+  const next=decision.kind==='tenant-host'&&!tenantPublicMedia&&!tenantGilden&&!hostUtility?
     new URL(`/_tenant/${decision.slug}${path==='/'?'':path}`,origin):null;
   const response=next?NextResponse.rewrite(next,{request:{headers:forwarded}}):
     NextResponse.next({request:{headers:forwarded}});

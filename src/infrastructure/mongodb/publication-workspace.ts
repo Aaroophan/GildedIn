@@ -8,6 +8,7 @@ import type {MongoTransactionRunner} from './audit.ts';
 import {MongoDurableAuditStore} from './audit.ts';
 import {MongoPublicationRepository,MongoTenantRepository} from './repositories.ts';
 import {MongoContentRepository} from './content-repository.ts';
+import {MongoGildenWorkspace} from './gilden-workspace.ts';
 import {parseDraftRecord,parsePortfolioRecord,parseMediaRecord,parseReleaseRecord} from './validation.ts';
 import {PersistenceConflict} from './driver.ts';
 import type {AuthenticatedActor} from '../../domain/identity/contracts.ts';
@@ -33,7 +34,7 @@ export type PublicationState='received'|'preparing'|'prepared'|'activated'|'prop
 export interface PublicationStatus {operationId:string;portfolioId:string;draftRevision:number;
   publicationState:PublicationState;releaseId:string|null;releaseSequence:number|null;
   activeReleaseId:string|null;publicUrl:string;statusUrl:string;retryAllowed:boolean;
-  aiKnowledgeStatus:'unavailable'|'preparing';errorCode?:string;}
+  aiKnowledgeStatus:'unavailable'|'preparing'|'ready';errorCode?:string;}
 export interface ReleaseSummary {releaseId:string;sequence:number;createdAt:string;
   draftRevision:number;active:boolean;mediaUnavailable:boolean;mediaCount:number;}
 const validatedId=(raw:PortfolioId)=>{try{return parsePortfolioId(raw);}catch{throw new PublicationDenied('PUBLISH_NOT_FOUND');}};
@@ -273,8 +274,14 @@ export class MongoPublicationWorkspace {
           updatedAt:this.now().toISOString()}});
     }
     await this.repo.prune(actor,id,this.transactions).catch(()=>undefined);
+    // Knowledge is downstream of public activation. Never fail/undo a successful publish
+    // because the optional AI builder is unavailable, stale or rejected by policy.
+    let aiKnowledgeStatus:PublicationStatus['aiKnowledgeStatus']='unavailable';
+    try{const built=await new MongoGildenWorkspace(this.db,this.transactions,this.now).rebuild(a,id);
+      if(built.status==='ready')aiKnowledgeStatus='ready';}
+    catch{/* publication remains committed; current Gilden reads stay denied */}
     const latest=await this.repo.byId(actor,id,op.operationId);
-    return this.asStatus(latest??current,await this.repoPortfolio(a,id)??portfolio);
+    return {...this.asStatus(latest??current,await this.repoPortfolio(a,id)??portfolio),aiKnowledgeStatus};
   }
   async releases(a:AuthenticatedActor,rawId:PortfolioId):Promise<ReleaseSummary[]>{
     const id=validatedId(rawId),{portfolio}=await this.owned(a,id);

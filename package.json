@@ -2,7 +2,7 @@
   "name": "gildedin",
   "version": "0.1.0",
   "private": true,
-  "description": "GildedIn - Issues 1-14: release-only public portfolio, scoped search and SEO (production NO-GO)",
+  "description": "GildedIn - Issues 1-16: opt-in, release-bound Gilden AI (production NO-GO)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -70,7 +70,10 @@
     "verify:issue14:full": "npm run verify:issue14:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
     "check:integrations-contracts": "node scripts/check-integrations-contracts.mjs",
     "verify:issue15:offline": "npm run verify:issue14:offline && npm run check:integrations-contracts && npm run typecheck:domain",
-    "verify:issue15:full": "npm run verify:issue15:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
+    "verify:issue15:full": "npm run verify:issue15:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
+    "check:gilden-contracts": "node scripts/check-gilden-contracts.mjs",
+    "verify:issue16:offline": "npm run verify:issue15:offline && npm run check:gilden-contracts && npm run typecheck:domain",
+    "verify:issue16:full": "npm run verify:issue16:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
   },
   "dependencies": {
     "next": "16.2.4",

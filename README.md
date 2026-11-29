@@ -1,3 +1,13 @@
+# GildedIn — Issue 16 source implementation (Gilden AI)
+
+**Current source milestone: Issues 1–16. Production: NO-GO.** Issue 16 adds Gilden, an **owner-opt-in, disabled-by-default**, release-bound portfolio assistant with explicit section/field/FAQ source approval, current-release knowledge preview, audited live pause and revocation, signed anonymous technical sessions, Redis-backed shared quotas, a bounded no-tools Groq adapter, server-validated citations, post-validated SSE/JSON response delivery and an optional public accessible dialog. A valid public portfolio remains available if AI is disabled or unavailable. No draft, private contact record, visitor identity or stored transcript enters the Gilden model context. **PDF extracted text remains denied** until scanner/redaction proof exists. See [Issue 16 setup](engineering/issue-16-setup.md), [security/data contract](engineering/gilden/contracts.md), [observed test evidence](engineering/evidence/issue-16-report.md) and [per-subissue ledger](engineering/evidence/issue-16-status.json).
+
+`npm run verify:issue16:offline` passed **574/574 tests**, 0 failed and 0 skipped (529 prior + 45 Issue 16), plus domain TypeScript, source boundary/static gates and 302 syntax-parsed TS/TSX files with 0 syntax errors. **Application-wide typecheck did NOT pass** with the uploaded source's missing installed dependencies, and a full Next.js build, real MongoDB/Groq/Redis, browser accessibility/SSE, current provider privacy/zero-charge eligibility and wildcard DNS/TLS are **BLOCKED / NOT RUN**; no live production readiness is claimed. The Groq/Redis adapter stays **hard OFF** until verified explicit operator configuration and actual zero-charge/privacy acceptance. SSE chunks are emitted after the complete grounded provider response, not native incremental provider tokens.
+
+All **12 original normative specifications** plus the unchanged implementation plan are kept byte-for-byte. The delivered ZIP excludes any private `.env`, personal prototype assets, installed dependencies, caches and build artifacts. Earlier Issue 15 and older README sections below are historical.
+
+---
+
 # GildedIn — Issue 15 source implementation
 
 This updated project contains **Issues 1–15**, all **12 unchanged canonical specifications** and the unchanged implementation plan. Issue 15 adds one configurable Medium/RSS source, a bounded SSRF-safe network adapter, hardened RSS/Atom previews, manual article links, an owner writing/integrations workspace, reviewed public GitHub metadata, immutable release-only Blog cards/search, and a consent-gated YouTube player. No public render fetches remote sources. **Production: NO-GO**.

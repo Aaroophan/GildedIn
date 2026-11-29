@@ -11,6 +11,10 @@ import {MongoTenancyRepository} from '../infrastructure/mongodb/tenancy-reposito
 import {MongoContentRepository} from '../infrastructure/mongodb/content-repository.ts';
 import {MongoMediaWorkspace} from '../infrastructure/mongodb/media-workspace.ts';
 import {MongoPublicationWorkspace} from '../infrastructure/mongodb/publication-workspace.ts';
+import {MongoGildenWorkspace} from '../infrastructure/mongodb/gilden-workspace.ts';
+import {MongoAIContextRepository} from '../infrastructure/mongodb/ai-context.ts';
+import {GroqGildenModel} from '../infrastructure/gilden/groq.ts';
+import {RedisGildenQuota} from '../infrastructure/gilden/redis-quota.ts';
 import {LocalPrivateObjectStore} from '../infrastructure/media/private-store.ts';
 import {RestrictiveMediaProcessor} from '../infrastructure/media/processor.ts';
 import {resolve} from 'node:path';
@@ -99,4 +103,30 @@ export async function requirePublicationWorkspace():Promise<MongoPublicationWork
       for(const path of [...new Set(paths)].slice(0,60))revalidatePath(path);
       return {verified:false}; // CDN edge, wildcard DNS and external caches remain unproven.
     }});
+}
+
+/** Owner settings available even while provider is disabled. Never constructs a provider client. */
+export async function requireGildenWorkspace():Promise<MongoGildenWorkspace>{
+  const runtime=await loadRuntime();
+  return new MongoGildenWorkspace(runtime.db,runtime.transactions);
+}
+/** Strong no-charge, privacy, proxy and quota checks before ANY provider or Redis request. */
+export async function requireGildenRuntime(){
+  const env=loadServerEnvironment();
+  if(env.FEATURE_AI_PLATFORM!=='on'||env.APP_ZERO_CHARGE_APPROVED!=='true'||
+    env.APP_GROQ_ZERO_CHARGE_VERIFIED!=='true'||env.APP_GROQ_PRIVACY_VERIFIED!=='true'||
+    env.APP_REDIS_QUOTA_VERIFIED!=='true'||env.APP_TRUSTED_IP_HEADER_VERIFIED!=='true'||
+    !env.GROQ_API_KEY||!env.GROQ_MODEL_ID||!env.REDIS_REST_URL||!env.REDIS_REST_TOKEN)
+    throw new ConfigurationDenied('gilden-provider-unverified-or-disabled');
+  return {quota:new RedisGildenQuota(env.REDIS_REST_URL,env.REDIS_REST_TOKEN),
+    model:new GroqGildenModel(env.GROQ_API_KEY,env.GROQ_MODEL_ID)};
+}
+
+/** Public server services may not import Mongo adapters directly. Reader enforces current
+ * policy, active immutable release, content checksum and approval generation. */
+export async function readVerifiedGildenContext(
+  identity:import('../domain/persistence/ports.ts').VerifiedPublicPortfolio,
+  release:import('../domain/persistence/models.ts').ReleaseRecord){
+  const runtime=await loadRuntime();
+  return new MongoAIContextRepository(runtime.db).getVerifiedCurrentApproved(identity,release);
 }

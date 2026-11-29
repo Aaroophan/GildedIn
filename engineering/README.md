@@ -1,3 +1,9 @@
+# Current engineering milestone — Issue 16: opt-in Gilden AI
+
+Gilden is source-implemented behind a strict **default OFF** gate, with explicit owner release/field approvals, immutable knowledge, verified live policy, audited pause/revoke, shared quota admission and a bounded Groq provider port. **574/574 synthetic tests passed**, 0 failures; this is not proof of a full Next.js build, live MongoDB/Redis/Groq, browser compliance, provider privacy/zero-charge eligibility or production readiness. **Production NO-GO.** Start with [Issue 16 setup](issue-16-setup.md), [Gilden trust contracts](gilden/contracts.md), [observed evidence](evidence/issue-16-report.md) and [per-subissue status](evidence/issue-16-status.json). Previous issue status records follow below as historical evidence.
+
+---
+
 # Current engineering milestone — Issue 15
 
 One owner RSS/Medium feed, owner-reviewed manual links, SSRF-protected optional refresh, GitHub public metadata and release-bound Blog/search are source-implemented. **529/529 local synthetic regression tests pass; 0 failures.** Remote fetching stays disabled until actual egress pinning is proven on the chosen host. Full Next/browser/Mongo/OAuth/provider/rights acceptance remains **BLOCKED**, production **NO-GO**. Refer to [Issue 15 setup](issue-15-setup.md), [trust contracts](integrations/contracts.md), [evidence](evidence/issue-15-report.md) and [per-subissue status](evidence/issue-15-status.json). Issue 14 and older records below are retained as historical evidence.

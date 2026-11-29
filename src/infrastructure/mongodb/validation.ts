@@ -4,6 +4,7 @@ import {assertPlainCommand,assertSafeJsonValue,parseCanonicalSlug,parseUtcTimest
 import {canonicalJson,PRODUCT_LIMITS,validatePublishedByteCount} from '../../shared/domain/limits.ts';
 import {PersistedRecordRejected} from './driver.ts';
 import {parseSelectedArticles,parseGithubSnapshots} from '../../domain/integrations/feed.ts';
+import {parseGildenSettings,parseGildenDraftApprovals} from '../../domain/gilden/knowledge.ts';
 import type {AccountRecord,PortfolioRecord,DraftRecord,ReleaseRecord,MediaRecord,PublishOperationRecord,
   ModerationPolicyRecord,ContactMessageRecord,AnalyticsDailyRecord,AIContextRecord} from '../../domain/persistence/models.ts';
 
@@ -61,10 +62,12 @@ export function parsePortfolioRecord(raw:unknown):PortfolioRecord{
     if(r.activeReleaseId!==null)ids.release(r.activeReleaseId);
     integer(r.publishSequence);integer(r.securityVersion);if(r.releaseMaintenanceVersion!==undefined)integer(r.releaseMaintenanceVersion);
     if(r.lastActivatedOperationId!==undefined)ids.operation(r.lastActivatedOperationId);
-    const ai=obj(r.aiAccess,['enabled','revocationVersion','deniedSourceIds','disabledAt']);
+    const ai=obj(r.aiAccess,['enabled','revocationVersion','deniedSourceIds','disabledAt','settings','agreementAt']);
     bool(ai.enabled);integer(ai.revocationVersion);
     array(ai.deniedSourceIds,100).forEach(v=>text(v,160));
     if(ai.disabledAt!==undefined)utc(ai.disabledAt);
+    if(ai.agreementAt!==undefined)utc(ai.agreementAt);
+    if(ai.settings!==undefined)parseGildenSettings(ai.settings);
     const quota=obj(r.quotaSummary,['originalFileCount','usedBytes','reservedBytes']);
     integer(quota.originalFileCount,PRODUCT_LIMITS.originalMediaFilesPerPortfolio);
     integer(quota.usedBytes,PRODUCT_LIMITS.mediaOriginalBytesPerPortfolio);
@@ -80,6 +83,7 @@ export function parseDraftRecord(raw:unknown):DraftRecord{
   try{const r=obj(raw,['portfolioId','revision','schemaVersion','rendererVersion','draftMutationId',
     'draftMutationFingerprint','draftMutationLedger','publicationFence','profile','sections','collectionDefinitions','contentCollections','nodes',
     'theme','navigation','seo','aiApprovals','mediaRefs','externalArticles','githubPublicPreviews','createdAt','updatedAt','updatedBy']);version(r);
+    parseGildenDraftApprovals(r.aiApprovals);
     if(r.externalArticles!==undefined)parseSelectedArticles(r.externalArticles);
     if(r.githubPublicPreviews!==undefined)parseGithubSnapshots(r.githubPublicPreviews);
     ids.portfolio(r.portfolioId);ids.account(r.updatedBy);integer(r.revision);if(r.publicationFence!==undefined)integer(r.publicationFence);text(r.rendererVersion,40);
@@ -201,9 +205,10 @@ export function parseModerationPolicyRecord(raw:unknown):ModerationPolicyRecord{
 }
 export function parseAIContextRecord(raw:unknown):AIContextRecord{
   try{const r=obj(raw,['contextId','portfolioId','releaseId','approvalPolicyVersion','contentHash',
-    'status','sources','createdAt','expiresAt','schemaVersion']);version(r);
+    'status','sources','compilerVersion','createdAt','expiresAt','schemaVersion']);version(r);
     text(r.contextId,100);ids.portfolio(r.portfolioId);ids.release(r.releaseId);
     integer(r.approvalPolicyVersion);if(!/^[a-f0-9]{64}$/.test(String(r.contentHash)))throw new Error();
+    if(r.compilerVersion!==undefined&&r.compilerVersion!=='gilden-v1')throw new Error();
     en(r.status,['preparing','ready','invalidated','failed']);
     for(const s of array(r.sources,200)){const v=obj(s,['sourceId','kind','contentId','approvedText','citationTarget','sourceVersion']);
       text(v.sourceId,160);en(v.kind,['profile','section','content_item','approved_document','faq']);

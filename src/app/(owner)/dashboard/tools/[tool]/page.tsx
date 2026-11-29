@@ -4,6 +4,7 @@ import {OWNER_TOOLS} from '@/ui/owner/shell.tsx';
 import PublicationManager from '@/ui/owner/publication-manager.tsx';
 import SeoSettings from '@/ui/owner/seo-settings.tsx';
 import FeedSettings from '@/ui/owner/feed-settings.tsx';
+import GildenSettings from '@/ui/owner/gilden-settings.tsx';
 export const dynamic='force-dynamic';
 const labels:Record<string,[string,string]>={
   sections:['Sections & collections','The visual section manager will arrive with the canvas editor. You can edit your initial Hero content now.'],
@@ -24,6 +25,11 @@ export default async function ToolPage({params}:{params:Promise<{tool:string}>})
     <PublicationManager portfolioId={portfolio.portfolioId} accountId={account.accountId}
       initialDraftRevision={portfolio.draftRevision} initialActiveReleaseId={portfolio.activeReleaseId}
       canonicalUrl={portfolio.canonicalUrl}/></main>;
+  if(tool==='gilden')return <main id="main" className="gi-owner-main">
+    <p className="gi-eyebrow">OWNER-ONLY / GILDEN AI</p><h1>Gilden privacy &amp; knowledge</h1>
+    <p>Review exactly what Gilden may know, grant separate field approvals and control live opt-in.
+      A paused assistant does not affect your published portfolio.</p>
+    <GildenSettings portfolioId={portfolio.portfolioId}/></main>;
   if(tool==='feeds')return <main id="main" className="gi-owner-main">
     <p className="gi-eyebrow">OWNER-ONLY / EXTERNAL WRITING</p><h1>Writing &amp; integrations</h1>
     <p>Review remote previews, maintain manual links and save a private article snapshot. Nothing changes publicly until Publish.</p>

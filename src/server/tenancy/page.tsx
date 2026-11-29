@@ -18,6 +18,8 @@ import {IntroHeading} from '../../ui/design/intro.tsx';
 import {GalleryLightbox} from '../../ui/delivery/gallery-lightbox.tsx';
 import {ConsentVideoEmbed} from '../../ui/delivery/consent-video-embed.tsx';
 import {parseEmbed} from '../../domain/integrations/feed.ts';
+import GildenWidget from '../../ui/gilden/widget.tsx';
+import {publicGildenWidgetSettings} from '../gilden/available.ts';
 
 interface PageOptions {slug:string;rest?:string[];form:'path'|'subdomain';query?:string;category?:string;}
 type Allowed=Extract<PublicRouteResult,{kind:'allowed'}>;
@@ -210,6 +212,7 @@ export async function publicPage(options:PageOptions){
   const h=await headers(),nonce=h.get('x-nonce');if(!nonce)notFound();
   const basePath=options.form==='subdomain'?'':`/${result.slug}`;
   const theme=readOwnerTheme(result.release.payload.theme);
+  const gildenSettings=await publicGildenWidgetSettings(result);
   const root=result.route.kind==='root';
   const extras=new Map<string,ReactNode>();
   for(const s of model.sections){
@@ -251,6 +254,17 @@ export async function publicPage(options:PageOptions){
           <p className="gi-public-muted">Summaries only. Articles open at their original publishers.</p>
           <BlogCards model={model}/>
         </section>:null}
+        {Array.isArray(result.release.payload.gildenFaqs)&&result.release.payload.gildenFaqs.length>0?
+          <section id="gilden-faq" aria-labelledby="gi-gilden-faq-title" className="gi-public-directory">
+            <h2 id="gi-gilden-faq-title">Published questions &amp; answers</h2>
+            <dl>{(result.release.payload.gildenFaqs as unknown[]).slice(0,6).flatMap((row,i)=>{
+              if(!row||typeof row!=='object'||Array.isArray(row))return [];
+              const v=row as Record<string,unknown>;
+              if(v.approved!==true||typeof v.question!=='string'||typeof v.answer!=='string'||
+                v.question.length>180||v.answer.length>700)return [];
+              return [<div key={i}><dt><strong>{v.question}</strong></dt><dd>{v.answer}</dd></div>];
+            })}</dl>
+          </section>:null}
         {result.release.manifest.enabledRoutes.includes('/search')?<SearchForm result={result} form={options.form}/>:null}
       </>:null}
       {result.route.kind==='project-detail'&&item?<article className="gi-public-article">
@@ -280,6 +294,9 @@ export async function publicPage(options:PageOptions){
         </section>:<p className="gi-public-muted">Search only the content the owner has published and approved for search.</p>}
       </div>:null}
     </main>
+    {gildenSettings?<GildenWidget settings={gildenSettings}
+      chatPath={options.form==='subdomain'?'/api/v1/public/gilden':`/api/v1/public/${result.slug}/gilden`}
+      sessionPath={options.form==='subdomain'?'/api/v1/public/gilden/session':`/api/v1/public/${result.slug}/gilden/session`}/>:null}
     <footer className="gi-public-footer"><p>Published with GildedIn</p>
       <a href={pageHref(result,options.form,'/')}>Back to portfolio</a></footer>
   </ThemeScope>;

@@ -1,6 +1,7 @@
 /** Domain-owned persistence record shapes. No Mongo driver or web framework dependencies. */
 import type { AccountId, PortfolioId, ReleaseId, MediaId, OperationId } from '../../shared/domain/identifiers.ts';
 import type {ArticlePreview,SelectedArticle,GitHubPublicPreview} from '../integrations/feed.ts';
+import type {GildenSettings} from '../gilden/settings.ts';
 
 export type UTC = string;
 export type AccountStatus = 'active'|'suspended'|'deleting';
@@ -26,7 +27,8 @@ export interface PortfolioRecord {
   status:PortfolioStatus; visibility:'public'|'unlisted'; activeReleaseId:ReleaseId|null;
   publishSequence:number; securityVersion:number; lastActivatedOperationId?:OperationId;
   releaseMaintenanceVersion?:number;
-  aiAccess:{enabled:boolean; revocationVersion:number; deniedSourceIds:string[]; disabledAt?:UTC};
+  aiAccess:{enabled:boolean; revocationVersion:number; deniedSourceIds:string[]; disabledAt?:UTC;
+    settings?:GildenSettings;agreementAt?:UTC};
   publicStatisticsEnabled:boolean; quotaSummary:{originalFileCount:number;usedBytes:number;reservedBytes:number};
   creationIdempotencyHash?:string; creationRequestFingerprint?:string;
   lastRenameRequestHash?:string; lastRenameTargetSlug?:string;
@@ -110,7 +112,7 @@ export interface AIContextRecord {contextId:string;portfolioId:PortfolioId;relea
   approvalPolicyVersion:number;contentHash:string;status:'preparing'|'ready'|'invalidated'|'failed';
   sources:{sourceId:string;kind:'profile'|'section'|'content_item'|'approved_document'|'faq';
   approvedText:string;citationTarget:string;sourceVersion:number;contentId?:string}[];
-  createdAt:UTC;expiresAt?:Date;schemaVersion:1;}
+  compilerVersion?:'gilden-v1';createdAt:UTC;expiresAt?:Date;schemaVersion:1;}
 export interface ModerationPolicyRecord {policyId:string;portfolioId:PortfolioId;
   scope:'portfolio'|'content_item'|'route'|'media'|'ai';targetId?:string;
   effect:'deny_public'|'deny_ai'|'quarantine'|'suspend';reasonCode:string;

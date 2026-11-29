@@ -15,6 +15,7 @@ import {compilePublicSearch} from '../delivery/public-artifacts.ts';
 import {composeOgSvg} from '../delivery/og.ts';
 import {readOwnerSeo} from '../delivery/seo-settings.ts';
 import {parseSelectedArticles,parseGithubSnapshots,parseGithubRepo} from '../integrations/feed.ts';
+import {parseGildenDraftApprovals,compileGildenSources} from '../gilden/knowledge.ts';
 
 export interface PublishValidationReport {valid:boolean;revision:number;canonicalPayloadBytes:number;
   limitBytes:number;blockers:CompilationIssue[];warnings:CompilationIssue[];mediaRefs:string[];routes:string[];}
@@ -209,7 +210,18 @@ export function compilePublishRelease(draft:DraftRecord,media:readonly MediaReco
       ...(m.kind==='image'?{alt:m.altText??'',decorative:m.decorative??false}:{}),
       ...(m.image?{width:m.image.width,height:m.image.height}:{})};
   });
-  const payload:Record<string,unknown>={profile:{displayName:display,identityLabel:identity,introduction:intro},
+  // Approval is explicit in draft section and field metadata. The release stores ONLY
+  // public-and-AI-approved candidates, not raw drafts or a mutable owner policy.
+  let gildenSources:ReturnType<typeof compileGildenSources>=[],gildenFaqs:ReturnType<typeof parseGildenDraftApprovals>['faqs']=[];
+  try{
+    const approval=parseGildenDraftApprovals(draft.aiApprovals);
+    if(approval.documents.length)throw new Error('PUBLIC_PDF_SCANNER_NOT_VERIFIED');
+    if(visible){gildenSources=compileGildenSources(source,visible,approval,publicArticles,approved,routes);
+      gildenFaqs=approval.faqs.filter(f=>gildenSources.some(s=>s.sourceId===`faq:${f.id}`));}
+  }catch{blockers.push(issue('gilden_approval_invalid','aiApprovals',
+    'Gilden knowledge approval is invalid or an unverified PDF was selected.',
+    'Review the approved public fields, FAQs and document safety before publishing.'));}
+  const payload:Record<string,unknown>={gildenSources,gildenFaqs,profile:{displayName:display,identityLabel:identity,introduction:intro},
     sections:visible?.sections??[],contentCollections:visible?.contentCollections??[],externalArticles:publicArticles,githubPublicPreviews:githubPreviews,
     composition:plan.plan??null,theme:safeTheme,
     publicSettings:{navigation:['/'],robots:'policy-controlled'},publishedMedia:publicMedia,
