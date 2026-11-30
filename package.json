@@ -1,8 +1,8 @@
 {
   "name": "gildedin",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "GildedIn - Issues 1-20 source implementation and evidence-based production NO-GO handoff (no live provider validation)",
+  "description": "GildedIn",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -89,16 +89,21 @@
     "assurance:browser-local": "node scripts/assurance-browser-local.mjs"
   },
   "dependencies": {
-    "next": "16.2.4",
+    "animejs": "4.5.0",
+    "mongodb": "6.22.0",
+    "next": "^16.4.6",
+    "next-auth": "5.0.0-beta.32",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "zod": "4.1.13",
-    "sharp": "0.34.5"
+    "sharp": "^0.35.6",
+    "three": "0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
     "eslint": "^9",
     "eslint-config-next": "16.0.6",
     "typescript": "^5"
