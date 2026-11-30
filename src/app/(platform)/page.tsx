@@ -22,7 +22,7 @@ async function publishedExamples():Promise<PublicDirectoryItem[]>{
 }
 export default async function HomePage(){
   const examples=await publishedExamples();
-  return <PlatformShell><main id="main" className="gi-main">
+  return <PlatformShell allowCinematic={process.env.APP_EMERGENCY_DISABLE_CINEMATIC!=='true'}><main id="main" className="gi-main">
     <section className="gi-hero-grid" aria-labelledby="gi-intro-heading">
       <div className="gi-hero-copy"><p className="gi-eyebrow">PORTFOLIOS BUILT AROUND YOU</p>
         <div id="gi-intro-heading"><IntroHeading title="Your story." accent="Your space."/></div>

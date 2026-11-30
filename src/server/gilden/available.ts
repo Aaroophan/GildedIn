@@ -9,7 +9,7 @@ export async function publicGildenWidgetSettings(result:PublicRouteResult):Promi
   if(result.kind!=='allowed')return null;
   try{
     const env=loadServerEnvironment();
-    if(env.FEATURE_AI_PLATFORM!=='on'||env.APP_ZERO_CHARGE_APPROVED!=='true'||
+    if(env.APP_EMERGENCY_DISABLE_AI==='true'||env.FEATURE_AI_PLATFORM!=='on'||env.APP_ZERO_CHARGE_APPROVED!=='true'||
       env.APP_GROQ_ZERO_CHARGE_VERIFIED!=='true'||env.APP_GROQ_PRIVACY_VERIFIED!=='true'||
       env.APP_REDIS_QUOTA_VERIFIED!=='true'||env.APP_TRUSTED_IP_HEADER_VERIFIED!=='true'||
       !env.GROQ_API_KEY||!env.GROQ_MODEL_ID||!env.REDIS_REST_URL||!env.REDIS_REST_TOKEN)return null;

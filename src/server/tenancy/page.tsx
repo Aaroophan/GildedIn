@@ -274,7 +274,7 @@ export async function publicPage(options:PageOptions){
         </div>
         <SemanticComposition plan={model.plan} nonce={nonce} basePath={basePath} theme={theme}
           sectionExtras={extras} mediaUrl={id=>model.mediaIds.has(id)?mediaPath(result,id):null}
-          enableCinematic={true}/>
+          enableCinematic={process.env.APP_EMERGENCY_DISABLE_CINEMATIC!=='true'}/>
         {model.sections.some(s=>s.type==='blog')?<section aria-labelledby="gi-blog-title" className="gi-public-directory">
           <p className="gi-eyebrow">External writing / Released links</p>
           <h2 id="gi-blog-title">Writing & articles</h2>

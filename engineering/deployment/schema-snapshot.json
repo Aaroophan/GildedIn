@@ -1,0 +1,2258 @@
+{
+  "schemaVersion": 1,
+  "collections": {
+    "abuseReports": {
+      "required": [
+        "createdAt",
+        "expiresAt",
+        "kind",
+        "portfolioId",
+        "publicRoute",
+        "reasonCode",
+        "reportId",
+        "schemaVersion",
+        "status"
+      ],
+      "properties": {
+        "_id": {},
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "description": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "kind": {
+          "enum": [
+            "visitor",
+            "owner_appeal"
+          ]
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "publicRoute": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "reasonCode": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reportedContentId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "reportId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "resolutionCode": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reviewedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "reviewedBy": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "status": {
+          "enum": [
+            "new",
+            "under_review",
+            "resolved",
+            "dismissed"
+          ]
+        }
+      }
+    },
+    "accounts": {
+      "required": [
+        "accountId",
+        "displayName",
+        "platformRoles",
+        "schemaVersion",
+        "securityVersion",
+        "status"
+      ],
+      "properties": {
+        "_id": {},
+        "accountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "deletingAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "displayName": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "emailVerifiedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "lastSensitiveAuthAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "platformRoles": {
+          "bsonType": "array",
+          "maxItems": 2,
+          "items": {
+            "enum": [
+              "user",
+              "admin"
+            ]
+          }
+        },
+        "preferredLocale": {
+          "enum": [
+            "en"
+          ]
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "securityVersion": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "deleting"
+          ]
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "verifiedEmail": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 254
+        }
+      }
+    },
+    "aiContexts": {
+      "required": [
+        "approvalPolicyVersion",
+        "contextId",
+        "portfolioId",
+        "releaseId",
+        "schemaVersion",
+        "sources"
+      ],
+      "properties": {
+        "_id": {},
+        "approvalPolicyVersion": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "compilerVersion": {
+          "enum": [
+            "gilden-v1"
+          ]
+        },
+        "contentHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "contextId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "releaseId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "sources": {
+          "bsonType": "array",
+          "maxItems": 200
+        },
+        "status": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "analyticsDaily": {
+      "required": [
+        "count",
+        "day",
+        "metricKey",
+        "portfolioId",
+        "schemaVersion"
+      ],
+      "properties": {
+        "_id": {},
+        "count": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "day": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "metricKey": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "targetId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        }
+      }
+    },
+    "auditEvents": {
+      "required": [
+        "accountId",
+        "createdAt",
+        "eventId",
+        "expiresAt",
+        "kind",
+        "operationId",
+        "schemaVersion"
+      ],
+      "properties": {
+        "_id": {},
+        "accountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "createdAt": {
+          "bsonType": "date"
+        },
+        "eventId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "kind": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "operationId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "reasonCode": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "result": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        }
+      }
+    },
+    "authLinkIntents": {
+      "required": [
+        "accountId",
+        "expiresAt",
+        "intentHash",
+        "provider",
+        "schemaVersion",
+        "sessionLookupId",
+        "state"
+      ],
+      "properties": {
+        "_id": {},
+        "accountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "consumedAt": {
+          "bsonType": "date"
+        },
+        "createdAt": {
+          "bsonType": "date"
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "intentHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "provider": {
+          "enum": [
+            "google",
+            "github"
+          ]
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "sessionLookupId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "state": {
+          "enum": [
+            "issued",
+            "consumed"
+          ]
+        }
+      }
+    },
+    "authOAuthExchanges": {
+      "required": [
+        "accountId",
+        "createdAt",
+        "expiresAt",
+        "oauthHash",
+        "provider",
+        "schemaVersion"
+      ],
+      "properties": {
+        "_id": {},
+        "accountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "createdAt": {
+          "bsonType": "date"
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "oauthHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "provider": {
+          "enum": [
+            "google",
+            "github"
+          ]
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        }
+      }
+    },
+    "contactMessages": {
+      "required": [
+        "body",
+        "expiresAt",
+        "messageId",
+        "portfolioId",
+        "receivedAt",
+        "schemaVersion",
+        "sender"
+      ],
+      "properties": {
+        "_id": {},
+        "antiAbuse": {
+          "bsonType": "object"
+        },
+        "body": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "consentNoticeVersion": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "messageId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "receivedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "sender": {
+          "bsonType": "object"
+        },
+        "status": {
+          "enum": [
+            "new",
+            "read",
+            "flagged",
+            "deleted"
+          ]
+        },
+        "subject": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "submissionFingerprint": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "deletionOperations": {
+      "required": [
+        "accountId",
+        "attemptCount",
+        "createdAt",
+        "idempotencyHash",
+        "operationId",
+        "schemaVersion",
+        "stage",
+        "updatedAt"
+      ],
+      "properties": {
+        "_id": {},
+        "accountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "attemptCount": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "checkpoint": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "finishedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "idempotencyHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "lastErrorCode": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "operationId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "stage": {
+          "enum": [
+            "requested",
+            "processing",
+            "completed",
+            "failed_retryable"
+          ]
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        }
+      }
+    },
+    "drafts": {
+      "required": [
+        "contentCollections",
+        "nodes",
+        "portfolioId",
+        "profile",
+        "revision",
+        "schemaVersion",
+        "sections"
+      ],
+      "properties": {
+        "_id": {},
+        "aiApprovals": {
+          "bsonType": "object"
+        },
+        "collectionDefinitions": {
+          "bsonType": "array",
+          "maxItems": 100
+        },
+        "contentCollections": {
+          "bsonType": "array",
+          "maxItems": 100
+        },
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "draftMutationFingerprint": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "draftMutationId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "externalArticles": {
+          "bsonType": "array",
+          "maxItems": 20
+        },
+        "githubPublicPreviews": {
+          "bsonType": "array",
+          "maxItems": 10
+        },
+        "mediaRefs": {
+          "bsonType": "array",
+          "maxItems": 30
+        },
+        "navigation": {
+          "bsonType": "object"
+        },
+        "nodes": {
+          "bsonType": "array",
+          "maxItems": 20
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "profile": {
+          "bsonType": "object"
+        },
+        "publicationFence": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "rendererVersion": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "revision": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "sections": {
+          "bsonType": "array",
+          "maxItems": 100
+        },
+        "seo": {
+          "bsonType": "object"
+        },
+        "theme": {
+          "bsonType": "object"
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "updatedBy": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        }
+      }
+    },
+    "externalFeeds": {
+      "required": [
+        "enabled",
+        "feedId",
+        "portfolioId",
+        "provider",
+        "revision",
+        "schemaVersion",
+        "state",
+        "syncing"
+      ],
+      "properties": {
+        "_id": {},
+        "configuredSource": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "enabled": {
+          "bsonType": "bool"
+        },
+        "feedId": {
+          "enum": [
+            "primary"
+          ]
+        },
+        "githubCache": {
+          "bsonType": "array",
+          "maxItems": 10
+        },
+        "kind": {
+          "enum": [
+            "rss_url",
+            "medium_username"
+          ]
+        },
+        "lastAttemptAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "lastErrorCode": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lastGithubAttemptAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "lastSuccessAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "previews": {
+          "bsonType": "array",
+          "maxItems": 20
+        },
+        "provider": {
+          "enum": [
+            "medium_rss"
+          ]
+        },
+        "revision": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "state": {
+          "enum": [
+            "disabled",
+            "ready",
+            "error"
+          ]
+        },
+        "syncing": {
+          "bsonType": "bool"
+        },
+        "syncLeaseUntil": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        }
+      }
+    },
+    "mediaAssets": {
+      "required": [
+        "kind",
+        "mediaId",
+        "portfolioId",
+        "schemaVersion",
+        "state",
+        "uploadedByAccountId",
+        "variants"
+      ],
+      "properties": {
+        "_id": {},
+        "altText": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "bytesOriginal": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "cropPreset": {
+          "enum": [
+            "none",
+            "square",
+            "wide",
+            "portrait"
+          ]
+        },
+        "declaredMimeType": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "decorative": {
+          "bsonType": "bool"
+        },
+        "deleteRequestedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "focal": {
+          "bsonType": "object"
+        },
+        "image": {
+          "bsonType": "object"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "resume_pdf"
+          ]
+        },
+        "mediaId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "originalNameDisplay": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "pdf": {
+          "bsonType": "object"
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "privacyErasedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "privacyErasureImpact": {
+          "bsonType": "object"
+        },
+        "publicationFence": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "publishedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "quotaReleasedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "rejectionCode": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "sha256": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "stagingKey": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "state": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "uploadedByAccountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "variants": {
+          "bsonType": "array",
+          "maxItems": 12
+        },
+        "verifiedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "verifiedMimeType": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "verifiedOriginalKey": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    },
+    "moderationPolicies": {
+      "required": [
+        "active",
+        "effect",
+        "policyId",
+        "portfolioId",
+        "schemaVersion",
+        "scope",
+        "securityVersion"
+      ],
+      "properties": {
+        "_id": {},
+        "active": {
+          "bsonType": "bool"
+        },
+        "effect": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "internalNoteRef": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "issuedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "issuedByAdminAccountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "liftedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "policyId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "previousStatus": {
+          "enum": [
+            "onboarding",
+            "active",
+            "owner_disabled",
+            "suspended",
+            "deleting"
+          ]
+        },
+        "reasonCode": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "scope": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "securityVersion": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "targetId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "portfolios": {
+      "required": [
+        "ownerAccountId",
+        "portfolioId",
+        "schemaVersion",
+        "securityVersion",
+        "slug",
+        "status",
+        "visibility"
+      ],
+      "properties": {
+        "_id": {},
+        "activeReleaseId": {
+          "bsonType": [
+            "null",
+            "string"
+          ]
+        },
+        "aiAccess": {
+          "bsonType": "object"
+        },
+        "contactEnabled": {
+          "bsonType": "bool"
+        },
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "creationIdempotencyHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "creationRequestFingerprint": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "directoryEnabled": {
+          "bsonType": "bool"
+        },
+        "displayHandle": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lastActivatedOperationId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "lastRenameRequestHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "lastRenameTargetSlug": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "ownerAccountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "publicStatisticsEnabled": {
+          "bsonType": "bool"
+        },
+        "publishSequence": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "quotaSummary": {
+          "bsonType": "object"
+        },
+        "releaseMaintenanceVersion": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "securityVersion": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "slug": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "status": {
+          "enum": [
+            "onboarding",
+            "active",
+            "owner_disabled",
+            "suspended",
+            "deleting"
+          ]
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "unlisted"
+          ]
+        }
+      }
+    },
+    "providerIdentities": {
+      "required": [
+        "accountId",
+        "identityId",
+        "provider",
+        "providerSubject",
+        "schemaVersion"
+      ],
+      "properties": {
+        "_id": {},
+        "accountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "identityId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "issuer": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "linkedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "provider": {
+          "enum": [
+            "google",
+            "github"
+          ]
+        },
+        "providerSubject": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        }
+      }
+    },
+    "publishOperations": {
+      "required": [
+        "idempotencyKeyHash",
+        "operationId",
+        "ownerAccountId",
+        "portfolioId",
+        "requestFingerprint",
+        "schemaVersion",
+        "stage"
+      ],
+      "properties": {
+        "_id": {},
+        "activatedReleaseId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "attemptCount": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "attemptedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "draftRevision": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "errorCode": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "expectedPreviousReleaseId": {
+          "bsonType": [
+            "null",
+            "string"
+          ]
+        },
+        "finishedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "idempotencyKeyHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "lease": {
+          "bsonType": "object"
+        },
+        "operationId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "ownerAccountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "preparedReleaseId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "requestFingerprint": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "retryAfter": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "stage": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        }
+      }
+    },
+    "quotaBuckets": {
+      "required": [
+        "bucketId",
+        "global",
+        "leases",
+        "portfolios",
+        "revision",
+        "schemaVersion"
+      ],
+      "properties": {
+        "_id": {},
+        "bucketId": {
+          "enum": [
+            "global:media"
+          ]
+        },
+        "capacityBytes": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "global": {
+          "bsonType": "object"
+        },
+        "leases": {
+          "bsonType": "object"
+        },
+        "portfolios": {
+          "bsonType": "object"
+        },
+        "removedMedia": {
+          "bsonType": "object"
+        },
+        "revision": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        }
+      }
+    },
+    "releases": {
+      "required": [
+        "canonicalPayloadBytes",
+        "contentHash",
+        "payload",
+        "portfolioId",
+        "publicationOperationId",
+        "releaseId",
+        "schemaVersion",
+        "sequence"
+      ],
+      "properties": {
+        "_id": {},
+        "blockRegistryVersion": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "canonicalPayloadBytes": {
+          "bsonType": "int",
+          "minimum": 0,
+          "maximum": 102400
+        },
+        "contentHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "createdFromDraftRevision": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "manifest": {
+          "bsonType": "object"
+        },
+        "mediaRefs": {
+          "bsonType": "array",
+          "maxItems": 30
+        },
+        "payload": {
+          "bsonType": "object"
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "publicationOperationId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "releaseId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "rendererVersion": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "searchArtifact": {
+          "bsonType": "object"
+        },
+        "seoArtifact": {
+          "bsonType": "object"
+        },
+        "sequence": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "serializerVersion": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    },
+    "renameOperations": {
+      "required": [
+        "createdAt",
+        "fromSlug",
+        "idempotencyHash",
+        "operationId",
+        "ownerAccountId",
+        "portfolioId",
+        "requestFingerprint",
+        "schemaVersion",
+        "toSlug"
+      ],
+      "properties": {
+        "_id": {},
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "fromSlug": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "idempotencyHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "operationId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "ownerAccountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "requestFingerprint": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "toSlug": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 30
+        }
+      }
+    },
+    "sessions": {
+      "required": [
+        "accountId",
+        "expiresAt",
+        "schemaVersion",
+        "sessionId",
+        "sessionLookupId",
+        "verifierHash"
+      ],
+      "properties": {
+        "_id": {},
+        "absoluteExpiresAt": {
+          "bsonType": "date"
+        },
+        "accountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "authenticatedAt": {
+          "bsonType": "date"
+        },
+        "authProvider": {
+          "enum": [
+            "google",
+            "github"
+          ]
+        },
+        "createdAt": {
+          "bsonType": "date"
+        },
+        "csrfProofHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "idleExpiresAt": {
+          "bsonType": "date"
+        },
+        "lastSeenAt": {
+          "bsonType": "date"
+        },
+        "revokedAt": {
+          "bsonType": "date"
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "securityVersion": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "sessionId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sessionLookupId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "verifierHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "slugClaims": {
+      "required": [
+        "claimedAt",
+        "kind",
+        "portfolioId",
+        "schemaVersion",
+        "slugNormalized"
+      ],
+      "properties": {
+        "_id": {},
+        "claimedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "kind": {
+          "enum": [
+            "current",
+            "alias",
+            "reserved"
+          ]
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "redirectStatus": {
+          "enum": [
+            308
+          ]
+        },
+        "retiredAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "slugNormalized": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 30
+        }
+      }
+    },
+    "uploadReservations": {
+      "required": [
+        "accountId",
+        "expiresAt",
+        "mediaId",
+        "portfolioId",
+        "reservationId",
+        "schemaVersion",
+        "state"
+      ],
+      "properties": {
+        "_id": {},
+        "accountId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "claimedBytes": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "createdAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "expiresAt": {
+          "bsonType": "date"
+        },
+        "idempotencyHash": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "intendedKind": {
+          "enum": [
+            "image",
+            "resume_pdf"
+          ]
+        },
+        "mediaId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "portfolioId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "purgeAfter": {
+          "bsonType": "date"
+        },
+        "quotaBytesReserved": {
+          "bsonType": [
+            "int",
+            "long",
+            "double",
+            "decimal"
+          ],
+          "minimum": 0
+        },
+        "reservationId": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "state": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "bsonType": "string",
+          "minLength": 1,
+          "maxLength": 35
+        }
+      }
+    }
+  },
+  "indexes": {
+    "abuseReports:ix_abuse_queue": {
+      "collection": "abuseReports",
+      "keys": {
+        "status": 1,
+        "createdAt": -1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "contactMessages:ix_contact_inbox": {
+      "collection": "contactMessages",
+      "keys": {
+        "portfolioId": 1,
+        "expiresAt": 1,
+        "receivedAt": -1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "deletionOperations:ix_deletion_owner": {
+      "collection": "deletionOperations",
+      "keys": {
+        "accountId": 1,
+        "stage": 1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "authLinkIntents:ix_link_actor": {
+      "collection": "authLinkIntents",
+      "keys": {
+        "accountId": 1,
+        "sessionLookupId": 1,
+        "state": 1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "moderationPolicies:ix_live_moderation": {
+      "collection": "moderationPolicies",
+      "keys": {
+        "portfolioId": 1,
+        "active": 1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "mediaAssets:ix_owned_media_state": {
+      "collection": "mediaAssets",
+      "keys": {
+        "portfolioId": 1,
+        "state": 1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "providerIdentities:ix_provider_account": {
+      "collection": "providerIdentities",
+      "keys": {
+        "accountId": 1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "portfolios:ix_public_discovery": {
+      "collection": "portfolios",
+      "keys": {
+        "status": 1,
+        "visibility": 1,
+        "createdAt": -1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "slugClaims:ix_slug_owner_kind": {
+      "collection": "slugClaims",
+      "keys": {
+        "portfolioId": 1,
+        "kind": 1
+      },
+      "unique": false,
+      "ttl": false,
+      "partial": null
+    },
+    "abuseReports:ttl_abuse_report": {
+      "collection": "abuseReports",
+      "keys": {
+        "expiresAt": 1
+      },
+      "unique": false,
+      "ttl": true,
+      "partial": null
+    },
+    "auditEvents:ttl_audit": {
+      "collection": "auditEvents",
+      "keys": {
+        "expiresAt": 1
+      },
+      "unique": false,
+      "ttl": true,
+      "partial": null
+    },
+    "contactMessages:ttl_contact_30_day": {
+      "collection": "contactMessages",
+      "keys": {
+        "expiresAt": 1
+      },
+      "unique": false,
+      "ttl": true,
+      "partial": null
+    },
+    "authLinkIntents:ttl_link_intent": {
+      "collection": "authLinkIntents",
+      "keys": {
+        "expiresAt": 1
+      },
+      "unique": false,
+      "ttl": true,
+      "partial": null
+    },
+    "authOAuthExchanges:ttl_oauth_exchange": {
+      "collection": "authOAuthExchanges",
+      "keys": {
+        "expiresAt": 1
+      },
+      "unique": false,
+      "ttl": true,
+      "partial": null
+    },
+    "uploadReservations:ttl_reconciled_reservations": {
+      "collection": "uploadReservations",
+      "keys": {
+        "purgeAfter": 1
+      },
+      "unique": false,
+      "ttl": true,
+      "partial": null
+    },
+    "sessions:ttl_sessions": {
+      "collection": "sessions",
+      "keys": {
+        "expiresAt": 1
+      },
+      "unique": false,
+      "ttl": true,
+      "partial": null
+    },
+    "abuseReports:uq_abuse_report": {
+      "collection": "abuseReports",
+      "keys": {
+        "reportId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "accounts:uq_account_id": {
+      "collection": "accounts",
+      "keys": {
+        "accountId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "aiContexts:uq_ai_context_policy": {
+      "collection": "aiContexts",
+      "keys": {
+        "portfolioId": 1,
+        "releaseId": 1,
+        "approvalPolicyVersion": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "auditEvents:uq_audit_event": {
+      "collection": "auditEvents",
+      "keys": {
+        "eventId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "auditEvents:uq_audit_operation_kind": {
+      "collection": "auditEvents",
+      "keys": {
+        "operationId": 1,
+        "kind": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "contactMessages:uq_contact_id": {
+      "collection": "contactMessages",
+      "keys": {
+        "messageId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "analyticsDaily:uq_daily_metric": {
+      "collection": "analyticsDaily",
+      "keys": {
+        "portfolioId": 1,
+        "day": 1,
+        "metricKey": 1,
+        "targetId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "deletionOperations:uq_deletion_operation": {
+      "collection": "deletionOperations",
+      "keys": {
+        "operationId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "deletionOperations:uq_deletion_owner": {
+      "collection": "deletionOperations",
+      "keys": {
+        "accountId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "drafts:uq_draft_portfolio": {
+      "collection": "drafts",
+      "keys": {
+        "portfolioId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "authLinkIntents:uq_link_intent_hash": {
+      "collection": "authLinkIntents",
+      "keys": {
+        "intentHash": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "mediaAssets:uq_media_id": {
+      "collection": "mediaAssets",
+      "keys": {
+        "mediaId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "moderationPolicies:uq_moderation_id": {
+      "collection": "moderationPolicies",
+      "keys": {
+        "policyId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "authOAuthExchanges:uq_oauth_exchange": {
+      "collection": "authOAuthExchanges",
+      "keys": {
+        "oauthHash": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "slugClaims:uq_one_current_claim": {
+      "collection": "slugClaims",
+      "keys": {
+        "portfolioId": 1,
+        "kind": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": {
+        "kind": "current"
+      }
+    },
+    "externalFeeds:uq_one_feed_owner": {
+      "collection": "externalFeeds",
+      "keys": {
+        "portfolioId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "uploadReservations:uq_owner_media_intent": {
+      "collection": "uploadReservations",
+      "keys": {
+        "portfolioId": 1,
+        "accountId": 1,
+        "idempotencyHash": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "portfolios:uq_portfolio_id": {
+      "collection": "portfolios",
+      "keys": {
+        "portfolioId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "providerIdentities:uq_provider_subject": {
+      "collection": "providerIdentities",
+      "keys": {
+        "provider": 1,
+        "providerSubject": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "publishOperations:uq_publish_key": {
+      "collection": "publishOperations",
+      "keys": {
+        "portfolioId": 1,
+        "idempotencyKeyHash": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "publishOperations:uq_publish_operation": {
+      "collection": "publishOperations",
+      "keys": {
+        "operationId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "quotaBuckets:uq_quota_bucket": {
+      "collection": "quotaBuckets",
+      "keys": {
+        "bucketId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "releases:uq_release_id": {
+      "collection": "releases",
+      "keys": {
+        "releaseId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "releases:uq_release_scope": {
+      "collection": "releases",
+      "keys": {
+        "portfolioId": 1,
+        "releaseId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "releases:uq_release_sequence": {
+      "collection": "releases",
+      "keys": {
+        "portfolioId": 1,
+        "sequence": -1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "renameOperations:uq_rename_key": {
+      "collection": "renameOperations",
+      "keys": {
+        "portfolioId": 1,
+        "idempotencyHash": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "uploadReservations:uq_reservation_id": {
+      "collection": "uploadReservations",
+      "keys": {
+        "reservationId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "sessions:uq_session_lookup": {
+      "collection": "sessions",
+      "keys": {
+        "sessionLookupId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "portfolios:uq_single_owner_portfolio": {
+      "collection": "portfolios",
+      "keys": {
+        "ownerAccountId": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    },
+    "slugClaims:uq_slug_all_claims": {
+      "collection": "slugClaims",
+      "keys": {
+        "slugNormalized": 1
+      },
+      "unique": true,
+      "ttl": false,
+      "partial": null
+    }
+  }
+}

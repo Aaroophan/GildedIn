@@ -1,0 +1,217 @@
+{
+  "project": "GildedIn",
+  "issue": 19,
+  "asOf": "2026-11-29",
+  "productionDecision": "NO_GO",
+  "authoritativeSource": "docs/specifications/10-deployment-strategy.md \u00a731.1",
+  "gates": [
+    {
+      "id": "DEP-01",
+      "title": "Host eligibility and tenant data-use",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Unresolved Hobby multi-user eligibility, team/project training opt-out, actual terms"
+    },
+    {
+      "id": "DEP-02",
+      "title": "No-card/no-overage provider accounts",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Real plans and hard-stop behavior for every writable account"
+    },
+    {
+      "id": "DEP-03",
+      "title": "Apex, www, wildcard DNS/TLS",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Existing zone inventory, actual TLS and aliases, no disruption to mail/TXT"
+    },
+    {
+      "id": "DEP-04",
+      "title": "OAuth, sessions and CSRF",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Real Google/GitHub callbacks and host-only cookies on apex/tenant"
+    },
+    {
+      "id": "DEP-05",
+      "title": "Mongo uniqueness/transactions/CAS",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Real tier transactions, validators, indexes, crash recovery"
+    },
+    {
+      "id": "DEP-06",
+      "title": "Private media and hard quotas",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Object store private stages, delete confirmation, global hard limits"
+    },
+    {
+      "id": "DEP-07",
+      "title": "Warm-cache live-policy revocation",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Owner disable, moderation, unlisted, AI, OG, media, directory, both hosts"
+    },
+    {
+      "id": "DEP-08",
+      "title": "CI protection, provenance",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Actual branch rules, environment reviewers, fork isolation, exact commit"
+    },
+    {
+      "id": "DEP-09",
+      "title": "Browser accessibility and performance",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Real browser keyboard/zoom/axe/Lighthouse, fallback, budgets"
+    },
+    {
+      "id": "DEP-10",
+      "title": "Privacy, data loss and abuse",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Human legal/privacy review, deletion/export and no-backup disclosures"
+    },
+    {
+      "id": "DEP-11",
+      "title": "Staged deploy and rollback",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Same production-target artifact tested/promoted and rollback rehearsal"
+    },
+    {
+      "id": "DEP-12",
+      "title": "Secrets and provider accounts",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Least-privilege DB/obj store, rotation, no NEXT_PUBLIC leak"
+    },
+    {
+      "id": "DEP-13",
+      "title": "SSRF-safe metadata",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Network egress TCP pin and rebind evidence or feature disabled"
+    },
+    {
+      "id": "DEP-14",
+      "title": "AI quotas and policy isolation",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Shared Redis fail-closed, rate limits, provider model terms"
+    },
+    {
+      "id": "DEP-15",
+      "title": "Security audits and failure recovery",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Real persistence, audit-write failure, redacted retention"
+    },
+    {
+      "id": "DEP-16",
+      "title": "Free-tier exhaustion and public continuity",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Real provider exhaustion safe degrade and no charges"
+    },
+    {
+      "id": "DEP-17",
+      "title": "Renderer/version compatibility",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Previous schema snapshots, active releases, rollback with current policy"
+    },
+    {
+      "id": "DEP-18",
+      "title": "Licensing and operator maintenance",
+      "status": "BLOCKED",
+      "evidence": "NOT_COLLECTED_FROM_ACTUAL_ACCOUNT_OR_HOST",
+      "requiredProof": "Asset/source ownership ADR-031, reviews, incident ownership"
+    }
+  ],
+  "source11ReleaseGates": [
+    {
+      "id": "G-01",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-02",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-03",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-04",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-05",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-06",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-07",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-08",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-09",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-10",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-11",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-12",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-13",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-14",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-15",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    },
+    {
+      "id": "G-16",
+      "status": "BLOCKED",
+      "reason": "Full live operator/browser/provider acceptance unavailable in this build context"
+    }
+  ]
+}

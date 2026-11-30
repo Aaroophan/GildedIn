@@ -1,3 +1,9 @@
+# Current engineering milestone - Issue 19: hosting, restricted releases and operations
+
+**Source prepared; production NO-GO.** The manual release workflow enforces reviewed commit/branch, production environment, 18 DEP and 16 G gate attestations, isolated CI, read-only schema checks, a staged production-target artifact and smoke before same-artifact promotion. Actual Vercel/account eligibility, zero-cost guarantees, Mongo/media runtime, TLS, browser and CDN gates all remain **BLOCKED**. No actual deployment was made. **720/720 synthetic tests passed**. Read [Issue 19 setup](issue-19-setup.md), [deployment contracts](deployment/contracts.md), [operator runbooks](operations/incident-runbooks.md), [evidence](evidence/issue-19-report.md), and [status ledger](evidence/issue-19-status.json). Historical milestones follow.
+
+---
+
 # Current engineering milestone — Issue 18: administration, moderation and privacy lifecycle
 
 Source-implemented restricted apex admin, safety reporting, live moderation overlays, owner appeals, private export ZIPs and account-deletion journal with provider-confirmed physical cleanup. **669/669 synthetic tests passed**, plus architecture/source checks. Deletion first denies public/AI access; completion is never claimed while media deletion remains unverified. **Production NO-GO** until real runtime, database transactions, provider erasure, CDN/host, legal and browser acceptance. Read [Issue 18 setup](issue-18-setup.md), [governance contracts](administration/contracts.md), [evidence](evidence/issue-18-report.md) and [status ledger](evidence/issue-18-status.json). All specifications remain unchanged; earlier milestones below are historical.

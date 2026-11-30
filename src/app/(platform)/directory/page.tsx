@@ -23,7 +23,7 @@ export default async function DirectoryPage({searchParams}:{searchParams:Promise
   }catch{unavailable=true;}
   const next=new URLSearchParams();if(query.query)next.set('query',query.query);if(query.tag)next.set('tag',query.tag);
   if(response.nextCursor)next.set('cursor',response.nextCursor);
-  return <PlatformShell><main id="main" className="gi-main gi-directory-page">
+  return <PlatformShell allowCinematic={process.env.APP_EMERGENCY_DISABLE_CINEMATIC!=='true'}><main id="main" className="gi-main gi-directory-page">
     <p className="gi-eyebrow">OWNER-APPROVED / PUBLIC ONLY</p>
     <h1>Browse published portfolios</h1>
     <p>Search public, indexable portfolios whose owners explicitly chose directory discovery.

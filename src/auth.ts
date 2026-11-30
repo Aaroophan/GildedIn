@@ -51,7 +51,7 @@ export const {handlers,auth,signIn,signOut}=NextAuth(()=>{
             return '/login'; // Existing session invalidated; fresh sign-in required.
           }
           const existing=await store.findOwnedAccountByProvider(verified.provider,verified.subject);
-          if(!existing&&env.FEATURE_REGISTRATION!=='on')return false;
+          if(!existing&&(env.FEATURE_REGISTRATION!=='on'||env.APP_EMERGENCY_DISABLE_REGISTRATION==='true'))return false;
           await store.resolveOrCreateFromVerifiedProvider(verified);
           return true;
         }catch{return false;}

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "NOT-APPROVED",
+  "reviewedAtUtc": "NOT-VERIFIED",
+  "reviewedCommitSha": "NOT-VERIFIED",
+  "provider": "vercel",
+  "origin": "https://aaroophan.dev",
+  "orgId": "NOT-VERIFIED",
+  "projectId": "NOT-VERIFIED",
+  "deploymentGates": {
+    "DEP-01": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-02": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-03": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-04": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-05": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-06": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-07": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-08": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-09": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-10": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-11": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-12": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-13": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-14": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-15": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-16": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-17": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "DEP-18": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    }
+  },
+  "launchGates": {
+    "G-01": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-02": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-03": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-04": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-05": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-06": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-07": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-08": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-09": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-10": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-11": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-12": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-13": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-14": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-15": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    },
+    "G-16": {
+      "status": "blocked",
+      "evidenceId": "NOT-COLLECTED",
+      "reviewedAtUtc": "NOT-VERIFIED"
+    }
+  }
+}

@@ -8,7 +8,7 @@ import {ThemeScope} from './theme-scope.tsx';
 import {MotionProvider,MotionControls} from './motion-settings.tsx';
 import {SceneBackdrop} from './scene-backdrop.tsx';
 const KEY='gildedin:platform-appearance:v1';
-export function PlatformShell({children}:{children:ReactNode}){
+export function PlatformShell({children,allowCinematic=true}:{children:ReactNode;allowCinematic?:boolean}){
   const [appearance,setAppearance]=useState<Appearance>('dark');
   useEffect(()=>{try{const saved=localStorage.getItem(KEY);
     if(saved==='dark'||saved==='light')setAppearance(saved);}catch{}},[]);
@@ -16,7 +16,7 @@ export function PlatformShell({children}:{children:ReactNode}){
     try{localStorage.setItem(KEY,next);}catch{}};
   const theme=defaultTheme(appearance);
   return <ThemeScope theme={theme} className="gi-landing"><MotionProvider defaultMotion={theme.defaultMotion}>
-    <SceneBackdrop theme={theme}/>
+    {allowCinematic?<SceneBackdrop theme={theme}/>:null}
     <header className="gi-brand-header">
       <a href="/" className="gi-brand" aria-label="GildedIn home">Gilded<span>In</span></a>
       <nav aria-label="Platform navigation"><a href="/#gi-vision">Vision</a>

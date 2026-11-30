@@ -75,7 +75,7 @@ export async function requireContentRepository():Promise<MongoContentRepository>
  * No production storage adapter is silently selected; no HTTP handler bootstraps a quota bucket. */
 export async function requireMediaWorkspace():Promise<MongoMediaWorkspace>{
   const env=loadServerEnvironment();
-  if(env.APP_ENV!=='local'||env.MEDIA_PROVIDER!=='filesystem'||env.FEATURE_UPLOADS_PLATFORM!=='on')
+  if(env.APP_EMERGENCY_DISABLE_UPLOADS==='true'||env.APP_ENV!=='local'||env.MEDIA_PROVIDER!=='filesystem'||env.FEATURE_UPLOADS_PLATFORM!=='on')
     throw new ConfigurationDenied('media-provider-unverified-or-disabled');
   const runtime=await loadRuntime();
   return new MongoMediaWorkspace(runtime.db,
@@ -90,7 +90,7 @@ export async function requireFeedWorkspace():Promise<import('../infrastructure/m
   // On production this may only be enabled after egress proof on that exact host.
   // Without it the safe manual metadata path remains usable, never a raw fetch fallback.
   return new MongoFeedWorkspace(runtime.db,runtime.content,{remoteEnabled:
-    env.FEATURE_RSS_SYNC==='on'&&env.APP_PINNED_EGRESS_VERIFIED==='true'&&
+    env.FEATURE_RSS_SYNC==='on'&&env.APP_EMERGENCY_DISABLE_RSS!=='true'&&env.APP_PINNED_EGRESS_VERIFIED==='true'&&
     (env.APP_ENV==='local'||env.APP_ENV==='production')});
 }
 export async function requirePublicationWorkspace():Promise<MongoPublicationWorkspace>{
@@ -113,7 +113,7 @@ export async function requireGildenWorkspace():Promise<MongoGildenWorkspace>{
 /** Strong no-charge, privacy, proxy and quota checks before ANY provider or Redis request. */
 export async function requireGildenRuntime(){
   const env=loadServerEnvironment();
-  if(env.FEATURE_AI_PLATFORM!=='on'||env.APP_ZERO_CHARGE_APPROVED!=='true'||
+  if(env.APP_EMERGENCY_DISABLE_AI==='true'||env.FEATURE_AI_PLATFORM!=='on'||env.APP_ZERO_CHARGE_APPROVED!=='true'||
     env.APP_GROQ_ZERO_CHARGE_VERIFIED!=='true'||env.APP_GROQ_PRIVACY_VERIFIED!=='true'||
     env.APP_REDIS_QUOTA_VERIFIED!=='true'||env.APP_TRUSTED_IP_HEADER_VERIFIED!=='true'||
     !env.GROQ_API_KEY||!env.GROQ_MODEL_ID||!env.REDIS_REST_URL||!env.REDIS_REST_TOKEN)

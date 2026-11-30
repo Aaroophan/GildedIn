@@ -108,6 +108,14 @@ export function assertNoUnsafeProductionAdapters(env: EnvironmentFields): void {
     if (!env.APP_RELEASE_VERSION) throw new ConfigurationDenied('production-release-version');
     if (!env.APP_ZERO_CHARGE_APPROVED || env.APP_ZERO_CHARGE_APPROVED !== 'true')
       throw new ConfigurationDenied('zero-charge-approval-not-recorded');
+    // These require human review AND the protected release evidence manifest; booleans alone
+    // are not evidence of a provider contract or account control.
+    for (const name of ['APP_HOST_ELIGIBILITY_VERIFIED','APP_HOST_TRAINING_OPTOUT_VERIFIED',
+      'APP_PROVIDER_NO_OVERAGE_VERIFIED','APP_PRODUCTION_CONFIG_REVIEWED']) {
+      if (env[name] !== 'true') throw new ConfigurationDenied('missing-production-provider-approval');
+    }
+    if (env.VERCEL_GIT_COMMIT_SHA && env.VERCEL_GIT_COMMIT_SHA !== env.APP_DEPLOY_COMMIT_SHA)
+      throw new ConfigurationDenied('runtime-commit-mismatch');
     if (env.MEDIA_PROVIDER !== 'approved-object-store') throw new ConfigurationDenied('production-must-not-use-fake-media');
     if (env.APP_WILDCARD_ENABLED === 'true' && env.APP_WILDCARD_TLS_VERIFIED !== 'true')
       throw new ConfigurationDenied('wildcard-not-verified');

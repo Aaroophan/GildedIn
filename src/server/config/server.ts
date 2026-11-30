@@ -15,6 +15,18 @@ export const serverEnvironmentSchema = z.object({
   APP_WILDCARD_ENABLED: z.enum(['true','false']).default('false'),
   APP_WILDCARD_TLS_VERIFIED: z.enum(['true','false']).default('false'),
   APP_ZERO_CHARGE_APPROVED: z.enum(['true','false']).default('false'),
+  // Provider/account attestations, not proof. The protected release manifest supplies reviewed evidence.
+  APP_HOST_ELIGIBILITY_VERIFIED: z.enum(['true','false']).default('false'),
+  APP_HOST_TRAINING_OPTOUT_VERIFIED: z.enum(['true','false']).default('false'),
+  APP_PROVIDER_NO_OVERAGE_VERIFIED: z.enum(['true','false']).default('false'),
+  APP_PRODUCTION_CONFIG_REVIEWED: z.enum(['true','false']).default('false'),
+  APP_APEX_TLS_VERIFIED: z.enum(['true','false']).default('false'),
+  APP_ALL_SUBDOMAINS_TLS_VERIFIED: z.enum(['true','false']).default('false'),
+  APP_EMERGENCY_DISABLE_AI: z.enum(['true','false']).default('false'),
+  APP_EMERGENCY_DISABLE_UPLOADS: z.enum(['true','false']).default('false'),
+  APP_EMERGENCY_DISABLE_RSS: z.enum(['true','false']).default('false'),
+  APP_EMERGENCY_DISABLE_REGISTRATION: z.enum(['true','false']).default('false'),
+  APP_EMERGENCY_DISABLE_CINEMATIC: z.enum(['true','false']).default('false'),
   APP_DEPLOY_COMMIT_SHA: z.string().optional(),
   APP_RELEASE_VERSION: z.string().max(120).optional(),
   AUTH_SECRET: z.string().optional(),
@@ -79,5 +91,7 @@ export function redactedEnvironmentSummary(env: ServerEnvironment) {
     providerKeysConfigured: { google: Boolean(env.AUTH_GOOGLE_SECRET), github: Boolean(env.AUTH_GITHUB_SECRET),
       redis: Boolean(env.REDIS_REST_TOKEN), groq: Boolean(env.GROQ_API_KEY) },
     features: { ai: env.FEATURE_AI_PLATFORM, uploads: env.FEATURE_UPLOADS_PLATFORM,
-      rss: env.FEATURE_RSS_SYNC, pinnedEgressVerified:env.APP_PINNED_EGRESS_VERIFIED==='true', registration: env.FEATURE_REGISTRATION } });
+      rss: env.FEATURE_RSS_SYNC, emergencyDisable:{ai:env.APP_EMERGENCY_DISABLE_AI==='true',
+      uploads:env.APP_EMERGENCY_DISABLE_UPLOADS==='true',rss:env.APP_EMERGENCY_DISABLE_RSS==='true',
+      registration:env.APP_EMERGENCY_DISABLE_REGISTRATION==='true',cinematic:env.APP_EMERGENCY_DISABLE_CINEMATIC==='true'}, pinnedEgressVerified:env.APP_PINNED_EGRESS_VERIFIED==='true', registration: env.FEATURE_REGISTRATION } });
 }

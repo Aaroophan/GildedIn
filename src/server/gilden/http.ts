@@ -85,7 +85,7 @@ function status(error:unknown):number{
 function code(error:unknown){return error instanceof GildenDenied?`GILDEN_${error.code}`:'GILDEN_UNAVAILABLE';}
 function operatorReady(){
   const env=loadServerEnvironment();
-  if(env.FEATURE_AI_PLATFORM!=='on'||env.APP_ZERO_CHARGE_APPROVED!=='true'||
+  if(env.APP_EMERGENCY_DISABLE_AI==='true'||env.FEATURE_AI_PLATFORM!=='on'||env.APP_ZERO_CHARGE_APPROVED!=='true'||
     env.APP_GROQ_ZERO_CHARGE_VERIFIED!=='true'||env.APP_GROQ_PRIVACY_VERIFIED!=='true'||
     env.APP_REDIS_QUOTA_VERIFIED!=='true'||env.APP_TRUSTED_IP_HEADER_VERIFIED!=='true')return null;
   return env;

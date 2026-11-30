@@ -41,7 +41,9 @@ export function proxy(request:NextRequest){
   const bytes=new Uint8Array(18);crypto.getRandomValues(bytes);
   const nonce=btoa(String.fromCharCode(...bytes));
   const security={...makeSecurityHeaders(classifyRoute(path),{
-    nonce,verifiedTls:false,publicCacheApproved:false,
+    nonce,verifiedTls:process.env.APP_ENV==='production'&&process.env.APP_APEX_TLS_VERIFIED==='true',
+    hostReadyForSubdomains:process.env.APP_ENV==='production'&&process.env.APP_ALL_SUBDOMAINS_TLS_VERIFIED==='true'&&wildcardTlsVerified,
+    publicCacheApproved:false,
     turnstileHostVerified:process.env.APP_TURNSTILE_HOST_VERIFIED==='true'})};
   // Active public page metadata is policy-derived in Node; unlisted pages emit noindex there.
   // Do not set a contradictory edge noindex on otherwise indexable release HTML.

@@ -1,0 +1,81 @@
+# Issue 19 - DORMANT until an operator configures protected GitHub environment,
+# verified all 18 DEP gates + all 16 G gates, Vercel account terms and real DNS.
+# No push/PR/workflow_run trigger; no unconditional production deploy.
+name: Reviewed production release (operator only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gildedin-production-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.ref_protected == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: production
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_CLI_VERSION: ${{ vars.VERCEL_CLI_VERSION }}
+    steps:
+      - name: Exact reviewed main commit
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Verify operator gate manifest before any deployment credentials
+        run: node --experimental-strip-types scripts/verify-deployment-gates.mjs
+        env:
+          GILDEDIN_RELEASE_EVIDENCE_JSON: ${{ secrets.GILDEDIN_RELEASE_EVIDENCE_JSON }}
+          GITHUB_REF_PROTECTED: ${{ github.ref_protected }}
+      - name: Locked application install (reviewed branch only)
+        run: npm ci
+      - name: Full isolated verification
+        run: |
+          set -euo pipefail
+          npm run verify:issue19:offline
+          npm run typecheck
+          npm run check:supply-chain
+          npm run check:licenses
+          npm run check:secrets
+          npm run build
+      - name: Read-only additive Mongo schema preflight
+        run: node --experimental-strip-types scripts/schema-compatibility.mjs --production
+        env:
+          GILDEDIN_PREVIOUS_SCHEMA_JSON: ${{ secrets.GILDEDIN_PREVIOUS_SCHEMA_JSON }}
+          GILDEDIN_FIRST_DEPLOYMENT_APPROVED: ${{ vars.GILDEDIN_FIRST_DEPLOYMENT_APPROVED }}
+          GILDEDIN_FIRST_DEPLOYMENT_EVIDENCE_ID: ${{ vars.GILDEDIN_FIRST_DEPLOYMENT_EVIDENCE_ID }}
+      - name: Install exactly reviewed provider CLI
+        run: npm install --global "vercel@${VERCEL_CLI_VERSION:?reviewed version required}"
+      - name: Load exact production-target project configuration
+        run: vercel pull --yes --environment=production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Build production-target artifact from tested source
+        run: vercel build --prod
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Stage without domain assignment
+        id: stage
+        run: |
+          set -euo pipefail
+          url="$(vercel deploy --prebuilt --prod --skip-domain)"
+          CANDIDATE_URL="$url" node scripts/validate-deployment-url.mjs
+          printf 'url=%s\n' "$url" >> "$GITHUB_OUTPUT"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Read-only candidate smoke; deny promotion on auth/proxy/header uncertainty
+        run: node scripts/smoke-deployment-candidate.mjs
+        env:
+          CANDIDATE_URL: ${{ steps.stage.outputs.url }}
+      - name: Promote exactly the staged production-target artifact
+        run: vercel promote "$CANDIDATE_URL"
+        env:
+          CANDIDATE_URL: ${{ steps.stage.outputs.url }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Nonsecret release summary
+        run: |
+          printf 'Reviewed commit: %s\n\nStaged and promoted deployment: %s\n' "$GITHUB_SHA" "$CANDIDATE_URL" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          CANDIDATE_URL: ${{ steps.stage.outputs.url }}

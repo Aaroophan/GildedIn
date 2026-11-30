@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {PlatformShell} from '@/ui/design/platform-shell.tsx';
 export const metadata:Metadata={title:'Privacy and data use',robots:{index:false,follow:false}};
-export default function PrivacyNotice(){return <PlatformShell><main className="gi-main gi-policy" id="main">
+export default function PrivacyNotice(){return <PlatformShell allowCinematic={process.env.APP_EMERGENCY_DISABLE_CINEMATIC!=='true'}><main className="gi-main gi-policy" id="main">
   <p className="gi-eyebrow">PRIVACY & TRANSPARENCY</p><h1>Privacy and data use</h1>
   <p>This is a pre-launch product notice. Legal applicability, external provider terms and final retention practices need independent review before accepting production users.</p>
   <section><h2>Signing in</h2><p>Google and GitHub verify your identity. GildedIn uses a stable provider identifier and optional verified email; a matching email does not merge separate accounts. We do not collect account passwords or request repository-wide GitHub access.</p></section>

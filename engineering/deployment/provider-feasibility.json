@@ -1,0 +1,104 @@
+{
+  "project": "GildedIn",
+  "reviewDateUtc": "2026-11-29",
+  "kind": "PUBLIC_OFFICIAL_TERMS_RESEARCH_NOT_ACCOUNT_EVIDENCE",
+  "productionDecision": "NO_GO",
+  "zeroSpendingConstraint": "no payment card, no new expenditure, no overage, no paid backup",
+  "providers": [
+    {
+      "id": "hosting-vercel-hobby",
+      "candidate": "Vercel Hobby",
+      "intendedUse": "public nonmonetized multi-user no-code SaaS",
+      "termsCheckedAtUtc": "2026-11-29",
+      "officialTerms": "https://vercel.com/legal/terms",
+      "officialPricing": "https://vercel.com/docs/plans/hobby",
+      "knownRisk": "Hobby restricted to personal/noncommercial use; public multi-user SaaS may require explicit provider eligibility decision. 2026-10-19 terms allow model training and sharing on Hobby until opt-out; actual team/project data preferences NOT inspected.",
+      "legalEligibility": "BLOCKED",
+      "dataPreferences": "BLOCKED",
+      "accountBillingNoCard": "BLOCKED",
+      "hardNoOverages": "BLOCKED",
+      "conclusion": "DO_NOT_ACTIVATE"
+    },
+    {
+      "id": "database-atlas-m0",
+      "candidate": "MongoDB Atlas M0 Free",
+      "intendedUse": "persistent tenant records, atomic writes",
+      "termsCheckedAtUtc": "2026-11-29",
+      "officialTerms": "https://www.mongodb.com/docs/atlas/billing/additional-services/",
+      "knownRisk": "Optional M0 backup subscription bills $0.10/day up to $3/month and MUST remain disabled. Real M0 transactions, indexes, networking and tenant roles not tested.",
+      "accountPlan": "BLOCKED",
+      "backupSubscriptionDisabled": "BLOCKED",
+      "hardNoOverages": "BLOCKED",
+      "conclusion": "DO_NOT_ACTIVATE"
+    },
+    {
+      "id": "private-media",
+      "candidate": "Vercel Blob Hobby or compatible provider-neutral private object store",
+      "intendedUse": "private staging, verified original/variant media and deletion",
+      "termsCheckedAtUtc": "2026-11-29",
+      "officialTerms": "https://vercel.com/docs/storage/vercel-blob",
+      "knownRisk": "Signed private serving, read-after-delete and hard global provider storage/operations/egress stop not verified. Existing app does not bootstrap a production object-store adapter.",
+      "privateDelivery": "BLOCKED",
+      "hardNoOverages": "BLOCKED",
+      "objectDelete": "BLOCKED",
+      "conclusion": "DISABLED"
+    },
+    {
+      "id": "upstash-redis-free",
+      "candidate": "Upstash Redis Free",
+      "intendedUse": "anonymous quotas and AI concurrency",
+      "termsCheckedAtUtc": "2026-11-29",
+      "officialTerms": "https://upstash.com/pricing/redis",
+      "knownRisk": "Free tier advertises 250 MB and 500K commands/month; upgrading to pay-as-you-go involves credit card. Actual Free account, client-IP trust, Lua EVAL and safe command exhaustion not verified.",
+      "accountPlan": "BLOCKED",
+      "atomicQuota": "BLOCKED",
+      "hardNoOverages": "BLOCKED",
+      "conclusion": "DISABLED"
+    },
+    {
+      "id": "groq-free",
+      "candidate": "Groq developer/free plan",
+      "intendedUse": "bounded optional AI inference",
+      "termsCheckedAtUtc": "2026-11-29",
+      "officialTerms": "https://console.groq.com/docs/rate-limits",
+      "knownRisk": "Actual organization model availability, rate limits, zero-charge no-overage control, deletion and privacy/data-use settings not verified.",
+      "accountPlan": "BLOCKED",
+      "modelLimits": "BLOCKED",
+      "dataUse": "BLOCKED",
+      "conclusion": "DISABLED"
+    },
+    {
+      "id": "turnstile-free",
+      "candidate": "Cloudflare Turnstile Free",
+      "intendedUse": "public abuse challenge on approved hosts",
+      "termsCheckedAtUtc": "2026-11-29",
+      "officialTerms": "https://developers.cloudflare.com/turnstile/",
+      "knownRisk": "Configured hostname allowances, token verification, accessibility and no-card state on actual account not proved.",
+      "accountPlan": "BLOCKED",
+      "hostnameVerification": "BLOCKED",
+      "conclusion": "DISABLED"
+    },
+    {
+      "id": "github-actions",
+      "candidate": "GitHub Actions public repository + protected environment",
+      "intendedUse": "unprivileged PR CI and manual protected release",
+      "termsCheckedAtUtc": "2026-11-29",
+      "officialTerms": "https://docs.github.com/en/actions",
+      "knownRisk": "Branch protection, protected environment review, exact project association, free minutes and fork CI could not be inspected in a live repository. Static workflow only.",
+      "branchProtection": "BLOCKED",
+      "environmentApproval": "BLOCKED",
+      "conclusion": "NO_RELEASE_AUTHORIZATION"
+    },
+    {
+      "id": "dns-domain",
+      "candidate": "Existing aaroophan.dev DNS zone",
+      "intendedUse": "apex, www, canonical paths and wildcard tenant domains",
+      "termsCheckedAtUtc": "2026-11-29",
+      "officialTerms": "https://vercel.com/docs/domains",
+      "knownRisk": "Existing authoritative DNS records, certificates and wildcard host mappings not inspected or altered.",
+      "dnsZoneInventory": "BLOCKED",
+      "tlsCertificate": "BLOCKED",
+      "conclusion": "DO_NOT_CHANGE_DNS"
+    }
+  ]
+}

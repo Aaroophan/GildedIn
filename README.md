@@ -1,3 +1,9 @@
+# GildedIn - Issue 19 hosting and protected release preparation
+
+**Current source milestone: Issues 1-19. Production: NO-GO.** Issue 19 adds default-deny hosting/zero-charge attestations, protected and manual-only release workflow, read-only DNS/TLS probes and schema checks, policy-safe cache defaults, operator kill switches, incident runbooks, and a fully blocked real-provider release ledger. No provider account, DNS setting, OAuth callback, production secret, data, payment method or deployment was changed. **720/720 offline synthetic/regression tests passed (51 new)**; this does not prove Next.js build, actual provider terms, zero-overage, TLS, browsers or CDN revocation. Read [Issue 19 setup](engineering/issue-19-setup.md), [deployment contracts](engineering/deployment/contracts.md), [actual evidence](engineering/evidence/issue-19-report.md), [status ledger](engineering/evidence/issue-19-status.json), and [deployment gate ledger](engineering/deployment/readiness-ledger.json). All original 12 specifications and the plan remain unchanged; older milestones below are historical.
+
+---
+
 # GildedIn — Issue 18 source implementation (administration, moderation, privacy and deletion)
 
 **Current milestone: Issues 1–18. Production: NO-GO.** Issue 18 adds apex-only authenticated administration with audited safety report review, release-independent live portfolio and content-item moderation, suspended-owner appeals, private recent-auth owner export ZIPs and immediate policy suppression plus checkpointed account deletion. Media erasure is verified rather than presumed; unconfigured production object storage leaves deletion explicitly retryable. Security-sensitive admin decisions are transaction/audit gated and require fresh authentication. Public reporting requires the existing shared fail-closed abuse admission store. No broader admin draft/inbox access was introduced.
