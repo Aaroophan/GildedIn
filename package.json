@@ -2,7 +2,7 @@
   "name": "gildedin",
   "version": "0.1.0",
   "private": true,
-  "description": "GildedIn - Issues 1-18: audited administration, moderation, private exports and reconciled account deletion (production NO-GO)",
+  "description": "GildedIn - Issues 1-20 source implementation and evidence-based production NO-GO handoff (no live provider validation)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -82,7 +82,11 @@
     "verify:issue18:full": "npm run verify:issue18:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
     "check:deployment-contracts": "node scripts/check-deployment-contracts.mjs && node --experimental-strip-types scripts/schema-compatibility.mjs",
     "verify:issue19:offline": "npm run verify:issue18:offline && npm run check:deployment-contracts && npm run typecheck:domain",
-    "verify:issue19:full": "npm run verify:issue19:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance"
+    "verify:issue19:full": "npm run verify:issue19:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
+    "check:assurance": "node --experimental-strip-types scripts/check-assurance.mjs",
+    "verify:issue20:offline": "npm run verify:issue19:offline && npm run check:assurance && npm run typecheck:domain",
+    "verify:issue20:full": "npm run verify:issue20:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance && npm run assurance:browser-local",
+    "assurance:browser-local": "node scripts/assurance-browser-local.mjs"
   },
   "dependencies": {
     "next": "16.2.4",

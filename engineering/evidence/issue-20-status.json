@@ -1,0 +1,150 @@
+{
+  "project": "GildedIn",
+  "issue": 20,
+  "asOf": "2026-11-30",
+  "baseline": "New uploaded GildedIn.zip through Issue19",
+  "productionDecision": "NO_GO",
+  "deploymentPerformed": false,
+  "providerAccountAccessed": false,
+  "canonicalSources": "docs/specifications/01..12 and 13-implementation-plan.md byte-identical to the current uploaded ZIP and the separately supplied plan; archive verification repeated on packaging",
+  "checks": {
+    "offlineCommand": "npm run verify:issue20:offline",
+    "offline": "PASS",
+    "inheritedTests": 720,
+    "newIssue20Tests": 78,
+    "totalTests": 798,
+    "failures": 0,
+    "skipped": 0,
+    "sourceCrosswalk": "PASS_97_REQUIREMENTS_45_THREATS_36_ADRS_34_GATES",
+    "launchVerdict": "NO_GO_219_OUTSTANDING_EVIDENCE_ITEMS",
+    "domainTypecheck": "PASS",
+    "fullAppTypecheck": "FAIL_MISSING_TYPE_DECLARATIONS",
+    "build": "FAIL_NEXT_NOT_INSTALLED",
+    "dependencyInstall": "FAIL_NPM_CACHE_AND_EXIT_HANDLER",
+    "localMongo": "BLOCKED",
+    "localhostChromium": "BLOCKED_NO_RUNNING_APP",
+    "realProvider": "BLOCKED",
+    "browserAccessibilityPerformance": "BLOCKED",
+    "manualLegalReview": "BLOCKED",
+    "sourceTsTsxParseCount": 372,
+    "sourceMjsParseCount": 32,
+    "sourceJsonParseCount": 44,
+    "sourceSyntaxErrors": 0
+  },
+  "subissues": [
+    {
+      "id": "20.1",
+      "sourceActivity": "SOURCE_CROSSWALK_IMPLEMENTED",
+      "acceptance": "BLOCKED",
+      "reason": "Canonical per-ID acceptance unverified; 97/45/36 plus 34 gates mapped, 29 negative acceptance-unit tests.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.2",
+      "sourceActivity": "SYNTHETIC_THREAT_PROBES_IMPLEMENTED",
+      "acceptance": "BLOCKED",
+      "reason": "33 source-boundary probes; no real browser/OAuth/live request and Mongo side-effect matrix.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.3",
+      "sourceActivity": "FAKE_MONGO_LIFECYCLE_TESTED",
+      "acceptance": "BLOCKED",
+      "reason": "9 two-tenant fake transaction tests; real MongoDB unavailable; SPEC-CONFLICT-001 open.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.4",
+      "sourceActivity": "OFFLINE_MOTION_AND_LOCAL_BROWSER_SAFEGUARDS_TESTED",
+      "acceptance": "BLOCKED",
+      "reason": "No running Next app, real editor/touch/keyboard/a11y acceptance.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.5",
+      "sourceActivity": "SYNTHETIC_CROSS_MODULE_FLOWS_TESTED",
+      "acceptance": "BLOCKED",
+      "reason": "Real complete HTTP/browser journeys unavailable.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.6",
+      "sourceActivity": "QUALITY_ACCEPTANCE_PLAN_PREPARED",
+      "acceptance": "NOT RUN",
+      "reason": "No production-like Next bundle/browser/field Web Vitals or Lighthouse measurements.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.7",
+      "sourceActivity": "SYNTHETIC_EXTERNAL_TRUST_NEGATIVE_PROBES_TESTED",
+      "acceptance": "BLOCKED",
+      "reason": "SSRF/media/AI policies probed locally; actual providers/egress/billing unverified.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.8",
+      "sourceActivity": "LIVE_HOST_AND_FINANCIAL_GATE_MATRIX_PREPARED",
+      "acceptance": "BLOCKED",
+      "reason": "No live DNS/TLS/OAuth/CDN, zero-card/no-overage or eligibility verified.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.9",
+      "sourceActivity": "INCIDENT_RUNBOOKS_AND_SOURCE_TABLETOP_PREPARED",
+      "acceptance": "BLOCKED",
+      "reason": "No live operational drill or rollback conducted.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    },
+    {
+      "id": "20.10",
+      "sourceActivity": "EVIDENCE_DENIAL_AND_HANDOFF_PREPARED",
+      "acceptance": "BLOCKED",
+      "reason": "NO_GO with 219 unresolved evidence items, real operator signoff absent.",
+      "evidence": "engineering/evidence/issue-20-report.md"
+    }
+  ],
+  "openSpecConflicts": [
+    "SPEC-CONFLICT-001"
+  ],
+  "outstandingGateIds": [
+    "DEP-01",
+    "DEP-02",
+    "DEP-03",
+    "DEP-04",
+    "DEP-05",
+    "DEP-06",
+    "DEP-07",
+    "DEP-08",
+    "DEP-09",
+    "DEP-10",
+    "DEP-11",
+    "DEP-12",
+    "DEP-13",
+    "DEP-14",
+    "DEP-15",
+    "DEP-16",
+    "DEP-17",
+    "DEP-18",
+    "G-01",
+    "G-02",
+    "G-03",
+    "G-04",
+    "G-05",
+    "G-06",
+    "G-07",
+    "G-08",
+    "G-09",
+    "G-10",
+    "G-11",
+    "G-12",
+    "G-13",
+    "G-14",
+    "G-15",
+    "G-16"
+  ],
+  "sourceNotes": [
+    "Related unit fixture mapping does not mark canonical acceptance PASS.",
+    "Synthetic all-PASS examples are tests of input schema, not authorizations.",
+    "No production deployment or provider verification performed."
+  ]
+}

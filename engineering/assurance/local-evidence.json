@@ -1,0 +1,16 @@
+{
+  "evidenceScope": "UNVERIFIED_PRODUCTION_DEPENDENCIES_NOT_UNIT_TEST_STATUS",
+  "fullApplicationBuild": "BLOCKED",
+  "localDatabaseFaultInjection": "BLOCKED",
+  "browserAndAccessibility": "BLOCKED",
+  "realHostAndBilling": "BLOCKED",
+  "legalPrivacyReview": "BLOCKED",
+  "operatorApproval": false,
+  "notes": {
+    "fullApplicationBuild": "No clean dependency install and no full production Next build from the attached baseline; syntax/domain-only evidence is insufficient.",
+    "localDatabaseFaultInjection": "Fake Mongo transaction tests available; no real isolated MongoDB daemon or tier proof in this environment.",
+    "browserAndAccessibility": "Chromium binary is available for an opt-in local smoke, but no runnable installed application or audited Playwright/axe/LHCI runner; manual screen-reader/device evidence is absent.",
+    "realHostAndBilling": "No actual eligible host, DNS/TLS, provider billing, OAuth, privacy or CDN evidence supplied.",
+    "legalPrivacyReview": "No signed human legal/privacy review or asset-license clearance provided."
+  }
+}

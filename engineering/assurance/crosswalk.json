@@ -1,0 +1,3585 @@
+{
+  "schemaVersion": 1,
+  "project": "GildedIn",
+  "source": "13-implementation-plan.md Issue 20.1 and unchanged specifications",
+  "evidenceMeaning": "Mapping and related source fixtures, never evidence that canonical acceptance or production provider proof passed",
+  "counts": {
+    "requirements": 97,
+    "p0": 63,
+    "p1": 34,
+    "threats": 45,
+    "adrs": 36,
+    "deploymentGates": 18,
+    "releaseGates": 16
+  },
+  "requirements": [
+    {
+      "id": "ACC-001",
+      "priority": "P1",
+      "requirement": "Export structured data, layouts, asset manifest and available original media",
+      "canonicalTests": [
+        "T-ACC-01"
+      ],
+      "primaryIssue": "Issue 18.8",
+      "otherIssues": [
+        "Issue 18.10",
+        "Issue 20.5"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/moderation-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue18-governance.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "ACC-002",
+      "priority": "P0",
+      "requirement": "Idempotent account deletion, immediate public suppression, queued cleanup",
+      "canonicalTests": [
+        "T-ACC-02"
+      ],
+      "primaryIssue": "Issue 4.7",
+      "otherIssues": [
+        "Issue 11.9",
+        "Issue 12.8",
+        "Issue 17.4",
+        "Issue 18.9",
+        "Issue 18.10",
+        "Issue 20.3",
+        "Issue 20.5"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "ADM-001",
+      "priority": "P0",
+      "requirement": "Admin suspensions and per-item moderation overlay",
+      "canonicalTests": [
+        "T-ADM-01"
+      ],
+      "primaryIssue": "Issue 3.5",
+      "otherIssues": [
+        "Issue 5.6",
+        "Issue 5.9",
+        "Issue 18.3",
+        "Issue 18.4",
+        "Issue 18.10",
+        "Issue 19.7"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "ADM-002",
+      "priority": "P1",
+      "requirement": "Abuse report and owner appeal mechanism",
+      "canonicalTests": [
+        "T-ADM-02"
+      ],
+      "primaryIssue": "Issue 18.2",
+      "otherIssues": [
+        "Issue 18.5",
+        "Issue 18.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/moderation-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue18-governance.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "ADM-003",
+      "priority": "P1",
+      "requirement": "Compact operational status panel, no secrets",
+      "canonicalTests": [
+        "T-ADM-03"
+      ],
+      "primaryIssue": "Issue 2.7",
+      "otherIssues": [
+        "Issue 18.1",
+        "Issue 18.6",
+        "Issue 18.10",
+        "Issue 19.9"
+      ],
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-001",
+      "priority": "P0",
+      "requirement": "Gilden optional, owner opt-in, English only",
+      "canonicalTests": [
+        "T-AI-01"
+      ],
+      "primaryIssue": "Issue 16.1",
+      "otherIssues": [
+        "Issue 16.9",
+        "Issue 16.10",
+        "Issue 20.5"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-002",
+      "priority": "P0",
+      "requirement": "Section + field allowlist, newly added fields default denied",
+      "canonicalTests": [
+        "T-AI-02"
+      ],
+      "primaryIssue": "Issue 6.6",
+      "otherIssues": [
+        "Issue 16.2",
+        "Issue 16.3",
+        "Issue 16.10",
+        "Issue 18.7",
+        "Issue 20.7"
+      ],
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-003",
+      "priority": "P0",
+      "requirement": "Gilden uses matching approved published release, not draft",
+      "canonicalTests": [
+        "T-AI-03"
+      ],
+      "primaryIssue": "Issue 6.6",
+      "otherIssues": [
+        "Issue 13.9",
+        "Issue 16.3",
+        "Issue 16.6",
+        "Issue 16.10"
+      ],
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-004",
+      "priority": "P0",
+      "requirement": "Live revocation/pause before every request",
+      "canonicalTests": [
+        "T-AI-04"
+      ],
+      "primaryIssue": "Issue 3.5",
+      "otherIssues": [
+        "Issue 13.9",
+        "Issue 16.3",
+        "Issue 16.4",
+        "Issue 16.10",
+        "Issue 18.3",
+        "Issue 18.4",
+        "Issue 19.7",
+        "Issue 20.7"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-005",
+      "priority": "P0",
+      "requirement": "Factual answers use validated release source IDs",
+      "canonicalTests": [
+        "T-AI-05"
+      ],
+      "primaryIssue": "Issue 16.7",
+      "otherIssues": [
+        "Issue 16.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-006",
+      "priority": "P1",
+      "requirement": "Streams where supported, with cancellation and fallback",
+      "canonicalTests": [
+        "T-AI-06"
+      ],
+      "primaryIssue": "Issue 16.8",
+      "otherIssues": [
+        "Issue 16.9",
+        "Issue 16.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-007",
+      "priority": "P0",
+      "requirement": "15 visitor messages/day, owner/month and platform global ceilings",
+      "canonicalTests": [
+        "T-AI-07"
+      ],
+      "primaryIssue": "Issue 16.5",
+      "otherIssues": [
+        "Issue 16.8",
+        "Issue 16.10",
+        "Issue 19.5",
+        "Issue 20.7"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-008",
+      "priority": "P0",
+      "requirement": "No visitor chat transcript or identity stored by GildedIn",
+      "canonicalTests": [
+        "T-AI-08"
+      ],
+      "primaryIssue": "Issue 2.6",
+      "otherIssues": [
+        "Issue 3.9",
+        "Issue 16.6",
+        "Issue 16.8",
+        "Issue 16.9",
+        "Issue 16.10",
+        "Issue 17.9"
+      ],
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-009",
+      "priority": "P1",
+      "requirement": "Owner selects Gilden name, tone preset, greeting, placement",
+      "canonicalTests": [
+        "T-AI-09"
+      ],
+      "primaryIssue": "Issue 16.1",
+      "otherIssues": [
+        "Issue 16.9",
+        "Issue 16.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "AI-010",
+      "priority": "P1",
+      "requirement": "Optionally approved public PDF text and FAQ",
+      "canonicalTests": [
+        "T-AI-10"
+      ],
+      "primaryIssue": "Issue 16.2",
+      "otherIssues": [
+        "Issue 16.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "ANA-001",
+      "priority": "P1",
+      "requirement": "Privacy-preserving aggregated views/clicks and optional public stats",
+      "canonicalTests": [
+        "T-ANA-01"
+      ],
+      "primaryIssue": "Issue 3.9",
+      "otherIssues": [
+        "Issue 17.5",
+        "Issue 17.6",
+        "Issue 17.7",
+        "Issue 17.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-001",
+      "priority": "P0",
+      "requirement": "Hero mandatory, unique and first; other sections repeatable",
+      "canonicalTests": [
+        "T-CNT-01"
+      ],
+      "primaryIssue": "Issue 1.9",
+      "otherIssues": [
+        "Issue 5.2",
+        "Issue 6.1",
+        "Issue 6.10",
+        "Issue 9.3",
+        "Issue 9.10",
+        "Issue 10.4",
+        "Issue 13.1",
+        "Issue 14.2"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-002",
+      "priority": "P0",
+      "requirement": "Typed configurable fields, nested objects/lists, constraints",
+      "canonicalTests": [
+        "T-CNT-02"
+      ],
+      "primaryIssue": "Issue 1.5",
+      "otherIssues": [
+        "Issue 3.3",
+        "Issue 6.2",
+        "Issue 6.3",
+        "Issue 6.7",
+        "Issue 6.9",
+        "Issue 6.10",
+        "Issue 7.8",
+        "Issue 10.5"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-003",
+      "priority": "P0",
+      "requirement": "Reusable stable content IDs and references",
+      "canonicalTests": [
+        "T-CNT-03"
+      ],
+      "primaryIssue": "Issue 6.4",
+      "otherIssues": [
+        "Issue 6.5",
+        "Issue 6.8",
+        "Issue 6.10",
+        "Issue 7.6",
+        "Issue 10.4",
+        "Issue 10.7",
+        "Issue 14.4"
+      ],
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-004",
+      "priority": "P1",
+      "requirement": "User-defined sections and safe layouts from block catalog",
+      "canonicalTests": [
+        "T-CNT-04"
+      ],
+      "primaryIssue": "Issue 6.1",
+      "otherIssues": [
+        "Issue 6.3",
+        "Issue 6.10",
+        "Issue 7.1",
+        "Issue 7.5",
+        "Issue 7.9",
+        "Issue 14.2",
+        "Issue 20.5"
+      ],
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-005",
+      "priority": "P0",
+      "requirement": "Referential integrity across owner-scoped collections",
+      "canonicalTests": [
+        "T-CNT-05"
+      ],
+      "primaryIssue": "Issue 6.4",
+      "otherIssues": [
+        "Issue 6.5",
+        "Issue 6.10",
+        "Issue 7.1",
+        "Issue 7.6",
+        "Issue 10.7",
+        "Issue 11.8",
+        "Issue 13.1"
+      ],
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-006",
+      "priority": "P1",
+      "requirement": "Hidden section content persists in draft but is not published/AI-visible",
+      "canonicalTests": [
+        "T-CNT-06"
+      ],
+      "primaryIssue": "Issue 1.9",
+      "otherIssues": [
+        "Issue 6.6",
+        "Issue 6.10",
+        "Issue 7.6",
+        "Issue 8.8",
+        "Issue 13.2",
+        "Issue 14.1",
+        "Issue 14.4"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-007",
+      "priority": "P1",
+      "requirement": "Visual schema designer and safe JSON-schema-subset import",
+      "canonicalTests": [
+        "T-CNT-07"
+      ],
+      "primaryIssue": "Issue 1.5",
+      "otherIssues": [
+        "Issue 6.2",
+        "Issue 6.3",
+        "Issue 6.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-008",
+      "priority": "P1",
+      "requirement": "Built-in derived dates/durations only",
+      "canonicalTests": [
+        "T-CNT-08"
+      ],
+      "primaryIssue": "Issue 6.9",
+      "otherIssues": [
+        "Issue 6.10"
+      ],
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-009",
+      "priority": "P1",
+      "requirement": "Projects: categories, filtering, feature flag, shareable case-study detail pages",
+      "canonicalTests": [
+        "T-CNT-09"
+      ],
+      "primaryIssue": "Issue 5.7",
+      "otherIssues": [
+        "Issue 6.4",
+        "Issue 6.8",
+        "Issue 6.10",
+        "Issue 14.3",
+        "Issue 15.7"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-010",
+      "priority": "P1",
+      "requirement": "Medium RSS/username/manual links, preview metadata only",
+      "canonicalTests": [
+        "T-CNT-10"
+      ],
+      "primaryIssue": "Issue 6.10",
+      "otherIssues": [
+        "Issue 15.1",
+        "Issue 15.3",
+        "Issue 15.4",
+        "Issue 15.5",
+        "Issue 15.6",
+        "Issue 15.8",
+        "Issue 15.10"
+      ],
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CNT-011",
+      "priority": "P1",
+      "requirement": "Public portfolio search uses generated release-only client index",
+      "canonicalTests": [
+        "T-CNT-11"
+      ],
+      "primaryIssue": "Issue 6.10",
+      "otherIssues": [
+        "Issue 14.7",
+        "Issue 14.10"
+      ],
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "CON-001",
+      "priority": "P1",
+      "requirement": "Consent-based text-only contact form, owner inbox",
+      "canonicalTests": [
+        "T-CON-01"
+      ],
+      "primaryIssue": "Issue 3.9",
+      "otherIssues": [
+        "Issue 17.1",
+        "Issue 17.2",
+        "Issue 17.3",
+        "Issue 17.4",
+        "Issue 17.9",
+        "Issue 17.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-001",
+      "priority": "P0",
+      "requirement": "Inline edits plus inspector for structured objects",
+      "canonicalTests": [
+        "T-EDT-01"
+      ],
+      "primaryIssue": "Issue 9.5",
+      "otherIssues": [
+        "Issue 10.1",
+        "Issue 10.5",
+        "Issue 10.10",
+        "Issue 20.4"
+      ],
+      "representativeSourceBoundary": "src/ui/owner/onboarding-wizard.tsx",
+      "relatedRegressionFixture": "tests/integration/issue9-onboarding.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-002",
+      "priority": "P0",
+      "requirement": "Per-section free-positioning with auto/absolute/hybrid groups",
+      "canonicalTests": [
+        "T-EDT-02"
+      ],
+      "primaryIssue": "Issue 7.1",
+      "otherIssues": [
+        "Issue 7.2",
+        "Issue 7.8",
+        "Issue 7.10",
+        "Issue 8.1",
+        "Issue 10.1",
+        "Issue 10.3",
+        "Issue 10.10",
+        "Issue 20.4"
+      ],
+      "representativeSourceBoundary": "src/domain/composition/validation.ts",
+      "relatedRegressionFixture": "tests/integration/issue7-composition.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-003",
+      "priority": "P0",
+      "requirement": "Desktop/tablet/mobile previews with derived layouts and overrides",
+      "canonicalTests": [
+        "T-EDT-03"
+      ],
+      "primaryIssue": "Issue 1.9",
+      "otherIssues": [
+        "Issue 7.2",
+        "Issue 7.3",
+        "Issue 7.9",
+        "Issue 7.10",
+        "Issue 9.5",
+        "Issue 10.1",
+        "Issue 10.6",
+        "Issue 10.10",
+        "Issue 11.7",
+        "Issue 20.4"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-004",
+      "priority": "P0",
+      "requirement": "Semantic reading order distinct from visual stacking",
+      "canonicalTests": [
+        "T-EDT-04"
+      ],
+      "primaryIssue": "Issue 7.1",
+      "otherIssues": [
+        "Issue 7.2",
+        "Issue 7.3",
+        "Issue 7.4",
+        "Issue 7.9",
+        "Issue 7.10",
+        "Issue 10.2",
+        "Issue 10.6",
+        "Issue 10.8",
+        "Issue 10.10",
+        "Issue 13.1",
+        "Issue 20.4"
+      ],
+      "representativeSourceBoundary": "src/domain/composition/validation.ts",
+      "relatedRegressionFixture": "tests/integration/issue7-composition.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-005",
+      "priority": "P1",
+      "requirement": "Grouping, resizing, snapping, z-order, locking, multi-select, undo/redo",
+      "canonicalTests": [
+        "T-EDT-05"
+      ],
+      "primaryIssue": "Issue 7.10",
+      "otherIssues": [
+        "Issue 8.4",
+        "Issue 8.6",
+        "Issue 10.2",
+        "Issue 10.3",
+        "Issue 10.4",
+        "Issue 10.8",
+        "Issue 10.9",
+        "Issue 10.10",
+        "Issue 20.4"
+      ],
+      "representativeSourceBoundary": "src/domain/composition/validation.ts",
+      "relatedRegressionFixture": "tests/integration/issue7-composition.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-006",
+      "priority": "P1",
+      "requirement": "Repeater block renders typed collection with accessible navigation",
+      "canonicalTests": [
+        "T-EDT-06"
+      ],
+      "primaryIssue": "Issue 1.5",
+      "otherIssues": [
+        "Issue 7.6",
+        "Issue 7.10",
+        "Issue 10.7",
+        "Issue 10.10",
+        "Issue 20.4"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-007",
+      "priority": "P1",
+      "requirement": "Safe interactions: tabs, modal, carousel, scroll, show/hide, form",
+      "canonicalTests": [
+        "T-EDT-07"
+      ],
+      "primaryIssue": "Issue 7.5",
+      "otherIssues": [
+        "Issue 7.7",
+        "Issue 7.10",
+        "Issue 8.3",
+        "Issue 10.10",
+        "Issue 14.2",
+        "Issue 20.4"
+      ],
+      "representativeSourceBoundary": "src/domain/composition/validation.ts",
+      "relatedRegressionFixture": "tests/integration/issue7-composition.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-008",
+      "priority": "P0",
+      "requirement": "Draft autosaves with debounce, visible save/failure status",
+      "canonicalTests": [
+        "T-EDT-08"
+      ],
+      "primaryIssue": "Issue 3.6",
+      "otherIssues": [
+        "Issue 9.4",
+        "Issue 9.9",
+        "Issue 11.1",
+        "Issue 11.2",
+        "Issue 11.3",
+        "Issue 11.5",
+        "Issue 11.9",
+        "Issue 11.10",
+        "Issue 20.5"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-009",
+      "priority": "P0",
+      "requirement": "Optimistic draft revision and compare/recovery on 409 conflict",
+      "canonicalTests": [
+        "T-EDT-09"
+      ],
+      "primaryIssue": "Issue 1.6",
+      "otherIssues": [
+        "Issue 3.6",
+        "Issue 11.1",
+        "Issue 11.2",
+        "Issue 11.3",
+        "Issue 11.4",
+        "Issue 11.5",
+        "Issue 11.9",
+        "Issue 11.10",
+        "Issue 13.7",
+        "Issue 20.3"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "EDT-010",
+      "priority": "P0",
+      "requirement": "Owner-only preview and Play Animation Preview",
+      "canonicalTests": [
+        "T-EDT-10"
+      ],
+      "primaryIssue": "Issue 1.8",
+      "otherIssues": [
+        "Issue 10.9",
+        "Issue 11.6",
+        "Issue 11.7",
+        "Issue 11.8",
+        "Issue 11.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-001",
+      "priority": "P0",
+      "requirement": "Public Google OIDC and GitHub OAuth registration/sign-in",
+      "canonicalTests": [
+        "T-IAM-01"
+      ],
+      "primaryIssue": "Issue 4.1",
+      "otherIssues": [
+        "Issue 4.2",
+        "Issue 4.10",
+        "Issue 9.2",
+        "Issue 9.10",
+        "Issue 19.4",
+        "Issue 20.2",
+        "Issue 20.5"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-002",
+      "priority": "P0",
+      "requirement": "Identity joins on `(provider, stable subject)`, not email",
+      "canonicalTests": [
+        "T-IAM-02"
+      ],
+      "primaryIssue": "Issue 3.2",
+      "otherIssues": [
+        "Issue 4.1",
+        "Issue 4.2",
+        "Issue 4.5",
+        "Issue 4.10",
+        "Issue 20.2"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-003",
+      "priority": "P0",
+      "requirement": "Account linking requires current session + fresh confirmation of target identity",
+      "canonicalTests": [
+        "T-IAM-03"
+      ],
+      "primaryIssue": "Issue 4.5",
+      "otherIssues": [
+        "Issue 4.10",
+        "Issue 9.2",
+        "Issue 9.6",
+        "Issue 20.2"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-004",
+      "priority": "P0",
+      "requirement": "Cannot remove last usable verified provider",
+      "canonicalTests": [
+        "T-IAM-04"
+      ],
+      "primaryIssue": "Issue 4.6",
+      "otherIssues": [
+        "Issue 4.10",
+        "Issue 9.6"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-005",
+      "priority": "P0",
+      "requirement": "Revocable secure host-only session on apex",
+      "canonicalTests": [
+        "T-IAM-05"
+      ],
+      "primaryIssue": "Issue 2.5",
+      "otherIssues": [
+        "Issue 4.3",
+        "Issue 4.4",
+        "Issue 4.10",
+        "Issue 5.8",
+        "Issue 9.6",
+        "Issue 19.3",
+        "Issue 19.4",
+        "Issue 20.2"
+      ],
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-006",
+      "priority": "P0",
+      "requirement": "Admin role provisioned in trusted procedure, not first sign-up",
+      "canonicalTests": [
+        "T-IAM-06"
+      ],
+      "primaryIssue": "Issue 4.9",
+      "otherIssues": [
+        "Issue 4.10",
+        "Issue 18.1"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-007",
+      "priority": "P1",
+      "requirement": "Registration may end without portfolio",
+      "canonicalTests": [
+        "T-IAM-07"
+      ],
+      "primaryIssue": "Issue 4.8",
+      "otherIssues": [
+        "Issue 4.10",
+        "Issue 9.3",
+        "Issue 9.4",
+        "Issue 9.9",
+        "Issue 9.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-008",
+      "priority": "P0",
+      "requirement": "Sensitive actions demand recent reauthentication",
+      "canonicalTests": [
+        "T-IAM-08"
+      ],
+      "primaryIssue": "Issue 4.6",
+      "otherIssues": [
+        "Issue 4.7",
+        "Issue 4.10",
+        "Issue 9.6"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "IAM-009",
+      "priority": "P1",
+      "requirement": "Verified GitHub subject permitted without public email",
+      "canonicalTests": [
+        "T-IAM-09"
+      ],
+      "primaryIssue": "Issue 4.2",
+      "otherIssues": [
+        "Issue 4.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "MED-001",
+      "priority": "P0",
+      "requirement": "Secure image and PDF uploads with ownership, limits, signatures",
+      "canonicalTests": [
+        "T-MED-01"
+      ],
+      "primaryIssue": "Issue 3.8",
+      "otherIssues": [
+        "Issue 12.2",
+        "Issue 12.3",
+        "Issue 12.4",
+        "Issue 12.5",
+        "Issue 12.9",
+        "Issue 12.10",
+        "Issue 13.1",
+        "Issue 14.3",
+        "Issue 20.7"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "MED-002",
+      "priority": "P0",
+      "requirement": "EXIF removal, image re-encode, alt text and crop/focal data",
+      "canonicalTests": [
+        "T-MED-02"
+      ],
+      "primaryIssue": "Issue 12.3",
+      "otherIssues": [
+        "Issue 12.5",
+        "Issue 12.6",
+        "Issue 12.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "MED-003",
+      "priority": "P0",
+      "requirement": "Provider/global and per-portfolio quotas enforce before write",
+      "canonicalTests": [
+        "T-MED-03"
+      ],
+      "primaryIssue": "Issue 1.5",
+      "otherIssues": [
+        "Issue 3.8",
+        "Issue 12.1",
+        "Issue 12.2",
+        "Issue 12.5",
+        "Issue 12.10",
+        "Issue 19.5",
+        "Issue 20.7"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "MED-004",
+      "priority": "P0",
+      "requirement": "Referenced media survives revisions; orphan cleanup and deletion",
+      "canonicalTests": [
+        "T-MED-04"
+      ],
+      "primaryIssue": "Issue 3.8",
+      "otherIssues": [
+        "Issue 12.6",
+        "Issue 12.7",
+        "Issue 12.8",
+        "Issue 12.9",
+        "Issue 12.10",
+        "Issue 13.6",
+        "Issue 20.3"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "MED-005",
+      "priority": "P1",
+      "requirement": "View/download résumé with restrictive response headers",
+      "canonicalTests": [
+        "T-MED-05"
+      ],
+      "primaryIssue": "Issue 12.4",
+      "otherIssues": [
+        "Issue 12.6",
+        "Issue 12.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "OPS-001",
+      "priority": "P0",
+      "requirement": "Zero new spending and no payment-card dependency",
+      "canonicalTests": [
+        "T-OPS-01"
+      ],
+      "primaryIssue": "Issue 1.1",
+      "otherIssues": [
+        "Issue 1.10",
+        "Issue 2.1",
+        "Issue 3.10",
+        "Issue 9.8",
+        "Issue 12.1",
+        "Issue 17.2",
+        "Issue 19.1",
+        "Issue 19.5",
+        "Issue 19.10",
+        "Issue 20.8",
+        "Issue 20.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "OPS-002",
+      "priority": "P0",
+      "requirement": "Hosting portability, no hidden Vercel business logic",
+      "canonicalTests": [
+        "T-OPS-02"
+      ],
+      "primaryIssue": "Issue 1.1",
+      "otherIssues": [
+        "Issue 1.3",
+        "Issue 1.7",
+        "Issue 1.8",
+        "Issue 1.10",
+        "Issue 19.1",
+        "Issue 19.8",
+        "Issue 19.10",
+        "Issue 20.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "OPS-003",
+      "priority": "P0",
+      "requirement": "Production isolation from local tests; no test writes to live resources",
+      "canonicalTests": [
+        "T-OPS-03"
+      ],
+      "primaryIssue": "Issue 1.2",
+      "otherIssues": [
+        "Issue 2.1",
+        "Issue 2.2",
+        "Issue 2.3",
+        "Issue 2.8",
+        "Issue 2.10",
+        "Issue 19.2",
+        "Issue 19.6",
+        "Issue 19.10",
+        "Issue 20.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "OPS-004",
+      "priority": "P1",
+      "requirement": "Structured redacted logging, metrics and bounded retention",
+      "canonicalTests": [
+        "T-OPS-04"
+      ],
+      "primaryIssue": "Issue 1.6",
+      "otherIssues": [
+        "Issue 2.6",
+        "Issue 2.7",
+        "Issue 3.9",
+        "Issue 18.6",
+        "Issue 19.9",
+        "Issue 19.10",
+        "Issue 20.9",
+        "Issue 20.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "OPS-005",
+      "priority": "P0",
+      "requirement": "Allow free-tier exhaustion to degrade safely, never bypass authorization or charge",
+      "canonicalTests": [
+        "T-OPS-05"
+      ],
+      "primaryIssue": "Issue 3.10",
+      "otherIssues": [
+        "Issue 8.9",
+        "Issue 9.8",
+        "Issue 11.3",
+        "Issue 12.1",
+        "Issue 13.5",
+        "Issue 15.5",
+        "Issue 15.7",
+        "Issue 15.10",
+        "Issue 16.5",
+        "Issue 19.1",
+        "Issue 19.5",
+        "Issue 19.10",
+        "Issue 20.8",
+        "Issue 20.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "OPS-006",
+      "priority": "P0",
+      "requirement": "Clear disclosure: no guaranteed backup, availability or disaster recovery",
+      "canonicalTests": [
+        "T-OPS-06"
+      ],
+      "primaryIssue": "Issue 9.8",
+      "otherIssues": [
+        "Issue 18.7",
+        "Issue 19.9",
+        "Issue 19.10",
+        "Issue 20.9",
+        "Issue 20.10"
+      ],
+      "representativeSourceBoundary": "src/ui/owner/onboarding-wizard.tsx",
+      "relatedRegressionFixture": "tests/integration/issue9-onboarding.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "OPS-007",
+      "priority": "P0",
+      "requirement": "Review hosting provider content-use/model-training terms and verify opt-out/privacy settings before processing tenant data",
+      "canonicalTests": [
+        "T-OPS-07"
+      ],
+      "primaryIssue": "Issue 1.1",
+      "otherIssues": [
+        "Issue 1.10",
+        "Issue 2.10",
+        "Issue 18.7",
+        "Issue 19.1",
+        "Issue 19.10",
+        "Issue 20.1",
+        "Issue 20.8",
+        "Issue 20.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PRF-001",
+      "priority": "P1",
+      "requirement": "Representative public Lighthouse ≥90 in four applicable categories",
+      "canonicalTests": [
+        "T-PRF-01"
+      ],
+      "primaryIssue": "Issue 2.3",
+      "otherIssues": [
+        "Issue 8.1",
+        "Issue 8.3",
+        "Issue 8.10",
+        "Issue 9.1",
+        "Issue 14.9",
+        "Issue 17.8",
+        "Issue 19.6",
+        "Issue 20.6"
+      ],
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PRF-002",
+      "priority": "P1",
+      "requirement": "p75 LCP≤2.5s, INP≤200ms, CLS≤0.1",
+      "canonicalTests": [
+        "T-PRF-02"
+      ],
+      "primaryIssue": "Issue 8.10",
+      "otherIssues": [
+        "Issue 14.9",
+        "Issue 20.6"
+      ],
+      "representativeSourceBoundary": "src/domain/design/scene.ts",
+      "relatedRegressionFixture": "tests/unit/issue8-design.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PRF-003",
+      "priority": "P1",
+      "requirement": "Progressive WebGL and JS/asset transfer budgets",
+      "canonicalTests": [
+        "T-PRF-03"
+      ],
+      "primaryIssue": "Issue 7.3",
+      "otherIssues": [
+        "Issue 8.2",
+        "Issue 8.4",
+        "Issue 8.5",
+        "Issue 8.6",
+        "Issue 8.7",
+        "Issue 8.8",
+        "Issue 8.9",
+        "Issue 8.10",
+        "Issue 10.6",
+        "Issue 10.9",
+        "Issue 11.7",
+        "Issue 14.1",
+        "Issue 14.9",
+        "Issue 20.6"
+      ],
+      "representativeSourceBoundary": "src/domain/composition/validation.ts",
+      "relatedRegressionFixture": "tests/integration/issue7-composition.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PUB-001",
+      "priority": "P0",
+      "requirement": "Validate schema, semantic accessibility, links, file readiness and output byte limits before publish",
+      "canonicalTests": [
+        "T-PUB-01"
+      ],
+      "primaryIssue": "Issue 1.5",
+      "otherIssues": [
+        "Issue 3.3",
+        "Issue 3.7",
+        "Issue 7.9",
+        "Issue 11.4",
+        "Issue 11.8",
+        "Issue 11.10",
+        "Issue 13.1",
+        "Issue 13.2",
+        "Issue 13.8",
+        "Issue 13.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PUB-002",
+      "priority": "P0",
+      "requirement": "Immutable release and single atomic active pointer",
+      "canonicalTests": [
+        "T-PUB-02"
+      ],
+      "primaryIssue": "Issue 3.6",
+      "otherIssues": [
+        "Issue 3.7",
+        "Issue 3.10",
+        "Issue 6.9",
+        "Issue 7.8",
+        "Issue 13.2",
+        "Issue 13.4",
+        "Issue 13.9",
+        "Issue 13.10",
+        "Issue 14.1",
+        "Issue 14.5",
+        "Issue 14.10",
+        "Issue 15.6",
+        "Issue 15.8",
+        "Issue 19.8",
+        "Issue 20.3"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PUB-003",
+      "priority": "P0",
+      "requirement": "Idempotent publish operation keyed to owner+portfolio+key",
+      "canonicalTests": [
+        "T-PUB-03"
+      ],
+      "primaryIssue": "Issue 3.7",
+      "otherIssues": [
+        "Issue 3.10",
+        "Issue 13.3",
+        "Issue 13.4",
+        "Issue 13.10",
+        "Issue 20.3"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PUB-004",
+      "priority": "P1",
+      "requirement": "Cache propagation status and safe recheck/retry",
+      "canonicalTests": [
+        "T-PUB-04"
+      ],
+      "primaryIssue": "Issue 9.4",
+      "otherIssues": [
+        "Issue 13.3",
+        "Issue 13.5",
+        "Issue 13.8",
+        "Issue 13.10",
+        "Issue 19.7"
+      ],
+      "representativeSourceBoundary": "src/ui/owner/onboarding-wizard.tsx",
+      "relatedRegressionFixture": "tests/integration/issue9-onboarding.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PUB-005",
+      "priority": "P0",
+      "requirement": "Restore version as draft; explicit re-publish",
+      "canonicalTests": [
+        "T-PUB-05"
+      ],
+      "primaryIssue": "Issue 13.7",
+      "otherIssues": [
+        "Issue 13.8",
+        "Issue 13.10",
+        "Issue 20.3",
+        "Issue 20.5"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/publication-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue13-publication.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PUB-006",
+      "priority": "P1",
+      "requirement": "Retain three release versions and referenced media",
+      "canonicalTests": [
+        "T-PUB-06"
+      ],
+      "primaryIssue": "Issue 12.7",
+      "otherIssues": [
+        "Issue 13.6",
+        "Issue 13.7",
+        "Issue 13.10"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PUB-007",
+      "priority": "P0",
+      "requirement": "Separate visibility (`public | unlisted`) and moderation",
+      "canonicalTests": [
+        "T-PUB-07"
+      ],
+      "primaryIssue": "Issue 3.5",
+      "otherIssues": [
+        "Issue 5.5",
+        "Issue 5.6",
+        "Issue 9.7",
+        "Issue 12.9",
+        "Issue 13.10",
+        "Issue 14.8"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "PUB-008",
+      "priority": "P1",
+      "requirement": "Owner may disable/unpublish or permanently delete portfolio",
+      "canonicalTests": [
+        "T-PUB-08"
+      ],
+      "primaryIssue": "Issue 5.5",
+      "otherIssues": [
+        "Issue 9.7",
+        "Issue 13.10",
+        "Issue 14.8",
+        "Issue 18.9"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-001",
+      "priority": "P0",
+      "requirement": "Threat-model high-risk data flows before implementation",
+      "canonicalTests": [
+        "T-SEC-01"
+      ],
+      "primaryIssue": "Issue 1.1",
+      "otherIssues": [
+        "Issue 1.7",
+        "Issue 2.3",
+        "Issue 20.1",
+        "Issue 20.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-002",
+      "priority": "P0",
+      "requirement": "Default-deny server-side authorization including property-level controls",
+      "canonicalTests": [
+        "T-SEC-02"
+      ],
+      "primaryIssue": "Issue 1.3",
+      "otherIssues": [
+        "Issue 3.1",
+        "Issue 3.4",
+        "Issue 4.4",
+        "Issue 4.8",
+        "Issue 4.9",
+        "Issue 5.6",
+        "Issue 6.5",
+        "Issue 9.5",
+        "Issue 11.1",
+        "Issue 11.6",
+        "Issue 13.3",
+        "Issue 17.3",
+        "Issue 18.1",
+        "Issue 20.2"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-003",
+      "priority": "P0",
+      "requirement": "HTTPS, secure cookies, CSRF and origin checks, CSP",
+      "canonicalTests": [
+        "T-SEC-03"
+      ],
+      "primaryIssue": "Issue 2.4",
+      "otherIssues": [
+        "Issue 2.9",
+        "Issue 4.1",
+        "Issue 4.3",
+        "Issue 4.4",
+        "Issue 4.7",
+        "Issue 5.3",
+        "Issue 5.8",
+        "Issue 8.3",
+        "Issue 9.2",
+        "Issue 19.4",
+        "Issue 20.2"
+      ],
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-004",
+      "priority": "P0",
+      "requirement": "Structured validation for every input and safe output encoding",
+      "canonicalTests": [
+        "T-SEC-04"
+      ],
+      "primaryIssue": "Issue 1.3",
+      "otherIssues": [
+        "Issue 1.4",
+        "Issue 1.6",
+        "Issue 2.4",
+        "Issue 3.3",
+        "Issue 3.4",
+        "Issue 4.8",
+        "Issue 5.1",
+        "Issue 6.2",
+        "Issue 6.3",
+        "Issue 6.7",
+        "Issue 7.7",
+        "Issue 10.5",
+        "Issue 11.1",
+        "Issue 15.2",
+        "Issue 15.3",
+        "Issue 17.1",
+        "Issue 20.2"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-005",
+      "priority": "P0",
+      "requirement": "SSRF-defended RSS, link preview and remote asset fetches",
+      "canonicalTests": [
+        "T-SEC-05"
+      ],
+      "primaryIssue": "Issue 15.1",
+      "otherIssues": [
+        "Issue 15.2",
+        "Issue 15.3",
+        "Issue 15.4",
+        "Issue 15.7",
+        "Issue 15.9",
+        "Issue 15.10",
+        "Issue 20.7"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/remote/safe-fetch.ts",
+      "relatedRegressionFixture": "tests/integration/issue15-feeds.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-006",
+      "priority": "P0",
+      "requirement": "Secrets server-only, least privilege, rotate and audit",
+      "canonicalTests": [
+        "T-SEC-06"
+      ],
+      "primaryIssue": "Issue 1.2",
+      "otherIssues": [
+        "Issue 2.1",
+        "Issue 2.5",
+        "Issue 2.8",
+        "Issue 19.2",
+        "Issue 19.5"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-007",
+      "priority": "P0",
+      "requirement": "Upload, CSP and iframe allowlisting prevent arbitrary code execution",
+      "canonicalTests": [
+        "T-SEC-07"
+      ],
+      "primaryIssue": "Issue 2.9",
+      "otherIssues": [
+        "Issue 6.7",
+        "Issue 7.4",
+        "Issue 7.5",
+        "Issue 7.7",
+        "Issue 8.1",
+        "Issue 8.10",
+        "Issue 10.8",
+        "Issue 12.3",
+        "Issue 12.4",
+        "Issue 15.9",
+        "Issue 20.2"
+      ],
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-008",
+      "priority": "P0",
+      "requirement": "Public AI cannot access data beyond policy-approved release",
+      "canonicalTests": [
+        "T-SEC-08"
+      ],
+      "primaryIssue": "Issue 1.9",
+      "otherIssues": [
+        "Issue 6.6",
+        "Issue 8.8",
+        "Issue 14.4",
+        "Issue 14.7",
+        "Issue 16.1",
+        "Issue 16.2",
+        "Issue 16.4",
+        "Issue 16.6",
+        "Issue 16.7",
+        "Issue 20.7"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-009",
+      "priority": "P0",
+      "requirement": "Rate limits, body limits, budget ceilings and bot mitigations",
+      "canonicalTests": [
+        "T-SEC-09"
+      ],
+      "primaryIssue": "Issue 16.5",
+      "otherIssues": [
+        "Issue 17.1",
+        "Issue 17.2",
+        "Issue 17.5",
+        "Issue 17.10",
+        "Issue 18.2"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-010",
+      "priority": "P0",
+      "requirement": "Audit admin access, publishing, identity linking, deletion, moderation",
+      "canonicalTests": [
+        "T-SEC-10"
+      ],
+      "primaryIssue": "Issue 2.6",
+      "otherIssues": [
+        "Issue 2.7",
+        "Issue 4.5",
+        "Issue 4.6",
+        "Issue 4.9",
+        "Issue 18.1",
+        "Issue 18.3",
+        "Issue 18.5",
+        "Issue 18.10",
+        "Issue 19.9",
+        "Issue 20.1",
+        "Issue 20.9"
+      ],
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-011",
+      "priority": "P0",
+      "requirement": "Production secrets protected against untrusted PR execution",
+      "canonicalTests": [
+        "T-SEC-11"
+      ],
+      "primaryIssue": "Issue 1.2",
+      "otherIssues": [
+        "Issue 2.1",
+        "Issue 2.2",
+        "Issue 2.5",
+        "Issue 2.8",
+        "Issue 2.10",
+        "Issue 8.2",
+        "Issue 19.2",
+        "Issue 19.6"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEC-012",
+      "priority": "P1",
+      "requirement": "Privacy notice, explicit AI visibility, retention/deletion rules",
+      "canonicalTests": [
+        "T-SEC-12"
+      ],
+      "primaryIssue": "Issue 1.10",
+      "otherIssues": [
+        "Issue 9.2",
+        "Issue 9.8",
+        "Issue 9.9",
+        "Issue 9.10",
+        "Issue 11.5",
+        "Issue 12.8",
+        "Issue 17.4",
+        "Issue 17.5",
+        "Issue 17.7",
+        "Issue 18.5",
+        "Issue 18.7",
+        "Issue 18.8",
+        "Issue 18.9",
+        "Issue 18.10",
+        "Issue 20.9"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEO-001",
+      "priority": "P1",
+      "requirement": "Unique server-rendered metadata, canonicals, sitemaps, JSON-LD and OG",
+      "canonicalTests": [
+        "T-SEO-01"
+      ],
+      "primaryIssue": "Issue 1.8",
+      "otherIssues": [
+        "Issue 5.7",
+        "Issue 6.8",
+        "Issue 7.4",
+        "Issue 7.10",
+        "Issue 8.5",
+        "Issue 8.7",
+        "Issue 9.1",
+        "Issue 13.9",
+        "Issue 14.1",
+        "Issue 14.3",
+        "Issue 14.5",
+        "Issue 14.6",
+        "Issue 14.10",
+        "Issue 15.8",
+        "Issue 16.7",
+        "Issue 20.6"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "SEO-002",
+      "priority": "P0",
+      "requirement": "Draft/unlisted/suspended excluded from index/discovery",
+      "canonicalTests": [
+        "T-SEO-02"
+      ],
+      "primaryIssue": "Issue 5.5",
+      "otherIssues": [
+        "Issue 5.9",
+        "Issue 6.6",
+        "Issue 9.1",
+        "Issue 9.7",
+        "Issue 13.2",
+        "Issue 14.5",
+        "Issue 14.6",
+        "Issue 14.7",
+        "Issue 14.8",
+        "Issue 14.10",
+        "Issue 17.8",
+        "Issue 17.10",
+        "Issue 18.4",
+        "Issue 19.7"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-001",
+      "priority": "P0",
+      "requirement": "Separate stable `accountId` and `portfolioId`",
+      "canonicalTests": [
+        "T-TEN-01"
+      ],
+      "primaryIssue": "Issue 1.4",
+      "otherIssues": [
+        "Issue 3.1",
+        "Issue 5.2",
+        "Issue 5.10"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-002",
+      "priority": "P0",
+      "requirement": "All private tenant operations enforce owner or admin check",
+      "canonicalTests": [
+        "T-TEN-02"
+      ],
+      "primaryIssue": "Issue 3.1",
+      "otherIssues": [
+        "Issue 3.4",
+        "Issue 4.3",
+        "Issue 5.10",
+        "Issue 9.10",
+        "Issue 11.6",
+        "Issue 12.2",
+        "Issue 17.3",
+        "Issue 17.6",
+        "Issue 18.8",
+        "Issue 20.2"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-003",
+      "priority": "P0",
+      "requirement": "One active portfolio per account in beta",
+      "canonicalTests": [
+        "T-TEN-03"
+      ],
+      "primaryIssue": "Issue 3.2",
+      "otherIssues": [
+        "Issue 5.2",
+        "Issue 5.10",
+        "Issue 9.3",
+        "Issue 9.10",
+        "Issue 20.3"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-004",
+      "priority": "P0",
+      "requirement": "Unique canonical ASCII slug 3–30, lowercased; reserved words blocked",
+      "canonicalTests": [
+        "T-TEN-04"
+      ],
+      "primaryIssue": "Issue 1.4",
+      "otherIssues": [
+        "Issue 3.2",
+        "Issue 5.1",
+        "Issue 5.2",
+        "Issue 5.4",
+        "Issue 5.10",
+        "Issue 9.3"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-005",
+      "priority": "P1",
+      "requirement": "Keep old slugs assigned to same portfolio while it exists",
+      "canonicalTests": [
+        "T-TEN-05"
+      ],
+      "primaryIssue": "Issue 3.2",
+      "otherIssues": [
+        "Issue 5.4",
+        "Issue 5.10",
+        "Issue 9.7"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-006",
+      "priority": "P0",
+      "requirement": "Path and subdomain host resolve the same portfolio/release",
+      "canonicalTests": [
+        "T-TEN-06"
+      ],
+      "primaryIssue": "Issue 5.3",
+      "otherIssues": [
+        "Issue 5.4",
+        "Issue 5.7",
+        "Issue 5.10",
+        "Issue 19.3",
+        "Issue 20.8"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-007",
+      "priority": "P0",
+      "requirement": "Trusted hostname validation and unknown subdomain 404",
+      "canonicalTests": [
+        "T-TEN-07"
+      ],
+      "primaryIssue": "Issue 1.8",
+      "otherIssues": [
+        "Issue 2.4",
+        "Issue 5.1",
+        "Issue 5.3",
+        "Issue 5.8",
+        "Issue 5.10",
+        "Issue 19.3",
+        "Issue 19.4"
+      ],
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-008",
+      "priority": "P1",
+      "requirement": "`www` redirects to apex; both URL models support same navigation",
+      "canonicalTests": [
+        "T-TEN-08"
+      ],
+      "primaryIssue": "Issue 5.3",
+      "otherIssues": [
+        "Issue 5.7",
+        "Issue 5.10",
+        "Issue 19.3"
+      ],
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "TEN-009",
+      "priority": "P0",
+      "requirement": "Suspended/disabled portfolio suppressed even with stale release cached",
+      "canonicalTests": [
+        "T-TEN-09"
+      ],
+      "primaryIssue": "Issue 2.9",
+      "otherIssues": [
+        "Issue 3.5",
+        "Issue 5.5",
+        "Issue 5.6",
+        "Issue 5.9",
+        "Issue 5.10",
+        "Issue 8.8",
+        "Issue 11.9",
+        "Issue 12.8",
+        "Issue 12.9",
+        "Issue 13.4",
+        "Issue 14.6",
+        "Issue 14.8",
+        "Issue 14.10",
+        "Issue 16.4",
+        "Issue 17.7",
+        "Issue 17.8",
+        "Issue 18.3",
+        "Issue 18.9",
+        "Issue 19.7",
+        "Issue 19.8",
+        "Issue 20.8"
+      ],
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "UX-001",
+      "priority": "P0",
+      "requirement": "WCAG 2.2 AA target on public and essential editor flows",
+      "canonicalTests": [
+        "T-UX-01"
+      ],
+      "primaryIssue": "Issue 7.4",
+      "otherIssues": [],
+      "representativeSourceBoundary": "src/domain/composition/validation.ts",
+      "relatedRegressionFixture": "tests/integration/issue7-composition.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "UX-002",
+      "priority": "P0",
+      "requirement": "No WebGL or animation required for core content",
+      "canonicalTests": [
+        "T-UX-02"
+      ],
+      "primaryIssue": "Issue 8.7",
+      "otherIssues": [],
+      "representativeSourceBoundary": "src/domain/design/scene.ts",
+      "relatedRegressionFixture": "tests/unit/issue8-design.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "UX-003",
+      "priority": "P1",
+      "requirement": "Signature dark-blue aesthetic, font rules and 3D scene presets",
+      "canonicalTests": [
+        "T-UX-03"
+      ],
+      "primaryIssue": "Issue 8.1",
+      "otherIssues": [],
+      "representativeSourceBoundary": "src/domain/design/scene.ts",
+      "relatedRegressionFixture": "tests/unit/issue8-design.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    },
+    {
+      "id": "UX-004",
+      "priority": "P1",
+      "requirement": "Off/Subtle/Standard/Cinematic controls and system reduced motion precedence",
+      "canonicalTests": [
+        "T-UX-04"
+      ],
+      "primaryIssue": "Issue 8.9",
+      "otherIssues": [],
+      "representativeSourceBoundary": "src/domain/design/scene.ts",
+      "relatedRegressionFixture": "tests/unit/issue8-design.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_CANONICAL_ACCEPTANCE",
+      "acceptanceStatus": "NOT RUN",
+      "source": "docs/specifications/02-requirements-and-scope.md"
+    }
+  ],
+  "threats": [
+    {
+      "id": "TH-01",
+      "stride": "S/E",
+      "attack": "Google/GitHub email collision silently links a foreign identity",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Unique `(provider,subject)`; verified link; never auto-merge on email",
+      "canonicalTests": [
+        "T-IAM-02",
+        "T-IAM-03"
+      ],
+      "primaryIssue": "Issue 4.5",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-02",
+      "stride": "S/T",
+      "attack": "OAuth state, code, callback, PKCE or redirect manipulation",
+      "inherentSeverity": "High",
+      "requiredDefense": "State, PKCE S256, OIDC nonce/issuer, exact callback, redirect allowlist",
+      "canonicalTests": [
+        "T-IAM-01",
+        "T-SEC-03"
+      ],
+      "primaryIssue": "Issue 4.1",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-03",
+      "stride": "S/I",
+      "attack": "Stolen/fixed session, host-cookie injection from sibling subdomain",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Opaque revocable session; `__Host-` scope; rotation; MFA delegated to provider",
+      "canonicalTests": [
+        "T-IAM-05"
+      ],
+      "primaryIssue": "Issue 4.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-04",
+      "stride": "T/E",
+      "attack": "Cross-subdomain form/POST to apex using browser cookies",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "CSRF token, exact Origin, Fetch Metadata, narrow CORS",
+      "canonicalTests": [
+        "T-SEC-03"
+      ],
+      "primaryIssue": "Issue 4.4",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-05",
+      "stride": "E/I",
+      "attack": "Cross-tenant ID substitution in draft, media, release, export",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Scope query to verified actor and portfolio, test every endpoint",
+      "canonicalTests": [
+        "T-TEN-02"
+      ],
+      "primaryIssue": "Issue 3.4",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-06",
+      "stride": "E/T",
+      "attack": "Client alters `platformRoles`, owner, active release or moderation flag",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Allowlisted commands, server-owned fields excluded, property policy",
+      "canonicalTests": [
+        "T-SEC-02",
+        "T-SEC-04"
+      ],
+      "primaryIssue": "Issue 4.8",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-07",
+      "stride": "S/T",
+      "attack": "Host/X-Forwarded-Host spoof routes to wrong tenant",
+      "inherentSeverity": "High",
+      "requiredDefense": "Trusted edge host, normalized allowlist, reject unknown hosts",
+      "canonicalTests": [
+        "T-TEN-07"
+      ],
+      "primaryIssue": "Issue 5.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-08",
+      "stride": "T/E",
+      "attack": "Mongo selector/operator or prototype pollution in imported JSON",
+      "inherentSeverity": "High",
+      "requiredDefense": "No client-built query, reject dangerous keys, typed AST limits",
+      "canonicalTests": [
+        "T-SEC-04"
+      ],
+      "primaryIssue": "Issue 6.3",
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-09",
+      "stride": "E/I",
+      "attack": "Stored XSS in rich text, diagram, embed, metadata or custom block",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Sanitized AST, safe output, CSP, no raw user JS/MDX",
+      "canonicalTests": [
+        "T-SEC-04",
+        "T-SEC-07"
+      ],
+      "primaryIssue": "Issue 6.7",
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-10",
+      "stride": "T/I",
+      "attack": "CSS/URL injection, `javascript:`, hidden remote exfiltration",
+      "inherentSeverity": "High",
+      "requiredDefense": "Typed CSS properties, URL scheme and host policies, safe links",
+      "canonicalTests": [
+        "T-CNT-04",
+        "T-SEC-07"
+      ],
+      "primaryIssue": "Issue 6.7",
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-11",
+      "stride": "E/I",
+      "attack": "Arbitrary iframe provider or SVG active content",
+      "inherentSeverity": "High",
+      "requiredDefense": "Approved embeds, sandbox, origin segregation, CSP",
+      "canonicalTests": [
+        "T-SEC-07"
+      ],
+      "primaryIssue": "Issue 15.9",
+      "representativeSourceBoundary": "src/infrastructure/remote/safe-fetch.ts",
+      "relatedRegressionFixture": "tests/integration/issue15-feeds.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-12",
+      "stride": "I/E",
+      "attack": "SSRF to localhost, metadata IP, redirect or DNS rebinding",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Egress allowlist/connect-time public-IP enforcement or disable fetch",
+      "canonicalTests": [
+        "T-SEC-05"
+      ],
+      "primaryIssue": "Issue 15.2",
+      "representativeSourceBoundary": "src/infrastructure/remote/safe-fetch.ts",
+      "relatedRegressionFixture": "tests/integration/issue15-feeds.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-13",
+      "stride": "D/E",
+      "attack": "Polyglot image/PDF, parser exploit, decompression bomb",
+      "inherentSeverity": "High",
+      "requiredDefense": "Signature, safe decoders, re-encoding, resource/time ceilings",
+      "canonicalTests": [
+        "T-MED-01"
+      ],
+      "primaryIssue": "Issue 12.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-14",
+      "stride": "I",
+      "attack": "EXIF/GPS in uploads or private staging unintentionally public",
+      "inherentSeverity": "High",
+      "requiredDefense": "Strip metadata, private staging, publish approval",
+      "canonicalTests": [
+        "T-MED-02"
+      ],
+      "primaryIssue": "Issue 12.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-15",
+      "stride": "I",
+      "attack": "Deleted/private asset remains reachable by old capability or cache",
+      "inherentSeverity": "High",
+      "requiredDefense": "Lifecycle state, scoped retrieval, key rotation and purge best effort",
+      "canonicalTests": [
+        "T-MED-04",
+        "T-MED-05"
+      ],
+      "primaryIssue": "Issue 12.8",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-16",
+      "stride": "T",
+      "attack": "Mixed old/new draft components served after partial publication",
+      "inherentSeverity": "High",
+      "requiredDefense": "Immutable compiled release; atomic pointer; no draft joins",
+      "canonicalTests": [
+        "T-PUB-02"
+      ],
+      "primaryIssue": "Issue 13.4",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/publication-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue13-publication.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-17",
+      "stride": "I/E",
+      "attack": "Cache serves suspended/moderated portfolio after revocation",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Mandatory live public gate, no static bypass, deny unknown policy",
+      "canonicalTests": [
+        "T-ADM-01",
+        "T-TEN-09"
+      ],
+      "primaryIssue": "Issue 5.6",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-18",
+      "stride": "I",
+      "attack": "Draft/private content enters sitemap, OG, preview or search",
+      "inherentSeverity": "High",
+      "requiredDefense": "Positive field selection, derived-artifact privacy probes",
+      "canonicalTests": [
+        "T-SEO-02"
+      ],
+      "primaryIssue": "Issue 14.10",
+      "representativeSourceBoundary": "src/server/tenancy/page.tsx",
+      "relatedRegressionFixture": "tests/integration/issue14-delivery.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-19",
+      "stride": "E/T",
+      "attack": "Prompt injection from visitor, FAQ, PDF or RSS",
+      "inherentSeverity": "High",
+      "requiredDefense": "No AI tools; structural data separation; model output untrusted",
+      "canonicalTests": [
+        "T-SEC-08"
+      ],
+      "primaryIssue": "Issue 16.6",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-20",
+      "stride": "I",
+      "attack": "AI context leaks newly private/revoked reference detail",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Field approvals default deny; active release + live policy check",
+      "canonicalTests": [
+        "T-AI-02",
+        "T-AI-04"
+      ],
+      "primaryIssue": "Issue 16.4",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-21",
+      "stride": "T",
+      "attack": "AI hallucinates citations or attacker URLs to phishing site",
+      "inherentSeverity": "High",
+      "requiredDefense": "Server-validated source IDs → known release route map",
+      "canonicalTests": [
+        "T-AI-05"
+      ],
+      "primaryIssue": "Issue 16.7",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-22",
+      "stride": "D",
+      "attack": "AI budget/token abuse bypasses per-visitor or global counters",
+      "inherentSeverity": "High",
+      "requiredDefense": "Atomic quotas, stream accounting, fail closed on quota failures",
+      "canonicalTests": [
+        "T-AI-07"
+      ],
+      "primaryIssue": "Issue 16.5",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-23",
+      "stride": "D",
+      "attack": "Form, reporting or signup flooded by bots",
+      "inherentSeverity": "Medium",
+      "requiredDefense": "Body limits, per-action quotas, validated Turnstile when needed",
+      "canonicalTests": [
+        "T-SEC-09"
+      ],
+      "primaryIssue": "Issue 17.2",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/engagement-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue17-engagement.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-24",
+      "stride": "T",
+      "attack": "Duplicate publication/rollback in race or retry",
+      "inherentSeverity": "High",
+      "requiredDefense": "Idempotency key, uniqueness and conditional active pointer",
+      "canonicalTests": [
+        "T-PUB-02",
+        "T-PUB-03"
+      ],
+      "primaryIssue": "Issue 13.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/publication-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue13-publication.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-25",
+      "stride": "I/T",
+      "attack": "Media from another portfolio referenced or deleted",
+      "inherentSeverity": "High",
+      "requiredDefense": "Asset ownership, immutable ref graph, exact-key deletion",
+      "canonicalTests": [
+        "T-MED-04"
+      ],
+      "primaryIssue": "Issue 12.7",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-26",
+      "stride": "I",
+      "attack": "Export package includes another owner's private data",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Owner-scoped manifest, scoped artifact, short-lived auth",
+      "canonicalTests": [
+        "T-ACC-01"
+      ],
+      "primaryIssue": "Issue 18.8",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/moderation-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue18-governance.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-27",
+      "stride": "I/E",
+      "attack": "Secrets in public repo, CI output, client bundle or logs",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Secret scanning, environment boundary, redaction and rotation",
+      "canonicalTests": [
+        "T-SEC-06",
+        "T-SEC-11"
+      ],
+      "primaryIssue": "Issue 2.5",
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-28",
+      "stride": "T/E",
+      "attack": "Malicious package/PR gains code execution or deploy credentials",
+      "inherentSeverity": "High",
+      "requiredDefense": "Pinned actions, lockfile, review, least-privilege CI, protected deploy",
+      "canonicalTests": [
+        "T-SEC-11"
+      ],
+      "primaryIssue": "Issue 2.8",
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-29",
+      "stride": "D/I",
+      "attack": "Policy provider unavailable, app incorrectly assumes previous allow",
+      "inherentSeverity": "High",
+      "requiredDefense": "Fail closed, safe 503 or unavailable response",
+      "canonicalTests": [
+        "T-OPS-05"
+      ],
+      "primaryIssue": "Issue 5.6",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-30",
+      "stride": "D",
+      "attack": "Loss of sole datastore and three revisions, no independent backup",
+      "inherentSeverity": "High, accepted availability risk",
+      "requiredDefense": "Integrity measures, disclosure, exports, no recovery promises",
+      "canonicalTests": [
+        "T-OPS-06"
+      ],
+      "primaryIssue": "Issue 9.8",
+      "representativeSourceBoundary": "src/ui/owner/onboarding-wizard.tsx",
+      "relatedRegressionFixture": "tests/integration/issue9-onboarding.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-31",
+      "stride": "I",
+      "attack": "Chat PII, email or tokens leaked into analytics, errors and logs",
+      "inherentSeverity": "High",
+      "requiredDefense": "Allowlist instrumentation, redaction, data retention and access",
+      "canonicalTests": [
+        "T-AI-08",
+        "T-OPS-04"
+      ],
+      "primaryIssue": "Issue 2.6",
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-32",
+      "stride": "S/I",
+      "attack": "Attacker hosts impersonation or phishing portfolio",
+      "inherentSeverity": "High",
+      "requiredDefense": "Safe URL rendering, report/review, rapid suppression gate",
+      "canonicalTests": [
+        "T-ADM-01",
+        "T-ADM-02"
+      ],
+      "primaryIssue": "Issue 18.2",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/moderation-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue18-governance.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-33",
+      "stride": "I",
+      "attack": "Host provider uses submitted project data for AI training contrary to user expectations",
+      "inherentSeverity": "High privacy risk",
+      "requiredDefense": "Review terms, verify opt-out, minimize content or change host",
+      "canonicalTests": [
+        "T-OPS-07"
+      ],
+      "primaryIssue": "Issue 19.1",
+      "representativeSourceBoundary": "src/domain/operations/deployment-gates.ts",
+      "relatedRegressionFixture": "tests/unit/issue19-deployment-gates.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-34",
+      "stride": "I",
+      "attack": "Editor recovery in local storage exposed across accounts",
+      "inherentSeverity": "High",
+      "requiredDefense": "Account+portfolio partitioning, expiry, clear on logout, avoid secret material",
+      "canonicalTests": [
+        "T-EDT-09",
+        "T-SEC-12"
+      ],
+      "primaryIssue": "Issue 11.5",
+      "representativeSourceBoundary": "src/domain/editor/autosave.ts",
+      "relatedRegressionFixture": "tests/integration/issue11-autosave.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-35",
+      "stride": "S/E",
+      "attack": "`postMessage`, iframe preview or shared-origin confusion",
+      "inherentSeverity": "High",
+      "requiredDefense": "Exact sender origin, message schema, isolated iframe capability",
+      "canonicalTests": [
+        "T-SEC-03",
+        "T-SEC-07"
+      ],
+      "primaryIssue": "Issue 11.6",
+      "representativeSourceBoundary": "src/domain/editor/autosave.ts",
+      "relatedRegressionFixture": "tests/integration/issue11-autosave.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-36",
+      "stride": "I",
+      "attack": "Generated OG/search index or CDN asset survives moderation",
+      "inherentSeverity": "High",
+      "requiredDefense": "Live gate on all artifact paths, purge/rebuild, re-crawl noindex",
+      "canonicalTests": [
+        "T-SEO-02",
+        "T-ADM-01"
+      ],
+      "primaryIssue": "Issue 18.4",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/moderation-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue18-governance.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-37",
+      "stride": "E/T",
+      "attack": "Delayed publish, upload or AI job resurrects deleting account",
+      "inherentSeverity": "High",
+      "requiredDefense": "Live generation/status checks before side effects, cancel tokens",
+      "canonicalTests": [
+        "T-ACC-02",
+        "T-PUB-05"
+      ],
+      "primaryIssue": "Issue 18.9",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/moderation-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue18-governance.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-38",
+      "stride": "S/D",
+      "attack": "Forged/replayed bot challenge treated as auth",
+      "inherentSeverity": "Medium",
+      "requiredDefense": "Siteverify on server; verify hostname/action; own rate limits",
+      "canonicalTests": [
+        "T-SEC-09"
+      ],
+      "primaryIssue": "Issue 17.2",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/engagement-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue17-engagement.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-39",
+      "stride": "T",
+      "attack": "Anonymous metrics spam falsifies public owner statistics",
+      "inherentSeverity": "Medium",
+      "requiredDefense": "Aggregated bounded metrics; low-trust labels; bot filtering",
+      "canonicalTests": [
+        "T-ANA-01"
+      ],
+      "primaryIssue": "Issue 17.5",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/engagement-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue17-engagement.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-40",
+      "stride": "D",
+      "attack": "Expensive user-defined visual scene or shader freezes client",
+      "inherentSeverity": "Medium",
+      "requiredDefense": "No custom shaders, runtime budgets, adaptive WebGL and fallback",
+      "canonicalTests": [
+        "T-UX-02",
+        "T-PRF-03"
+      ],
+      "primaryIssue": "Issue 8.9",
+      "representativeSourceBoundary": "src/domain/design/scene.ts",
+      "relatedRegressionFixture": "tests/unit/issue8-design.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-41",
+      "stride": "E/I",
+      "attack": "CORS misconfiguration permits tenant subdomain to read apex API",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "Default no credentialed CORS, exact origins and cross-origin tests",
+      "canonicalTests": [
+        "T-SEC-03"
+      ],
+      "primaryIssue": "Issue 4.4",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-42",
+      "stride": "T/I",
+      "attack": "Preview, unlisted or draft response cached and shared cross-tenant",
+      "inherentSeverity": "Critical",
+      "requiredDefense": "`private, no-store` for owner data; test proxy/edge caching",
+      "canonicalTests": [
+        "T-SEC-02",
+        "T-PUB-01"
+      ],
+      "primaryIssue": "Issue 11.6",
+      "representativeSourceBoundary": "src/domain/editor/autosave.ts",
+      "relatedRegressionFixture": "tests/integration/issue11-autosave.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-43",
+      "stride": "D/T",
+      "attack": "Global media quota bypass via parallel upload reservations",
+      "inherentSeverity": "High",
+      "requiredDefense": "Atomic quota reservations, finalize reconciliation, hard global ceiling",
+      "canonicalTests": [
+        "T-MED-03",
+        "T-OPS-05"
+      ],
+      "primaryIssue": "Issue 12.2",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-44",
+      "stride": "I",
+      "attack": "Broad DB IP access or overprivileged DB role enables exfiltration after key leak",
+      "inherentSeverity": "High",
+      "requiredDefense": "Restrict network, TLS, minimal users, key rotation, env isolation",
+      "canonicalTests": [
+        "T-SEC-06",
+        "T-OPS-03"
+      ],
+      "primaryIssue": "Issue 19.2",
+      "representativeSourceBoundary": "src/domain/operations/deployment-gates.ts",
+      "relatedRegressionFixture": "tests/unit/issue19-deployment-gates.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    },
+    {
+      "id": "TH-45",
+      "stride": "I/E",
+      "attack": "OAuth callback or absolute URLs reflect untrusted `Host` into redirects",
+      "inherentSeverity": "High",
+      "requiredDefense": "Constant registered callback origin, canonical URL builder",
+      "canonicalTests": [
+        "T-IAM-01",
+        "T-TEN-07"
+      ],
+      "primaryIssue": "Issue 19.4",
+      "representativeSourceBoundary": "src/domain/operations/deployment-gates.ts",
+      "relatedRegressionFixture": "tests/unit/issue19-deployment-gates.test.ts",
+      "mappedFixtureMeaning": "RELATED_REGRESSION_ONLY_NOT_FULL_ATTACK_REHEARSAL",
+      "adversarialStatus": "NOT RUN",
+      "source": "docs/specifications/07-security-design.md"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "title": "Modular monolith",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Module and dependency-boundary checks",
+      "primaryIssue": "Issue 1.3",
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-002",
+      "title": "Server-first semantic public rendering",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Accessibility, JS-off and CWV tests",
+      "primaryIssue": "Issue 14.1",
+      "representativeSourceBoundary": "src/server/tenancy/page.tsx",
+      "relatedRegressionFixture": "tests/integration/issue14-delivery.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-003",
+      "title": "MongoDB, tenant-scoped identifiers and records",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Unique indexes and isolation tests",
+      "primaryIssue": "Issue 3.1",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-004",
+      "title": "OAuth/OIDC providers and deliberate account linking",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Provider and account-takeover tests",
+      "primaryIssue": "Issue 4.1",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-005",
+      "title": "Draft state independent from public content",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "No draft exposure",
+      "primaryIssue": "Issue 3.6",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/repositories.ts",
+      "relatedRegressionFixture": "tests/integration/mongo-persistence.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-006",
+      "title": "Immutable publication",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Atomic pointer, retry and concurrency tests",
+      "primaryIssue": "Issue 13.4",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/publication-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue13-publication.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-007",
+      "title": "Hybrid free-positioned responsive composition",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Breakpoint/semantic/focus tests",
+      "primaryIssue": "Issue 7.2",
+      "representativeSourceBoundary": "src/domain/composition/validation.ts",
+      "relatedRegressionFixture": "tests/integration/issue7-composition.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-008",
+      "title": "Fixed product content quotas",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Edge and bypass tests",
+      "primaryIssue": "Issue 1.5",
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-009",
+      "title": "Versioned content schemas and safe block catalogue",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Malicious schema and migration tests",
+      "primaryIssue": "Issue 6.3",
+      "representativeSourceBoundary": "src/domain/content/schema.ts",
+      "relatedRegressionFixture": "tests/integration/issue6-content.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-010",
+      "title": "Host-only sessions and CSRF controls",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Cross-origin, session fixation tests",
+      "primaryIssue": "Issue 4.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/auth-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue4-auth.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-011",
+      "title": "Path/subdomain portfolio routing",
+      "sourceStatus": "Conditional",
+      "verificationObligation": "DNS, wildcard TLS, host validation, SEO",
+      "primaryIssue": "Issue 5.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-012",
+      "title": "Dynamic security and moderation gate",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Warm-cache revocation tests",
+      "primaryIssue": "Issue 5.6",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-013",
+      "title": "Split cache strategy: content versus policy",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "No stale-policy disclosure",
+      "primaryIssue": "Issue 19.7",
+      "representativeSourceBoundary": "src/domain/operations/deployment-gates.ts",
+      "relatedRegressionFixture": "tests/unit/issue19-deployment-gates.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-014",
+      "title": "Opt-in Gilden on approved published knowledge",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Negative AI disclosure tests",
+      "primaryIssue": "Issue 16.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-015",
+      "title": "Groq adapter without initial vector/RAG stack",
+      "sourceStatus": "Conditional",
+      "verificationObligation": "Quota/availability/provider terms",
+      "primaryIssue": "Issue 16.6",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-016",
+      "title": "Redis rate accounting with fail-closed AI admission",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Concurrency and Redis-outage tests",
+      "primaryIssue": "Issue 16.5",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/gilden-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue16-gilden.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-017",
+      "title": "Managed media objects with global quota reservations",
+      "sourceStatus": "Conditional",
+      "verificationObligation": "Zero-billing proof and storage limits",
+      "primaryIssue": "Issue 12.1",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-018",
+      "title": "Safe image/PDF handling and retention",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Malformed files and revalidation tests",
+      "primaryIssue": "Issue 12.3",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/media-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue12-media.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-019",
+      "title": "SSRF-protected external feed/metadata ingestion",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "DNS rebinding and redirects",
+      "primaryIssue": "Issue 15.2",
+      "representativeSourceBoundary": "src/infrastructure/remote/safe-fetch.ts",
+      "relatedRegressionFixture": "tests/integration/issue15-feeds.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-020",
+      "title": "One active owner portfolio initially",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Parallel registration/creation tests",
+      "primaryIssue": "Issue 5.2",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-021",
+      "title": "No guaranteed independent backup",
+      "sourceStatus": "Accepted risk",
+      "verificationObligation": "Disclosure and deletion semantics",
+      "primaryIssue": "Issue 9.8",
+      "representativeSourceBoundary": "src/ui/owner/onboarding-wizard.tsx",
+      "relatedRegressionFixture": "tests/integration/issue9-onboarding.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-022",
+      "title": "Absolute $0 and no silent overages",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Billing/card/eligibility checklist",
+      "primaryIssue": "Issue 19.1",
+      "representativeSourceBoundary": "src/domain/operations/deployment-gates.ts",
+      "relatedRegressionFixture": "tests/unit/issue19-deployment-gates.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-023",
+      "title": "Vercel Hobby as provisional hosting",
+      "sourceStatus": "Conditional",
+      "verificationObligation": "Eligibility, content-training opt-out and domain feasibility",
+      "primaryIssue": "Issue 19.1",
+      "representativeSourceBoundary": "src/domain/operations/deployment-gates.ts",
+      "relatedRegressionFixture": "tests/unit/issue19-deployment-gates.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-024",
+      "title": "Progressive cinematic rendering and motion",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "WebGL-off and reduced-motion tests",
+      "primaryIssue": "Issue 8.7",
+      "representativeSourceBoundary": "src/domain/design/scene.ts",
+      "relatedRegressionFixture": "tests/unit/issue8-design.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-025",
+      "title": "Replaceable editor/animation library adapters",
+      "sourceStatus": "Conditional",
+      "verificationObligation": "Compatibility, license, perf tests",
+      "primaryIssue": "Issue 10.3",
+      "representativeSourceBoundary": "src/domain/editor/commands.ts",
+      "relatedRegressionFixture": "tests/integration/issue10-editor.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-026",
+      "title": "Encryption, secrets, header and CSP baselines",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Security deployment tests",
+      "primaryIssue": "Issue 2.9",
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-027",
+      "title": "Aggregate-only analytics and public opt-in",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "No raw visitor tracing",
+      "primaryIssue": "Issue 17.5",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/engagement-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue17-engagement.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-028",
+      "title": "Minimal contact data and retention",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "TTL and export/deletion tests",
+      "primaryIssue": "Issue 17.1",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/engagement-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue17-engagement.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-029",
+      "title": "Local-isolated tests; no production test writes",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Environment-block tests",
+      "primaryIssue": "Issue 2.2",
+      "representativeSourceBoundary": "src/server/http/ingress.ts",
+      "relatedRegressionFixture": "tests/security/ingress.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-030",
+      "title": "No payment, broker, external job worker or native blog CMS",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Scope review",
+      "primaryIssue": "Issue 1.3",
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-031",
+      "title": "MIT source licensing",
+      "sourceStatus": "Pending",
+      "verificationObligation": "Ownership and license audit",
+      "primaryIssue": "Issue 18.7",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/moderation-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue18-governance.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-032",
+      "title": "HTTP API contracts, Problem Details and OpenAPI",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Contract and error consistency",
+      "primaryIssue": "Issue 1.6",
+      "representativeSourceBoundary": "src/shared/domain/limits.ts",
+      "relatedRegressionFixture": "tests/unit/architecture-and-register.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-033",
+      "title": "One primary RSS feed and owner-reviewed external links",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Cache/outage/SSRF tests",
+      "primaryIssue": "Issue 15.1",
+      "representativeSourceBoundary": "src/infrastructure/remote/safe-fetch.ts",
+      "relatedRegressionFixture": "tests/integration/issue15-feeds.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-034",
+      "title": "Independent optional integration failures",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "Failure injection",
+      "primaryIssue": "Issue 15.5",
+      "representativeSourceBoundary": "src/infrastructure/remote/safe-fetch.ts",
+      "relatedRegressionFixture": "tests/integration/issue15-feeds.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-035",
+      "title": "Minimal truthful privacy notice and consent controls",
+      "sourceStatus": "Conditional",
+      "verificationObligation": "Applicable-law and provider policy review",
+      "primaryIssue": "Issue 18.7",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/moderation-workspace.ts",
+      "relatedRegressionFixture": "tests/integration/issue18-governance.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    },
+    {
+      "id": "ADR-036",
+      "title": "Semantic content and independent public access controls",
+      "sourceStatus": "Baseline",
+      "verificationObligation": "noindex not treated as access protection",
+      "primaryIssue": "Issue 5.5",
+      "representativeSourceBoundary": "src/infrastructure/mongodb/tenancy-repository.ts",
+      "relatedRegressionFixture": "tests/integration/issue5-tenancy.test.ts",
+      "decisionEvidenceStatus": "NOT RUN",
+      "source": "docs/specifications/12-architecture-decision-record.md"
+    }
+  ],
+  "deploymentGates": [
+    {
+      "id": "DEP-01",
+      "title": "Host eligibility and tenant data-use",
+      "status": "BLOCKED",
+      "requiredProof": "Unresolved Hobby multi-user eligibility, team/project training opt-out, actual terms",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-02",
+      "title": "No-card/no-overage provider accounts",
+      "status": "BLOCKED",
+      "requiredProof": "Real plans and hard-stop behavior for every writable account",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-03",
+      "title": "Apex, www, wildcard DNS/TLS",
+      "status": "BLOCKED",
+      "requiredProof": "Existing zone inventory, actual TLS and aliases, no disruption to mail/TXT",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-04",
+      "title": "OAuth, sessions and CSRF",
+      "status": "BLOCKED",
+      "requiredProof": "Real Google/GitHub callbacks and host-only cookies on apex/tenant",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-05",
+      "title": "Mongo uniqueness/transactions/CAS",
+      "status": "BLOCKED",
+      "requiredProof": "Real tier transactions, validators, indexes, crash recovery",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-06",
+      "title": "Private media and hard quotas",
+      "status": "BLOCKED",
+      "requiredProof": "Object store private stages, delete confirmation, global hard limits",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-07",
+      "title": "Warm-cache live-policy revocation",
+      "status": "BLOCKED",
+      "requiredProof": "Owner disable, moderation, unlisted, AI, OG, media, directory, both hosts",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-08",
+      "title": "CI protection, provenance",
+      "status": "BLOCKED",
+      "requiredProof": "Actual branch rules, environment reviewers, fork isolation, exact commit",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-09",
+      "title": "Browser accessibility and performance",
+      "status": "BLOCKED",
+      "requiredProof": "Real browser keyboard/zoom/axe/Lighthouse, fallback, budgets",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-10",
+      "title": "Privacy, data loss and abuse",
+      "status": "BLOCKED",
+      "requiredProof": "Human legal/privacy review, deletion/export and no-backup disclosures",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-11",
+      "title": "Staged deploy and rollback",
+      "status": "BLOCKED",
+      "requiredProof": "Same production-target artifact tested/promoted and rollback rehearsal",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-12",
+      "title": "Secrets and provider accounts",
+      "status": "BLOCKED",
+      "requiredProof": "Least-privilege DB/obj store, rotation, no NEXT_PUBLIC leak",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-13",
+      "title": "SSRF-safe metadata",
+      "status": "BLOCKED",
+      "requiredProof": "Network egress TCP pin and rebind evidence or feature disabled",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-14",
+      "title": "AI quotas and policy isolation",
+      "status": "BLOCKED",
+      "requiredProof": "Shared Redis fail-closed, rate limits, provider model terms",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-15",
+      "title": "Security audits and failure recovery",
+      "status": "BLOCKED",
+      "requiredProof": "Real persistence, audit-write failure, redacted retention",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-16",
+      "title": "Free-tier exhaustion and public continuity",
+      "status": "BLOCKED",
+      "requiredProof": "Real provider exhaustion safe degrade and no charges",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-17",
+      "title": "Renderer/version compatibility",
+      "status": "BLOCKED",
+      "requiredProof": "Previous schema snapshots, active releases, rollback with current policy",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    },
+    {
+      "id": "DEP-18",
+      "title": "Licensing and operator maintenance",
+      "status": "BLOCKED",
+      "requiredProof": "Asset/source ownership ADR-031, reviews, incident ownership",
+      "source": "docs/specifications/10-deployment-strategy.md"
+    }
+  ],
+  "releaseGates": [
+    {
+      "id": "G-01",
+      "title": "Specification",
+      "proofRequired": "All P0 requirements mapped to tests and decisions",
+      "blocker": "Inconsistent authorization or publication behavior unaddressed",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-02",
+      "title": "Identity",
+      "proofRequired": "Google/GitHub callback/link/session with negative tests",
+      "blocker": "Account collision, CSRF, open redirect or session leak",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-03",
+      "title": "Tenant isolation",
+      "proofRequired": "Full private resource matrix including export/media/admin",
+      "blocker": "Any foreign read/write or unauthorized privilege",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-04",
+      "title": "Untrusted content",
+      "proofRequired": "Rich text/CSS/schema/embeds safe; CSP actual deployment",
+      "blocker": "Executable user content on privileged origin",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-05",
+      "title": "Editing",
+      "proofRequired": "Mobile essentials, keyboard/inspector alternatives, no silent loss",
+      "blocker": "Inaccessible critical edit/publish path or lost drafts",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-06",
+      "title": "Publication",
+      "proofRequired": "Atomic active pointer, immutable snapshots, idempotency, crash tests",
+      "blocker": "Mixed release, duplicate activation, wrong restore",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-07",
+      "title": "Live revocation",
+      "proofRequired": "Host/CDN/AI/media/search gates proven",
+      "blocker": "Suspended/denied content served after policy change",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-08",
+      "title": "AI privacy",
+      "proofRequired": "Per-field approvals, release match, outbound inspection, quota denial",
+      "blocker": "Private context, stale knowledge, unmetered provider call",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-09",
+      "title": "Media",
+      "proofRequired": "Verified types, private staging, quota races, reference-safe deletion",
+      "blocker": "Executable file, foreign object, storage overshoot",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-10",
+      "title": "External fetch",
+      "proofRequired": "No SSRF/private-network egress under redirects and DNS changes",
+      "blocker": "Any prohibited connection path or unsafe fallback",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-11",
+      "title": "Privacy",
+      "proofRequired": "Accurate notice, contact expiry, transcript absence, account deletion",
+      "blocker": "Unapproved personal-data processing or persistent exposure",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-12",
+      "title": "Accessibility",
+      "proofRequired": "Representative WCAG 2.2 AA tests and manual core journeys",
+      "blocker": "Unusable core function for keyboard/screen-reader users",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-13",
+      "title": "Performance/SEO",
+      "proofRequired": "Representative Lighthouse/WV budgets, canonical and index rules",
+      "blocker": "Serious approved-budget regression, private indexing",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-14",
+      "title": "CI and supply chain",
+      "proofRequired": "Protected branch, no secrets for PRs, vulnerability/license reviews",
+      "blocker": "Exposed credentials, malicious privileged workflow",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-15",
+      "title": "Hosting and cost",
+      "proofRequired": "Eligibility, $0, DNS/TLS, provider training/data handling verified",
+      "blocker": "Potential charges, unapproved provider processing, wildcard failure",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    },
+    {
+      "id": "G-16",
+      "title": "Operational readiness",
+      "proofRequired": "Incident runbooks, moderation kill switches, errors/audit retention limitations understood",
+      "blocker": "No viable security containment or false recovery promises",
+      "status": "BLOCKED",
+      "source": "docs/specifications/11-testing-strategy.md"
+    }
+  ]
+}

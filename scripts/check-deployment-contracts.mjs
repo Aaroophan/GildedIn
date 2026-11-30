@@ -12,7 +12,7 @@ export function auditProductionRelease(src,untrusted){
  need(/persist-credentials:\s*false/,'checkout credentials must not persist');
  need(/permissions:\s*\n\s*contents:\s*read/,'workflow permissions must be read-only');
  need(/verify-deployment-gates\.mjs/,'must enforce complete operator gate record');
- need(/npm run verify:issue19:offline/,'must test before deployment');
+ need(/npm run verify:issue20:offline/,'must run final Issue 20 assurance before deployment');
  need(/npm run typecheck/,'must typecheck before deployment');
  need(/vercel build --prod/,'must build production-target artifact');
  need(/vercel deploy --prebuilt --prod --skip-domain/,'must stage without domain');

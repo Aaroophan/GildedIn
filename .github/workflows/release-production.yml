@@ -34,7 +34,7 @@ jobs:
       - name: Full isolated verification
         run: |
           set -euo pipefail
-          npm run verify:issue19:offline
+          npm run verify:issue20:offline
           npm run typecheck
           npm run check:supply-chain
           npm run check:licenses

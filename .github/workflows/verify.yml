@@ -27,6 +27,8 @@ jobs:
         run: npm run check:supply-chain
       - name: Architecture checks
         run: npm run check:requirements && npm run check:boundaries && npm run check:ci
+      - name: Issue 20 source and launch-evidence denial contracts
+        run: npm run check:assurance
       - name: Tests
         run: npm test
       - name: TypeScript

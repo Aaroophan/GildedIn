@@ -1,3 +1,9 @@
+# Current engineering milestone — Issue 20: assurance and launch handoff
+
+**Production NO-GO.** Issues 1–20 source preparation now includes an exact 97 requirement / 45 threat / 36 ADR / 34 release-gate crosswalk and fail-closed evidence evaluator, cross-boundary adversarial tests, interleaved synthetic lifecycle tests, manual browser/host acceptance procedures, and incident/operator handoff. Their existence **does not satisfy** the missing full build, real-Mongo transaction, full browser/assistive technology, CDN, live provider cost/privacy/TLS, legal/asset or unresolved SPEC-CONFLICT-001 gates. Use `npm run verify:issue20:offline`. See [Issue 20 setup](issue-20-setup.md), [source assurance](assurance/crosswalk.json), [NO-GO decision](assurance/launch-decision.json), [manual test matrix](assurance/manual-acceptance.md), [operator handoff](assurance/operator-handoff.md), [actual evidence](evidence/issue-20-report.md) and [subissue ledger](evidence/issue-20-status.json). Older records follow as historical evidence.
+
+---
+
 # Current engineering milestone - Issue 19: hosting, restricted releases and operations
 
 **Source prepared; production NO-GO.** The manual release workflow enforces reviewed commit/branch, production environment, 18 DEP and 16 G gate attestations, isolated CI, read-only schema checks, a staged production-target artifact and smoke before same-artifact promotion. Actual Vercel/account eligibility, zero-cost guarantees, Mongo/media runtime, TLS, browser and CDN gates all remain **BLOCKED**. No actual deployment was made. **720/720 synthetic tests passed**. Read [Issue 19 setup](issue-19-setup.md), [deployment contracts](deployment/contracts.md), [operator runbooks](operations/incident-runbooks.md), [evidence](evidence/issue-19-report.md), and [status ledger](evidence/issue-19-status.json). Historical milestones follow.
