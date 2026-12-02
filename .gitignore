@@ -13,7 +13,7 @@ coverage/
 .vercel/
 .DS_Store
 npm-debug.log*
-# Synthetic browser artifacts only (never upload auth cookies, traces or screenshots)
+# Synthetic browser artifacts only (never upload auth cookies, traces or screenshots) 
 test-results/
 playwright-report/
 playwright/.auth/
