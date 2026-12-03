@@ -22,7 +22,7 @@ function response(text:string,type='text/plain; charset=utf-8',status=200){
 }
 export async function crawlerRobots(req:Request):Promise<Response>{
   try{
-    const h=host(req);if(!('origin' in h))return response('',undefined,404);
+    const h=host(req);if(!('origin' in h)||typeof h.origin!=='string')return response('',undefined,404);
     if(h.kind==='www')return Response.redirect(`${new URL(h.origin).origin}/robots.txt`,308);
     if(!['apex','localhost','tenant-host'].includes(h.kind))return response('',undefined,404);
     return response(robotsText(h.origin,h.kind==='tenant-host'?'tenant-host':'apex'));
@@ -30,7 +30,7 @@ export async function crawlerRobots(req:Request):Promise<Response>{
 }
 export async function crawlerSitemap(req:Request):Promise<Response>{
   try{
-    const h=host(req);if(!('origin' in h))return response('',undefined,404);
+    const h=host(req);if(!('origin' in h)||typeof h.origin!=='string')return response('',undefined,404);
     if(h.kind==='www')return Response.redirect(`${new URL(h.origin).origin}/sitemap.xml`,308);
     if(h.kind==='tenant-host'&&h.slug){
       const pub=await resolveServerPublicPage({slug:h.slug,path:'/',form:'subdomain',

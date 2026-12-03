@@ -1,5 +1,8 @@
 # Current engineering milestone — Issue 20: assurance and launch handoff
 
+> **Cloud MongoDB local setup:** This project can use the operator-supplied private root `.env` to connect to a TLS-verified MongoDB Atlas cluster. Review [the exact setup and safety gates](cloud-mongodb-development.md) before running. The local-only exception does not enable cloud connections in tests.
+
+
 **Production NO-GO.** Issues 1–20 source preparation now includes an exact 97 requirement / 45 threat / 36 ADR / 34 release-gate crosswalk and fail-closed evidence evaluator, cross-boundary adversarial tests, interleaved synthetic lifecycle tests, manual browser/host acceptance procedures, and incident/operator handoff. Their existence **does not satisfy** the missing full build, real-Mongo transaction, full browser/assistive technology, CDN, live provider cost/privacy/TLS, legal/asset or unresolved SPEC-CONFLICT-001 gates. Use `npm run verify:issue20:offline`. See [Issue 20 setup](issue-20-setup.md), [source assurance](assurance/crosswalk.json), [NO-GO decision](assurance/launch-decision.json), [manual test matrix](assurance/manual-acceptance.md), [operator handoff](assurance/operator-handoff.md), [actual evidence](evidence/issue-20-report.md) and [subissue ledger](evidence/issue-20-status.json). Older records follow as historical evidence.
 
 ---

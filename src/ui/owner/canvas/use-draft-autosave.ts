@@ -160,8 +160,10 @@ export function useDraftAutosave(input:{portfolioId:string;accountId:string;revi
   function discardRecovery(){try{sessionStorage.removeItem(key);}catch{}setRecovery(null);}
   async function restoreRecovery(){
     if(!recovery)return;
-    const candidate:ContentDraftShape={...draftRef.current,...recovery.workspace};
-    try{parseContentDraft(candidate);}catch{discardRecovery();setMessage('The saved recovery is incompatible with the current draft; it was not applied.');return;}
+    let candidate:ContentDraftShape;
+    try{candidate=parseContentDraft({...draftRef.current,...recovery.workspace,
+      mediaRefs:recovery.workspace.mediaRefs??draftRef.current.mediaRefs});}
+    catch{discardRecovery();setMessage('The saved recovery is incompatible with the current draft; it was not applied.');return;}
     input.onRestore(candidate);setRecovery(null);
     if(recovery.baseRevision!==cursorRef.current.revision)
       await markConflict('Local recovery was based on an older server revision.');

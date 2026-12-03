@@ -34,7 +34,7 @@ for(const f of ['src/ui/owner/media-library.tsx','src/domain/media/contracts.ts'
   if(/dangerouslySetInnerHTML|new Function\s*\(|\beval\s*\(/.test(read(f)))fail(`unsafe HTML execution in ${f}`);
 }
 const pkg=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json'));
-if(pkg.dependencies.sharp!=='0.34.5'||lock.packages[''].dependencies.sharp!=='0.34.5'||
-  lock.packages['node_modules/sharp']?.version!=='0.34.5'||
+if(pkg.dependencies.sharp!=='0.35.6'||lock.packages[''].dependencies.sharp!=='0.35.6'||
+  lock.packages['node_modules/sharp']?.version!=='0.35.6'||
   !lock.packages['node_modules/sharp']?.integrity)fail('sharp not exactly locked');
 console.log(`PASS: ${core.length} media modules, local provider denial, private routing, quarantine and locked normalization checked.`);

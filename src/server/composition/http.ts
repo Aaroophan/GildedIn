@@ -6,6 +6,7 @@ import {newRequestId} from '../security/crypto.ts';
 import {parsePortfolioId} from '../../shared/domain/identifiers.ts';
 import {ContentDenied} from '../../domain/content/errors.ts';
 import {compileComposition} from '../../domain/composition/compiler.ts';
+import {parseContentDraft} from '../../domain/content/model.ts';
 import {COMPOSITION_SCHEMA_VERSION,COMPONENT_REGISTRY_VERSION,COMPOSITION_COMPILER_VERSION,
   COMPOSITION_SERIALIZER_VERSION} from '../../domain/composition/types.ts';
 import {contentError,requiredIfMatch,parseMutationToken,optionsDenied} from '../content/http.ts';
@@ -42,7 +43,7 @@ export async function validateComposition(req:Request,rawId:string):Promise<Resp
     if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==0)
       throw new ContentDenied('CONTENT_INVALID');
     const draft=await (await requireContentRepository()).getOwnedDraft(actor,parseId(rawId));
-    const result=compileComposition(draft,{purpose:'release'});
+    const result=compileComposition(parseContentDraft(draft),{purpose:'release'});
     // Do not return the candidate render plan or private source via validation endpoints.
     return json({valid:result.ok,issues:result.issues,authoredNodes:result.plan?.authoredNodeCount??draft.nodes.length,
       generatedRepeaterItems:result.plan?.generatedRepeaterItems??0,revision:draft.revision,

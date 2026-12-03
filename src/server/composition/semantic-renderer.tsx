@@ -46,6 +46,7 @@ function richInline(items:readonly RichInline[],base:string):ReactNode{
     if(item.type==='strong')return <strong key={i}>{item.text}</strong>;
     if(item.type==='em')return <em key={i}>{item.text}</em>;
     if(item.type==='inlineCode')return <code key={i}>{item.text}</code>;
+    if(item.type!=='link')return <span key={i}>{item.text}</span>;
     const href=hrefForPlan(item.href,base);
     return href?<a key={i} href={href} rel="noopener noreferrer">{richInline(item.children,base)}</a>:
       <span key={i}>{richInline(item.children,base)}</span>;

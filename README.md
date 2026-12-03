@@ -1,4 +1,15 @@
+# Windows build + Atlas repair (2026-12-03)
+
+This archive fixes the Next.js 16.4.6 **/robots.txt metadata/route collision** by actually deleting `src/app/robots.ts` and retaining the host-aware `src/app/robots.txt/route.ts`. It adds `npm run check:routing` to prevent shipping that duplicate again. It also improves explicit Atlas initialization and keeps the existing ten-collection `User` database untouched by selecting `gildedin_dev` in the private root `.env`. The same Atlas cluster is used; the fresh database must pass the read-only inventory before any initialization.
+
+**Extract into a new empty folder**; extraction over the old source will not remove `src/app/robots.ts`. On Windows run `npm ci`, `npm run check:routing`, `npm run typecheck`, `npm run build`, then `npm run db:cloud:check`. Only after verifying the database is dedicated/empty and approving schema writes run `npm run db:cloud:init` and type the exact database name at the prompt. Run `npm run dev`. See [full setup and safety procedure](engineering/cloud-mongodb-development.md). No live database writes or production deployment were performed as part of this fix.
+
+---
+
 # GildedIn — Issue 20: cross-cutting assurance and production handoff
+
+> **Cloud MongoDB local setup:** This project can use the operator-supplied private root `.env` to connect to a TLS-verified MongoDB Atlas cluster. Review [the exact setup and safety gates](engineering/cloud-mongodb-development.md) before running. The local-only exception does not enable cloud connections in tests.
+
 
 **Current source milestone: Issues 1–20. Production decision: NO-GO.** Issue 20 adds source-derived coverage for 97 requirements, 45 threats, 36 ADRs, 18 deployment and 16 release gates; a fail-closed launch decision evaluator; additional adversarial and two-tenant lifecycle regressions; restricted localhost browser smoke tooling; an explicit manual acceptance matrix; and a solo-maintainer incident/operational handoff. Existing source bugs in the inherited host-aware `robots.txt` route were corrected. **Source-local test passes do not equal full acceptance:** no clean dependency installation, complete Next.js production build, genuine MongoDB/provider/browser tests or host/legal/billing approval are established. The open 409/412 specification conflict and all unproven P0, P1 and external gates continue to prevent launch. No deployment or provider settings were changed.
 

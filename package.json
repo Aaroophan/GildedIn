@@ -84,20 +84,23 @@
     "verify:issue19:offline": "npm run verify:issue18:offline && npm run check:deployment-contracts && npm run typecheck:domain",
     "verify:issue19:full": "npm run verify:issue19:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance",
     "check:assurance": "node --experimental-strip-types scripts/check-assurance.mjs",
-    "verify:issue20:offline": "npm run verify:issue19:offline && npm run check:assurance && npm run typecheck:domain",
+    "verify:issue20:offline": "npm run verify:issue19:offline && npm run check:assurance && npm run check:routing && npm run typecheck:domain",
     "verify:issue20:full": "npm run verify:issue20:offline && npm run typecheck:content && npm run typecheck:tenancy && npm run typecheck:identity && npm run typecheck:persistence && npm run typecheck && npm run build && npm run db:prove-issue5-local && npm run test:browser && npm run test:accessibility && npm run test:performance && npm run assurance:browser-local",
-    "assurance:browser-local": "node scripts/assurance-browser-local.mjs"
+    "assurance:browser-local": "node scripts/assurance-browser-local.mjs",
+    "check:routing": "node scripts/check-route-collisions.mjs",
+    "db:cloud:check": "node --env-file=.env --experimental-strip-types scripts/manage-cloud-mongodb.mjs --check",
+    "db:cloud:init": "node --env-file=.env --experimental-strip-types scripts/manage-cloud-mongodb.mjs --initialize"
   },
   "dependencies": {
     "animejs": "4.5.0",
     "mongodb": "6.22.0",
-    "next": "^16.4.6",
+    "next": "16.4.6",
     "next-auth": "5.0.0-beta.32",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "sharp": "^0.35.6",
+    "sharp": "0.35.6",
     "three": "0.187.0",
-    "zod": "^4.6.7"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",

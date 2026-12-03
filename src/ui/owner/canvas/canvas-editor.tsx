@@ -24,7 +24,7 @@ const seed=(doc:ContentDraftShape):ContentDraftShape=>JSON.parse(JSON.stringify(
 export default function CanvasEditor({portfolioId,accountId,revision,initial,attachMediaId}:{portfolioId:string;accountId:string;revision:number;initial:ContentDraftShape;attachMediaId?:string}){
   const [history,setHistory]=useState(()=>initialHistory(seed(initial)));
   const [selectedIds,setSelected]=useState<string[]>([]);
-  const [sectionId,setSectionId]=useState(initial.sections[0]?.sectionId??'');
+  const [sectionId,setSectionId]=useState<string>(initial.sections[0]?.sectionId??'');
   const [sideView,setSideView]=useState<'sections'|'blocks'|'collections'>('sections');
   const [width,setWidth]=useState(1200),[zoom,setZoom]=useState(100);
   const [preview,setPreview]=useState(false),[playing,setPlaying]=useState(false);

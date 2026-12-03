@@ -7,7 +7,7 @@ import {parsePortfolioId,parseContentId} from '../../shared/domain/identifiers.t
 import {parseContentMutation} from '../../domain/content/commands.ts';
 import {parseCollectionDefinition} from '../../domain/content/schema.ts';
 import {previewSchemaChange} from '../../domain/content/migration.ts';
-import {deletionImpact,validateForPublication} from '../../domain/content/model.ts';
+import {deletionImpact,validateForPublication,parseContentDraft} from '../../domain/content/model.ts';
 import {projectOwnerDraft} from '../../domain/content/owner-view.ts';
 import {ContentDenied} from '../../domain/content/errors.ts';
 const baseHeaders=(requestId:string)=>({'Content-Type':'application/json; charset=utf-8',
@@ -87,7 +87,7 @@ export function validateDraft(req:Request,rawId:string):Promise<Response>{
     if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==0)
       throw new ContentDenied('CONTENT_INVALID');
     const draft=await (await requireContentRepository()).getOwnedDraft(actor,parseId(rawId));
-    try{validateForPublication(draft);return respond({valid:true,blockers:[],revision:draft.revision});}
+    try{validateForPublication(parseContentDraft(draft));return respond({valid:true,blockers:[],revision:draft.revision});}
     catch(e){if(e instanceof ContentDenied&&e.code==='CONTENT_INVALID')
       return respond({valid:false,blockers:e.issues,revision:draft.revision});throw e;}
   });
@@ -116,7 +116,7 @@ export function previewDeletionImpact(req:Request,rawId:string,rawContentId:stri
     if(new URL(req.url).search)throw new ContentDenied('CONTENT_INVALID');
     const source=await (await requireContentRepository()).getOwnedDraft(actor,parseId(rawId));
     let contentId;try{contentId=parseContentId(rawContentId);}catch{throw new ContentDenied('CONTENT_NOT_FOUND');}
-    return respond({impact:deletionImpact(source,contentId),revision:source.revision});
+    return respond({impact:deletionImpact(parseContentDraft(source),contentId),revision:source.revision});
   });
 }
 export const optionsDenied=()=>new Response(null,{status:403,headers:{'Cache-Control':'no-store','Vary':'Origin'}});

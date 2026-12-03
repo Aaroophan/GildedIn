@@ -18,7 +18,8 @@ const forbiddenTestSubstrings = /(?:^|[_-])(prod|production|live|customer|tenant
 const loopbackHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
 const testDatabase = /^gildedin_test_[a-z0-9]{8,50}$/;
 
-const allowedFeatures=new Set(['FEATURE_AI_PLATFORM','FEATURE_UPLOADS_PLATFORM','FEATURE_RSS_SYNC','FEATURE_REGISTRATION']);
+const allowedFeatures=new Set(['FEATURE_AI_PLATFORM','FEATURE_UPLOADS_PLATFORM','FEATURE_RSS_SYNC',
+  'FEATURE_REGISTRATION','FEATURE_ANALYTICS_PLATFORM']);
 export function assertNoPublicSecrets(env: EnvironmentFields): void {
   for (const [name, value] of Object.entries(env)) {
     if (name.startsWith('FEATURE_') && value !== undefined && !allowedFeatures.has(name)) throw new ConfigurationDenied('unknown-feature-flag');
@@ -43,6 +44,60 @@ export function assertLocalTestMongoUri(uri: string | undefined, databaseName: s
       url.pathname !== `/${databaseName}` || url.search || url.hash) {
     throw new ConfigurationDenied('test-mongo-must-use-isolated-loopback-database');
   }
+}
+
+/** Local development may point at a specifically approved TLS-enabled MongoDB Atlas cluster.
+ * This grants NO permission in test/preview, and does not authorize production hosting.
+ * We never expose the URI in exceptions, logs or frontend properties.
+ */
+export function approvedLocalMongoUri(uri:string,databaseName:string):boolean {
+  return /^mongodb:\/\/(?:127\.0\.0\.1|localhost):27017\/[a-z][a-z0-9_]{2,60}$/.test(uri) &&
+    uri.endsWith('/'+databaseName) && !/(?:prod|live|tenant|customer)/i.test(databaseName);
+}
+export function approvedCloudMongoUri(uri:string,databaseName:string):boolean {
+  if(!/^[A-Za-z][A-Za-z0-9_-]{0,99}$/.test(databaseName)||
+      /^(?:admin|local|config|test|production)$/i.test(databaseName)||
+      /(?:^|[_-])(?:prod|production|live|customer)(?:$|[_-])/i.test(databaseName)||
+      !/^[\x21-\x7e]+$/.test(uri)||uri.includes('\\')||uri.includes('#'))return false;
+  const srv=uri.startsWith('mongodb+srv://');
+  if(!srv&&!uri.startsWith('mongodb://'))return false;
+  const authorityStart=srv?'mongodb+srv://'.length:'mongodb://'.length;
+  const slash=uri.indexOf('/',authorityStart);
+  if(slash<0)return false;
+  const authority=uri.slice(authorityStart,slash),at=authority.lastIndexOf('@');
+  if(at<=0||at===authority.length-1)return false;
+  const credentials=authority.slice(0,at);
+  if(!/^[^:@/?#]+:[^@/?#]+$/.test(credentials))return false;
+  const hosts=authority.slice(at+1).split(',');
+  if(!hosts.length||hosts.length>10||(srv&&hosts.length!==1))return false;
+  for(const host of hosts){
+    const match=/^([a-z0-9][a-z0-9.-]*\.mongodb\.net)(?::([0-9]{2,5}))?$/i.exec(host);
+    if(!match||match[1].includes('..')||match[1].includes('--.')||
+        (srv&&match[2])||(!srv&&match[2]!=='27017'))return false;
+  }
+  const pathAndQuery=uri.slice(slash+1);
+  const question=pathAndQuery.indexOf('?');
+  const uriDb=(question<0?pathAndQuery:pathAndQuery.slice(0,question));
+  if(uriDb&&uriDb!==databaseName)return false;
+  const query=question<0?'':pathAndQuery.slice(question+1);
+  const params=new URLSearchParams(query);
+  for(const [key,val] of params){
+    const k=key.toLowerCase();
+    if(['tlsinsecure','tlsallowinvalidcertificates','tlsallowinvalidhostnames'].includes(k)&&val.toLowerCase()==='true')return false;
+    if(['tls','ssl'].includes(k)&&val.toLowerCase()!=='true')return false;
+    if(k==='directconnection'&&val.toLowerCase()==='true')return false;
+  }
+  if(!srv&&!([...params].some(([key,val])=>['tls','ssl'].includes(key.toLowerCase())&&val.toLowerCase()==='true')))return false;
+  return true;
+}
+export function assertLocalDevelopmentMongoConfiguration(env:Readonly<{APP_ENV?:string;
+  MONGODB_URI?:string;MONGODB_DB?:string;APP_LOCAL_CLOUD_MONGO_ALLOWED?:string}>):void{
+  if(env.APP_ENV!=='local')throw new ConfigurationDenied('local-mongo-check-requires-local-app');
+  if(!env.MONGODB_URI)return;
+  if(approvedLocalMongoUri(env.MONGODB_URI,env.MONGODB_DB??''))return;
+  if(env.APP_LOCAL_CLOUD_MONGO_ALLOWED!=='true'||
+     !approvedCloudMongoUri(env.MONGODB_URI,env.MONGODB_DB??''))
+    throw new ConfigurationDenied('cloud-mongo-requires-explicit-local-atlas-approval');
 }
 
 /** OAuth origins are exact and credentials must be complete pairs; never infer callback host
@@ -76,6 +131,7 @@ export function assertIsolatedTestEnvironment(env: EnvironmentFields): void {
       /^(PROD_|PRODUCTION_|LIVE_)/i.test(key) && Boolean(env[key]))) {
     throw new ConfigurationDenied('provider-secret-present-in-test');
   }
+  if (env.APP_LOCAL_CLOUD_MONGO_ALLOWED === 'true') throw new ConfigurationDenied('cloud-mongo-disabled-in-tests');
   if (env.MEDIA_PROVIDER && env.MEDIA_PROVIDER !== 'memory') throw new ConfigurationDenied('test-media-must-be-memory');
   if (env.APP_CANONICAL_ORIGIN && env.APP_CANONICAL_ORIGIN !== 'http://localhost:3000') {
     throw new ConfigurationDenied('test-origin-must-be-loopback');
@@ -91,6 +147,9 @@ export function assertNoUnsafeProductionAdapters(env: EnvironmentFields): void {
   assertOAuthConfiguration(env);
   if (!['local','test','preview','production'].includes(env.APP_ENV ?? '')) throw new ConfigurationDenied('explicit-app-environment-required');
   if (env.APP_ENV === 'test') { assertIsolatedTestEnvironment(env); return; }
+  if (env.APP_ENV === 'local') assertLocalDevelopmentMongoConfiguration(env);
+  else if (env.APP_LOCAL_CLOUD_MONGO_ALLOWED === 'true')
+    throw new ConfigurationDenied('local-cloud-mongo-approval-outside-local');
   if (env.APP_ENV === 'preview' && (
     env.AUTH_SECRET || env.AUTH_GOOGLE_SECRET || env.AUTH_GITHUB_SECRET || env.GROQ_API_KEY || env.MONGODB_URI ||
     env.REDIS_REST_TOKEN || env.BLOB_READ_WRITE_TOKEN || env.APP_WILDCARD_ENABLED === 'true')) {

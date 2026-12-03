@@ -1,3 +1,4 @@
+import type {NextRequest} from 'next/server';
 import {handlers} from '../../../../auth.ts';
 import {loadServerEnvironment} from '../../../../server/config/server.ts';
 import {assertTrustedRequestHost} from '../../../../server/http/ingress.ts';
@@ -15,6 +16,6 @@ function guard(req:Request):boolean{
   }catch{return false;}
 }
 const deny=()=>new Response(null,{status:403,headers:{'Cache-Control':'private, no-store','Vary':'Origin'}});
-export const GET=(req:Request)=>guard(req)?handlers.GET(req):deny();
-export const POST=(req:Request)=>guard(req)?handlers.POST(req):deny();
+export const GET=(req:NextRequest)=>guard(req)?handlers.GET(req):deny();
+export const POST=(req:NextRequest)=>guard(req)?handlers.POST(req):deny();
 export const OPTIONS=deny;

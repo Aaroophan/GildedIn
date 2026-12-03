@@ -36,6 +36,7 @@ export const serverEnvironmentSchema = z.object({
   AUTH_GITHUB_ID: z.string().optional(),
   AUTH_GITHUB_SECRET: z.string().optional(),
   MONGODB_URI: z.string().optional(),
+  APP_LOCAL_CLOUD_MONGO_ALLOWED: z.enum(['true','false']).default('false'),
   MONGODB_DB: z.string().min(1).max(100),
   MEDIA_PROVIDER: z.enum(['memory','filesystem','approved-object-store']).default('memory'),
   REDIS_REST_URL: z.string().url().optional(),
