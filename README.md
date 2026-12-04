@@ -168,3 +168,7 @@ Observed **320/320 local tests passed**: 288 earlier regression checks plus 32 n
 **Outstanding hard gates:** real Auth.js/MongoDB library installation and full Next build, Google/GitHub provider callbacks, actual MongoDB transactions and cross-tenant smoke, cookie/CSRF and browser accessibility/zoom/journey tests, Lighthouse and transfer budgets, legally reviewed privacy notice, active-release publication, DNS/TLS, font licensing and zero-charge provider eligibility. Pending functionality is not represented as live. The `verify:issue9:full` script is a checklist and will not be green until these dependencies and real tests have been proved.
 
 The delivered source ZIP excludes the uploaded private `.env`, any personal/prototype media, `node_modules`, build output and Git caches. Existing Issues 1–8 source code, specifications, engineering notes and evidence are preserved.
+
+### Windows ZIP extraction: route repair before Next.js
+
+`npm run dev` and `npm run build` automatically run a safe `repair:routing` and `check:routing` preflight. `repair:routing` deletes **only** an exact-match obsolete `src/app/robots.ts` from an earlier ZIP extraction (not an edited file), and clears `.next` only if that stub was removed. The correct host-aware handler is `src/app/robots.txt/route.ts`. For a manual check run `npm run repair:routing && npm run check:routing`. Extracting into an empty directory is still recommended. See `engineering/windows-zip-routing-repair.md`.

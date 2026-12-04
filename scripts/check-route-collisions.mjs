@@ -1,13 +1,18 @@
-/** Archive/build invariant: no duplicate Next.js filesystem metadata or route handlers. */
+/** Read-only Next.js route invariant. Release archives must not contain obsolete metadata. */
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 const root=resolve(import.meta.dirname,'..','src','app');
-for(const [metadata,handler] of [
-  ['robots.ts','robots.txt/route.ts'],['robots.js','robots.txt/route.js'],
-  ['sitemap.ts','sitemap.xml/route.ts'],['sitemap.js','sitemap.xml/route.js'],
-]){
-  if(existsSync(resolve(root,metadata))&&existsSync(resolve(root,handler)))
-    throw new Error(`ROUTE_COLLISION: ${metadata} conflicts with ${handler}`);
+const extensions=['ts','tsx','js','jsx'];
+for(const [stem,segment] of [['robots','robots.txt'],['sitemap','sitemap.xml']]){
+  const metadata=extensions.map(ext=>`${stem}.${ext}`).filter(p=>existsSync(resolve(root,p)));
+  const handlers=extensions.map(ext=>`${segment}/route.${ext}`).filter(p=>existsSync(resolve(root,p)));
+  if(metadata.length&&handlers.length)
+    throw new Error(`ROUTE_COLLISION: ${metadata.join(', ')} conflicts with ${handlers.join(', ')}. `+
+      'Do not extract a ZIP over old sources without removing obsolete files. Run npm run repair:routing.');
+  if(handlers.length!==1)
+    throw new Error(`ROUTE_CONTRACT: expected exactly one ${segment}/route handler, found ${handlers.length}`);
+  if(metadata.length)
+    throw new Error(`ROUTE_CONTRACT: unexpected ${stem} metadata file`);
 }
 if(!existsSync(resolve(root,'robots.txt/route.ts')))
   throw new Error('Missing live host-aware /robots.txt handler');
