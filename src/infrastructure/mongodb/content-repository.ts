@@ -322,7 +322,9 @@ export class MongoContentRepository {
       const timestamp=this.validTime();
       const normalized:DraftRecord={...stored,profile:candidate.profile,sections:candidate.sections,
         collectionDefinitions:candidate.collectionDefinitions,contentCollections:candidate.contentCollections,
-        nodes:candidate.nodes,mediaRefs:candidate.mediaRefs,theme,seo,aiApprovals,externalArticles,githubPublicPreviews,revision:stored.revision+1,
+        nodes:candidate.nodes,mediaRefs:candidate.mediaRefs,theme,seo,aiApprovals,
+        ...(externalArticles===undefined?{}:{externalArticles}),
+        ...(githubPublicPreviews===undefined?{}:{githubPublicPreviews}),revision:stored.revision+1,
         draftMutationId:cmd.clientMutationId,draftMutationFingerprint:fingerprint,
         draftMutationLedger:[...(stored.draftMutationLedger??[]),
           {clientMutationId:cmd.clientMutationId,fingerprint,revision:stored.revision+1}].slice(-16),

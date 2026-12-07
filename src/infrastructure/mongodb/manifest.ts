@@ -102,7 +102,12 @@ export const COLLECTION_SCHEMAS:Readonly<Partial<Record<MongoCollectionName,Reco
     fromSlug:str(30),toSlug:str(30),createdAt:utc}),
   drafts:fixedRecord(['portfolioId','revision','profile','sections','contentCollections','nodes','schemaVersion'],{
     portfolioId:uuid,revision:number(),rendererVersion:str(80),publicationFence:number(),draftMutationId:str(96),
-    draftMutationFingerprint:str(64),profile:{bsonType:'object'},sections:{bsonType:'array',maxItems:100},
+    draftMutationFingerprint:str(64),
+    draftMutationLedger:{bsonType:'array',maxItems:16,items:{bsonType:'object',additionalProperties:false,
+      required:['clientMutationId','fingerprint','revision'],properties:{
+        clientMutationId:{bsonType:'string',pattern:'^[A-Za-z0-9_-]{8,96}$'},
+        fingerprint:{bsonType:'string',pattern:'^[a-f0-9]{64}$'},revision:number()}}},
+    profile:{bsonType:'object'},sections:{bsonType:'array',maxItems:100},
     collectionDefinitions:{bsonType:'array',maxItems:100},contentCollections:{bsonType:'array',maxItems:100},
     nodes:{bsonType:'array',maxItems:20},theme:{bsonType:'object'},navigation:{bsonType:'object'},
     seo:{bsonType:'object'},aiApprovals:{bsonType:'object'},mediaRefs:{bsonType:'array',maxItems:30},

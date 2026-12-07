@@ -644,6 +644,38 @@
           "minLength": 1,
           "maxLength": 96
         },
+        "draftMutationLedger": {
+          "bsonType": "array",
+          "maxItems": 16,
+          "items": {
+            "bsonType": "object",
+            "additionalProperties": false,
+            "required": [
+              "clientMutationId",
+              "fingerprint",
+              "revision"
+            ],
+            "properties": {
+              "clientMutationId": {
+                "bsonType": "string",
+                "pattern": "^[A-Za-z0-9_-]{8,96}$"
+              },
+              "fingerprint": {
+                "bsonType": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "revision": {
+                "bsonType": [
+                  "int",
+                  "long",
+                  "double",
+                  "decimal"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
         "externalArticles": {
           "bsonType": "array",
           "maxItems": 20

@@ -1,7 +1,7 @@
 /** Private-only adapters. No public bucket keys or signed public object URLs. */
 import {randomUUID} from 'node:crypto';
 import {mkdir,open,readFile,rename,unlink,lstat} from 'node:fs/promises';
-import {join,resolve,dirname} from 'node:path';
+import {join,resolve,dirname,isAbsolute} from 'node:path';
 import type {PrivateObjectStore} from '../../domain/media/contracts.ts';
 import {MediaDenied,safePrivateMediaKey} from '../../domain/media/contracts.ts';
 export class MemoryPrivateObjectStore implements PrivateObjectStore {
@@ -18,7 +18,7 @@ export class MemoryPrivateObjectStore implements PrivateObjectStore {
 /** Development-only root; never select this on shared serverless or production storage. */
 export class LocalPrivateObjectStore implements PrivateObjectStore {
   private readonly root:string;
-  constructor(root:string){if(!root||!resolve(root).startsWith('/'))throw new MediaDenied('MEDIA_UNAVAILABLE');
+  constructor(root:string){if(!root||!isAbsolute(resolve(root)))throw new MediaDenied('MEDIA_UNAVAILABLE');
     this.root=resolve(root);}
   private path(key:string):string {return join(this.root,safePrivateMediaKey(key));}
   async put(key:string,bytes:Uint8Array):Promise<void>{

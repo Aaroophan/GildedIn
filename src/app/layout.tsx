@@ -3,7 +3,7 @@ import './globals.css';
 import './og-visual-identity.css';
 import { loadServerEnvironment } from '../server/config/server.ts';
 export const metadata: Metadata = {
-  title: { default: 'GildedIn - Secure Foundation', template: '%s | GildedIn' },
+  title: { default: 'GildedIn - by Aaroophan Varatharajan', template: '%s | GildedIn' },
   description: 'GildedIn is a free portfolio creation platform. Its new architecture is under construction.',
   robots: { index: false, follow: false }, // Stage 1 is not yet a public product/release.
 };

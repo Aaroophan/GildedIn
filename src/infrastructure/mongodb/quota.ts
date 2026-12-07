@@ -51,7 +51,7 @@ export class MongoMediaQuotaRepository implements MediaQuotaRepository {
   private readonly db:MongoDatabase;
   private readonly now:()=>Date;
   constructor(db:MongoDatabase,now:()=>Date=()=>new Date()){this.db=db;this.now=now;}
-  private async read(){const raw=await this.db.collection<MediaQuotaControlRecord>('quotaBuckets').findOne({bucketId:'global:media'});
+  private async read(){const raw=await this.db.collection<MediaQuotaControlRecord>('quotaBuckets').findOne({bucketId:'global:media'},{projection:{_id:0}});
     if(!raw)throw new PersistenceUnavailable();return validLedger(raw);}
   private async cas(previous:MediaQuotaControlRecord,next:MediaQuotaControlRecord):Promise<boolean>{
     const updated=await this.db.collection<MediaQuotaControlRecord>('quotaBuckets').updateOne({
