@@ -348,7 +348,7 @@ export function canvasNodeText(doc:ContentDraftShape,node:VisualNode):string{
     const item=doc.contentCollections.find(c=>c.collectionId===binding.collectionId)?.items
       .find(i=>i.contentId===binding.contentId);
     if(!item||item.ownerVisibility!=='public_candidate'||!item.publicFieldIds.includes(binding.fieldId??''))
-      return '[Private or missing item — not eligible for publication]';
+      return '[Private or missing item - not eligible for publication]';
     const value=item.fields[binding.fieldId??''];return typeof value==='string'?value:'[Structured field: inspect content]';
   }
   if(binding?.source==='collection'){

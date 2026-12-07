@@ -9,12 +9,15 @@ export type Appearance=typeof APPEARANCES[number];
 export type ColorKey=typeof COLOR_KEYS[number];
 export type ThemeColors=Record<ColorKey,string>;
 export const PALETTES:Readonly<Record<Appearance,Readonly<ThemeColors>>>={
-  dark:{canvas:'#07111F',canvasElevated:'#0A1829',surface:'#0D1E31',surfaceRaised:'#122A40',
-    textPrimary:'#EAF4FF',textSecondary:'#AFC4D9',textMuted:'#8BA6BE',accent:'#4CA9EF',
-    accentSoft:'#71CFE7',border:'#31536D',focus:'#9BD8FF',success:'#62CEAA',warning:'#F0BC6C',danger:'#FF9DA0'},
-  light:{canvas:'#F5F9FE',canvasElevated:'#EAF2FB',surface:'#FFFFFF',surfaceRaised:'#E8F1FB',
-    textPrimary:'#0D2238',textSecondary:'#33506A',textMuted:'#49657D',accent:'#0B5EA8',
-    accentSoft:'#176D92',border:'#BACDDE',focus:'#0859A5',success:'#096C53',warning:'#865209',danger:'#AC2438'}
+  // Original GildedIn's navy/monochromatic-blue brand, with WCAG-compliant
+  // semantic foregrounds. Decorative OG blue #0F73FF is CSS-only, not a
+  // replacement for accessible text/control contrast.
+  dark:{canvas:'#000E23',canvasElevated:'#03172D',surface:'#06152A',surfaceRaised:'#071D37',
+    textPrimary:'#CFE3FF',textSecondary:'#B9D2F2',textMuted:'#97BCEB',accent:'#2982FF',
+    accentSoft:'#80B5FF',border:'#245085',focus:'#80B5FF',success:'#62CEAA',warning:'#F0BC6C',danger:'#FF9DA0'},
+  light:{canvas:'#E7F1FF',canvasElevated:'#DDEBFD',surface:'#FFFFFF',surfaceRaised:'#DEEAFC',
+    textPrimary:'#000E23',textSecondary:'#1A3D6C',textMuted:'#345782',accent:'#0051C2',
+    accentSoft:'#003580',border:'#8BAEE0',focus:'#0051C2',success:'#096C53',warning:'#865209',danger:'#AC2438'}
 };
 export type MotionLevel='off'|'subtle'|'standard'|'cinematic';
 export type ScenePreset='off'|'technical-grid'|'wireframe'|'content-network';
@@ -59,7 +62,7 @@ export function defaultTheme(appearance:Appearance='dark'):DesignTheme{
   return {themeVersion:1,appearance,colors:{...PALETTES[appearance]},
     typography:{displayFace:'oswald',bodyFace:'roboto',accentFace:'fallback',signatureFace:'fallback',scale:'standard'},
     technicalFrame:{cornerVariant:'precision-01',gridVariant:'subtle-perspective',cornerIntensity:'subtle'},
-    scene:{preset:'technical-grid',density:'standard',interactionIntensity:'standard'},defaultMotion:'standard'};
+    scene:{preset:'wireframe',density:'standard',interactionIntensity:'standard'},defaultMotion:'standard'};
 }
 /** Never use client claims about font licenses to authorize a restricted font. */
 export function parseDesignTheme(raw:unknown,licenses:FontLicenses={}):DesignTheme{

@@ -12,7 +12,7 @@ export default async function AccountSettings(){
       <p>Email availability: {account.verifiedEmail?'A verified email is available on your account.':'No verified email is available. Email-dependent features remain unavailable.'}</p>
       <p>Existing identity providers are separate. Matching email addresses do not merge accounts.</p></section>
     <section className="gi-owner-panel"><AccountControls linkedProviders={account.linkedProviders}/></section>
-    <section className="gi-owner-panel"><h2>Data and privacy</h2><p>Three retained releases, when publication is enabled, are version history—not independent backups. The service does not guarantee recovery or uninterrupted availability.</p>
+    <section className="gi-owner-panel"><h2>Data and privacy</h2><p>Three retained releases, when publication is enabled, are version history-not independent backups. The service does not guarantee recovery or uninterrupted availability.</p>
       <p>Exports and account deletion are not enabled until their lifecycle and security gates are implemented. <a href="/privacy">Review our privacy notice</a>.</p></section>
   </main>;
 }

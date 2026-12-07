@@ -38,7 +38,7 @@ export default function OwnerInbox({portfolioId}:{portfolioId:string}){
       <button type="button" disabled={busy} onClick={()=>{setSelected(null);void load(null);}}>Refresh inbox</button>
       {items.length?<ul className="gi-inbox-list">{items.map(item=><li key={item.messageId}>
         <button type="button" disabled={busy} onClick={()=>void read(item.messageId)}>
-          <strong>{item.name}</strong> — {item.subject||'(No subject)'} <span>{item.status==='new'?'New · ':''}{new Date(item.receivedAt).toLocaleDateString()}</span>
+          <strong>{item.name}</strong> - {item.subject||'(No subject)'} <span>{item.status==='new'?'New · ':''}{new Date(item.receivedAt).toLocaleDateString()}</span>
         </button><small>Expires: {new Date(item.expiresAt).toLocaleDateString()}</small>
       </li>)}</ul>:<p>No unexpired contact messages are currently available.</p>}
       {cursor?<button type="button" disabled={busy} onClick={()=>void load(cursor)}>Load more</button>:null}

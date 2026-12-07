@@ -92,7 +92,9 @@
     "db:cloud:init": "node --env-file=.env --experimental-strip-types scripts/manage-cloud-mongodb.mjs --initialize",
     "repair:routing": "node scripts/repair-legacy-routes.mjs",
     "predev": "npm run repair:routing && npm run check:routing",
-    "prebuild": "npm run repair:routing && npm run check:routing"
+    "prebuild": "npm run repair:routing && npm run check:routing",
+    "check:og-ui": "node scripts/check-original-ui-contracts.mjs",
+    "verify:og-ui:offline": "npm run check:og-ui && npm run verify:issue20:offline"
   },
   "dependencies": {
     "animejs": "4.5.0",

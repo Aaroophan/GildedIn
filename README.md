@@ -172,3 +172,23 @@ The delivered source ZIP excludes the uploaded private `.env`, any personal/prot
 ### Windows ZIP extraction: route repair before Next.js
 
 `npm run dev` and `npm run build` automatically run a safe `repair:routing` and `check:routing` preflight. `repair:routing` deletes **only** an exact-match obsolete `src/app/robots.ts` from an earlier ZIP extraction (not an edited file), and clears `.next` only if that stub was removed. The correct host-aware handler is `src/app/robots.txt/route.ts`. For a manual check run `npm run repair:routing && npm run check:routing`. Extracting into an empty directory is still recommended. See `engineering/windows-zip-routing-repair.md`.
+
+## Original GildedIn visual UI restoration
+
+The provided original GildedIn project is the design reference for the platform, login, published
+portfolio and owner workspace. This version includes the original navy/electric-blue dossier
+language, four independently animated TechnicalCorners, real deferred Three.js rings/core/particles,
+and respectful reduced-motion and no-WebGL fallbacks. Backend APIs and authorization are unchanged.
+
+```powershell
+npm ci
+npm run check:og-ui
+npm run typecheck
+npm run build
+npm run dev
+```
+
+Read [engineering/og-ui-restoration.md](engineering/og-ui-restoration.md) for source provenance,
+known differences and the required browser/screenshot/accessibility review. A static test pass is
+not a claim of pixel identity with the legacy personal-portfolio app. Existing `.env` settings
+are not altered by this UI change.

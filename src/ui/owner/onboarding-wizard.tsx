@@ -113,7 +113,7 @@ export default function OnboardingWizard({accountScopeHash,accountDisplayName,pu
             onChange={e=>change('firstProjectSummary',e.currentTarget.value)}/>
           {errors.firstProjectSummary?<p role="alert" className="gi-field-error">{errors.firstProjectSummary}</p>:null}</div>
         <div className="gi-owner-actions"><GiButton type="button" variant="secondary" disabled={busy}
-          onClick={()=>{change('firstProjectTitle','SAMPLE ONLY — replace before publishing');
+          onClick={()=>{change('firstProjectTitle','SAMPLE ONLY - replace before publishing');
             change('firstProjectSummary','Example only: describe a real challenge, the technology you chose and what you learned. Replace this sample with your own work.');}}>
           Use editable example text</GiButton></div>
         <GiNotice kind="info">Illustrative example only: the optional button fills editable text clearly marked SAMPLE ONLY. If you keep it, the example is saved only as a private draft; never claim it as a real accomplishment or publish it without replacing it.</GiNotice>
@@ -122,7 +122,7 @@ export default function OnboardingWizard({accountScopeHash,accountDisplayName,pu
         <dt>Professional label</dt><dd>{data.identityLabel}</dd><dt>Introduction</dt><dd>{data.introduction}</dd>
         <dt>Preset</dt><dd>{data.templatePreset}</dd><dt>Project</dt><dd>{data.firstProjectTitle||'Skipped'}</dd>
         {data.firstProjectSummary?<><dt>Project summary</dt><dd>{data.firstProjectSummary}</dd></>:null}
-        <dt>Initial publication</dt><dd>None — owner-only draft</dd><dt>Gilden</dt><dd>Disabled</dd></dl>
+        <dt>Initial publication</dt><dd>None - owner-only draft</dd><dt>Gilden</dt><dd>Disabled</dd></dl>
         <GiNotice kind="warning">Your data is not backed up independently. Revisions are not backups, and service or data loss may be unrecoverable. Publishing requires a separate explicit action after review.</GiNotice>
         <p>Read the <a href="/privacy">privacy notice</a> before saving. A local recovery copy is readable for up to 24 hours. Expired copies are discarded when this wizard next opens; you can clear yours now.</p>
       </>:null}

@@ -13,7 +13,11 @@ import {readOwnerTheme} from '../../domain/design/theme.ts';
 import {parseRichText} from '../../domain/content/rich-text.ts';
 import {SemanticComposition,renderRichText} from '../composition/semantic-renderer.tsx';
 import {TechnicalFrame} from '../../ui/design/technical-frame.tsx';
+import {OGGridBackdrop,ogCaseId} from '../../ui/design/og-grid-backdrop.tsx';
+import {OGTechCorners} from '../../ui/design/og-tech-corners.tsx';
 import {ThemeScope} from '../../ui/design/theme-scope.tsx';
+import {MotionProvider} from '../../ui/design/motion-settings.tsx';
+import {OGCursorTechCorners} from '../../ui/design/og-cursor-corners.tsx';
 import {IntroHeading} from '../../ui/design/intro.tsx';
 import {GalleryLightbox} from '../../ui/delivery/gallery-lightbox.tsx';
 import {ConsentVideoEmbed} from '../../ui/delivery/consent-video-embed.tsx';
@@ -184,7 +188,7 @@ function PublicNav({result,model,form}:{result:Allowed;model:PublicContent;form:
   const labels:Record<string,string>={'/projects':'Projects','/experience':'Experience','/references':'References'};
   const labelsSeen=new Map<string,number>();
   return <header className="gi-public-header">
-    <a className="gi-public-wordmark" href={pageHref(result,form,'/')} aria-label={`${model.profile.displayName} — Home`}>
+    <a className="gi-public-wordmark" href={pageHref(result,form,'/')} aria-label={`${model.profile.displayName} - Home`}>
       <span className="gi-public-mark" aria-hidden="true">⌁</span>{model.profile.displayName}</a>
     <nav aria-label="Portfolio navigation"><ul>
       <li><a href={pageHref(result,form,'/')}>Home</a></li>
@@ -260,17 +264,22 @@ export async function publicPage(options:PageOptions){
   const query=typeof options.query==='string'?options.query:'';
   const matches=result.route.kind==='search'?findInPublicSearch(model.searchIndex,query,20):[];
   return <ThemeScope theme={theme} className="gi-public-portfolio">
+    <OGGridBackdrop section="PUBLISHED_PORTFOLIO" subject={model.profile.displayName}/>
     {structuredData(result,model,item,nonce)}
+    <MotionProvider defaultMotion={theme.defaultMotion}><OGCursorTechCorners/>
     <a className="gi-public-skip" href="#gi-public-content">Skip to portfolio content</a>
     <PublicNav result={result} model={model} form={options.form}/>
     <main id="main" className="gi-public-content" data-release-id={result.release.releaseId}>
       <div id="gi-public-content" tabIndex={-1}/>
       {root?<>
         <div className="gi-public-hero-intro">
+          <OGTechCorners width={25} height={25} padding={2} intensity="standard"/>
+          <span className="gi-public-case-file">CASE_FILE_#: {ogCaseId(model.profile.displayName)}</span>
           <span className="gi-eyebrow">Portfolio / {model.profile.identityLabel}</span>
-          {!hasSemanticH1?<IntroHeading title={model.profile.displayName}/>:null}
+          {hasSemanticH1?<p className="gi-public-og-display-name" aria-hidden="true">{model.profile.displayName}</p>:
+            <IntroHeading title={model.profile.displayName}/>}
           <p>{model.profile.introduction}</p>
-          {result.visibility==='unlisted'?<p className="gi-public-unlisted">Unlisted — viewable by anyone with the link.</p>:null}
+          {result.visibility==='unlisted'?<p className="gi-public-unlisted">Unlisted - viewable by anyone with the link.</p>:null}
         </div>
         <SemanticComposition plan={model.plan} nonce={nonce} basePath={basePath} theme={theme}
           sectionExtras={extras} mediaUrl={id=>model.mediaIds.has(id)?mediaPath(result,id):null}
@@ -338,5 +347,6 @@ export async function publicPage(options:PageOptions){
     <footer className="gi-public-footer"><p>Published with GildedIn</p>
       <ReportPortfolio endpoint={reportEndpoint} publicRoute={result.route.path} turnstileSiteKey={turnstileSiteKey}/>
       <a href={pageHref(result,options.form,'/')}>Back to portfolio</a></footer>
+    </MotionProvider>
   </ThemeScope>;
 }

@@ -1,59 +1,67 @@
 import type {Metadata} from 'next';
-import {PlatformShell} from '../../ui/design/platform-shell.tsx';
-import {TechnicalFrame} from '../../ui/design/technical-frame.tsx';
-import {IntroHeading} from '../../ui/design/intro.tsx';
-import {requireTenancyRepository} from '../../bootstrap/identity-runtime.ts';
-import {loadServerEnvironment} from '../../server/config/server.ts';
-import type {PublicDirectoryItem} from '../../domain/tenancy/ports.ts';
+import {PlatformShell} from '@/ui/design/platform-shell.tsx';
+import {OGDossierHero} from '@/ui/design/og-dossier-hero.tsx';
+import {TechnicalFrame} from '@/ui/design/technical-frame.tsx';
+import {requireTenancyRepository} from '@/bootstrap/identity-runtime.ts';
+import {loadServerEnvironment} from '@/server/config/server.ts';
+import type {PublicDirectoryItem} from '@/domain/tenancy/ports.ts';
 export const dynamic='force-dynamic';
-export const metadata:Metadata={title:'GildedIn — Make your work yours',
-  description:'Create a thoughtful professional portfolio with reusable content, responsive composition and explicit publication.',
-  robots:{index:false,follow:false}}; // Production launch and verified public indexing are later gates.
-const features=[
-  {index:'01',title:'Start with your story',description:'Introduce yourself without needing a project, job title from an employer, or technical setup.'},
-  {index:'02',title:'Shape it your way',description:'Build with safe responsive components and reusable, typed content. Visual canvas controls are being introduced in stages.'},
-  {index:'03',title:'You decide when it is public',description:'Create a private draft first; publication requires a separate reviewed action. Gilden is opt-in, not assumed.'}
-] as const;
+export const metadata:Metadata={title:'GildedIn | Your Instant Portfolio',
+  description:'Create an original professional portfolio with a visual editor, secure private drafts and explicit publishing.',
+  robots:{index:false,follow:false}};
+/** No mock "featured" users. Only current-policy-verified public releases qualify. */
 async function publishedExamples():Promise<PublicDirectoryItem[]>{
-  try{const env=loadServerEnvironment();
-    return (await (await requireTenancyRepository()).searchDirectory(env.APP_CANONICAL_ORIGIN,
-      {query:'',tag:'',cursor:null,limit:3})).items;
-  }catch{return [];} // Missing provider is not evidence of an eligible published example.
+  try{const env=loadServerEnvironment();return (await (await requireTenancyRepository())
+    .searchDirectory(env.APP_CANONICAL_ORIGIN,{query:'',tag:'',cursor:null,limit:3})).items;
+  }catch{return [];} // Optional directory unavailable: no synthetic public profiles.
 }
+const features=[
+  {index:'01',title:'Your story, your space.',description:'Start with a name, what you do, and a short introduction. No mandatory professional history.'},
+  {index:'02',title:'Compose without limits to your imagination.',description:'Position, arrange and style safe responsive blocks. Keep content separate from presentation.'},
+  {index:'03',title:'Publish on your terms.',description:'Save privately, preview the exact draft and explicitly activate an immutable release.'}
+] as const;
 export default async function HomePage(){
   const examples=await publishedExamples();
-  return <PlatformShell allowCinematic={process.env.APP_EMERGENCY_DISABLE_CINEMATIC!=='true'}><main id="main" className="gi-main">
-    <section className="gi-hero-grid" aria-labelledby="gi-intro-heading">
-      <div className="gi-hero-copy"><p className="gi-eyebrow">PORTFOLIOS BUILT AROUND YOU</p>
-        <div id="gi-intro-heading"><IntroHeading title="Your story." accent="Your space."/></div>
-        <p className="gi-lead">A portfolio that reflects your work, your thinking and the professional you are becoming. Start simple; build something distinctive as you go.</p>
-        <div className="gi-hero-actions"><a className="gi-link-button" href="/dashboard/onboarding">Create your portfolio</a>
-          <a className="gi-button gi-button-secondary" href="/#gi-foundations">See how it works</a></div>
-        <p className="gi-small-copy">Sign in with Google or GitHub. No password, payment card or automatically published profile.</p>
-      </div>
-      <TechnicalFrame as="article" className="gi-hero-sidebar" variant="precision-02">
-        <span className="gi-status-pill">YOUR STARTING POINT</span><h2>Make it professional. Make it personal.</h2>
-        <p>Begin with a name, a role and a short introduction. Add projects when you have them. Choose a clean starting design and edit your private draft.</p>
-        <div className="gi-stage-note">Public publishing, media uploads and full visual canvas editing are released only after their separate security and reliability checks.</div>
-      </TechnicalFrame>
-    </section>
-    <section id="gi-vision" className="gi-feature-section" aria-labelledby="gi-vision-heading">
-      <p className="gi-eyebrow">BUILT FOR CLARITY</p><h2 className="gi-section-heading" id="gi-vision-heading">A place for your work to speak.</h2>
-      <p className="gi-feature-intro">Design freedom with readable content, accessible navigation and a static fallback whenever visual effects are unavailable.</p>
-      <div id="gi-foundations" className="gi-feature-grid">
-        {features.map(x=><TechnicalFrame key={x.index} as="article" className="gi-feature-card">
-          <span className="gi-feature-index">{x.index} / THE EXPERIENCE</span><h3>{x.title}</h3><p>{x.description}</p>
-        </TechnicalFrame>)}
-      </div>
-    </section>
-    <p><a className="gi-link-button" href="/directory">Browse the public portfolio directory</a></p>
-    <section id="gi-portfolios" className="gi-feature-section" aria-labelledby="gi-portfolios-heading">
-      <p className="gi-eyebrow">RELEASED WORK ONLY</p><h2 className="gi-section-heading" id="gi-portfolios-heading">Published portfolios</h2>
-      {examples.length?<div className="gi-feature-grid">{examples.map(e=><TechnicalFrame key={e.portfolioId} as="article" className="gi-feature-card">
-        <span className="gi-feature-index">PUBLIC PORTFOLIO</span><h3>{e.title}</h3>
-        <a href={e.canonicalUrl}>View published portfolio</a></TechnicalFrame>)}</div>:
-        <div className="gi-owner-panel"><p>No eligible published portfolios are available to feature right now.</p>
-          <p>Unlisted, unpublished and owner-disabled drafts never appear here. <a href="/dashboard/onboarding">Start your own private draft.</a></p></div>}
-    </section>
-  </main></PlatformShell>;
+  return <PlatformShell allowCinematic={process.env.APP_EMERGENCY_DISABLE_CINEMATIC!=='true'}>
+    <main id="main" className="gi-main gi-og-main">
+      <OGDossierHero title="GildedIn" eyebrow="YOUR INSTANT PORTFOLIO" tagline="Your space on the web. Your work, your way."
+        introduction="Build a professional portfolio without writing code. A visual canvas, reusable content and a site that feels like you."
+        actions={<><a href="/dashboard/onboarding" className="gi-og-action-primary">Create your portfolio <span aria-hidden="true">&#8599;</span></a>
+          <a href="#gi-foundations" className="gi-og-action-secondary">Explore the experience <span aria-hidden="true">&#8595;</span></a></>}/>
+      <section id="gi-vision" className="gi-og-section gi-og-about-section" aria-labelledby="gi-vision-heading">
+        <TechnicalFrame className="gi-og-section-panel" as="section" variant="precision-02">
+          <p className="gi-og-index">01 // THE VISION</p>
+          <h2 id="gi-vision-heading" className="gi-og-section-title">A professional portfolio. <em>Distinctly yours.</em></h2>
+          <div className="gi-og-divider" aria-hidden="true"/>
+          <div className="gi-og-about-copy"><p>GildedIn brings the original dossier-inspired visual identity to every portfolio: deep navy, blue technical grids, moving corner brackets and cinematic depth.</p>
+            <p>You can begin with a private draft, choose what you want to share and publish only when your work is ready.</p></div>
+        </TechnicalFrame>
+      </section>
+      <section id="gi-foundations" className="gi-og-section" aria-labelledby="gi-foundations-heading">
+        <p className="gi-og-index">02 // THE EXPERIENCE</p>
+        <h2 className="gi-og-section-title" id="gi-foundations-heading">Make it <em>yours.</em></h2>
+        <div className="gi-og-features">
+          {features.map((item)=><TechnicalFrame key={item.index} as="article" className="gi-og-feature-card" intensity="standard">
+            <span className="gi-og-feature-number">{item.index} / ACCESS FILE</span>
+            <h3>{item.title}</h3><p>{item.description}</p>
+            <span className="gi-og-card-foot" aria-hidden="true">GILDEDIN / PORTFOLIO</span>
+          </TechnicalFrame>)}
+        </div>
+        <p className="gi-og-stage-disclaimer">Publishing, media uploads and advanced features depend on separate security and reliability checks. An eligible provider account must be verified before production use.</p>
+      </section>
+      <section id="gi-portfolios" className="gi-og-section gi-og-portfolio-examples" aria-labelledby="gi-portfolios-heading">
+        <p className="gi-og-index">03 // LIVE PORTFOLIOS</p>
+        <h2 id="gi-portfolios-heading" className="gi-og-section-title">Published <em>work.</em></h2>
+        {examples.length?<div className="gi-og-features">{examples.map(entry=><TechnicalFrame key={entry.portfolioId}
+          as="article" className="gi-og-feature-card"><span className="gi-og-feature-number">VERIFIED PUBLIC RELEASE</span>
+          <h3>{entry.title}</h3><a href={entry.canonicalUrl}>Explore portfolio <span aria-hidden="true">&#8599;</span></a>
+        </TechnicalFrame>)}</div>:
+          <TechnicalFrame className="gi-og-empty-portfolio" as="section"><p>No published portfolios are available to feature yet.</p>
+            <p>Unlisted, unpublished and owner-disabled portfolios stay out of discovery.</p>
+            <a href="/dashboard/onboarding" className="gi-og-action-secondary">Start with your private draft</a></TechnicalFrame>}
+      </section>
+      <div className="gi-og-final-cta"><p className="gi-og-index">READY TO BEGIN?</p>
+        <h2>It starts with <em>you.</em></h2><a className="gi-og-action-primary" href="/dashboard/onboarding">Create your portfolio</a></div>
+    </main>
+  </PlatformShell>;
 }

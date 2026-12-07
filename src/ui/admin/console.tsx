@@ -110,7 +110,7 @@ export default function AdminConsole(){
       <button type="button" disabled={busy||portfolio.length!==36} onClick={()=>void findPortfolio()}>Load live policy</button>
       {policy?<div><p><strong>{policy.slug}</strong> · Status: {policy.status} · Version: {policy.securityVersion}</p>
         <p>{policy.policies.length} active moderation rules.</p>
-        <ul>{policy.policies.map(p=><li key={p.policyId}>{p.scope}{p.targetId?` / ${p.targetId}`:''} — {p.reasonCode}</li>)}</ul>
+        <ul>{policy.policies.map(p=><li key={p.policyId}>{p.scope}{p.targetId?` / ${p.targetId}`:''} - {p.reasonCode}</li>)}</ul>
         <label>Reason <select value={reason} onChange={e=>setReason(e.target.value)}>
           <option value="policy_violation">Policy violation</option><option value="impersonation">Impersonation</option>
           <option value="phishing">Phishing</option><option value="malware">Malware</option>

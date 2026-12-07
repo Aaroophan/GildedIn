@@ -41,7 +41,7 @@ test('8.1 normal and focus contrast are enforced across canvases and elevated ca
 test('8.1 customizable palette remains scoped via only generated --gi-* variables',()=>{
   const theme=parseDesignTheme({...defaultTheme(),colors:{...defaultTheme().colors,accent:'#5DBFF0'}});
   const vars=scopedThemeVariables(theme);
-  assert.equal(vars['--gi-accent'],'#5DBFF0');assert.equal(vars['--gi-canvas'],'#07111F');
+  assert.equal(vars['--gi-accent'],'#5DBFF0');assert.equal(vars['--gi-canvas'],PALETTES.dark.canvas);
   assert.ok(Object.keys(vars).every(k=>k.startsWith('--gi-')));
   assert.ok(Object.values(vars).every(v=>/^#[a-fA-F0-9]{6}$/.test(v)||v==='1'));
 });

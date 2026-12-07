@@ -237,7 +237,7 @@ export default function CanvasEditor({portfolioId,accountId,revision,initial,att
       <ul>{[...report.blockers,...report.warnings].map((issue,index)=><li key={`${index}-${issue.code}`}>
         <button type="button" onClick={()=>{if(issue.nodeId)select(issue.nodeId,false);
           else if(issue.sectionId)setSectionId(issue.sectionId);setPreview(false);}}>
-          <strong>{issue.severity}: {issue.code}</strong> — {issue.message}</button>
+          <strong>{issue.severity}: {issue.code}</strong> - {issue.message}</button>
         <p>{issue.repair}</p></li>)}</ul>
       {!report.blockers.length&&!report.warnings.length?<p>No static issues reported. Browser and live media checks are separate.</p>:null}
     </section>:null}

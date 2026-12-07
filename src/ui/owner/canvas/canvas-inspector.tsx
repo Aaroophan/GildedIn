@@ -132,7 +132,7 @@ export default function CanvasInspector(view:InspectorView){
                 if(choice)view.execute({type:'setBinding',nodeId:node.nodeId,binding:choice.binding});}}}>
             {node.contentBinding&&!choices.some(c=>JSON.stringify(c.binding)===chosen)?
               <option value="unavailable">Previous binding is private or unavailable</option>:null}
-            {!['repeater','timeline'].includes(node.componentType)?<option value="none">No binding — local block text</option>:null}
+            {!['repeater','timeline'].includes(node.componentType)?<option value="none">No binding - local block text</option>:null}
             {choices.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}
           </select></label><p className="gi-canvas-help">Only existing approved public-candidate fields appear here. Draft-only fields never enter public binding choices.</p>
           {node.contentBinding?.source==='collectionItem'?<p className="gi-canvas-help">Edit the original item once in the Content panel. All bound blocks update locally.</p>:null}

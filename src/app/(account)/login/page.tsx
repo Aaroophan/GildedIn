@@ -5,6 +5,8 @@ import {signIn} from '@/auth.ts';
 import {loadServerEnvironment} from '@/server/config/server.ts';
 import {safeDashboardReturnTo} from '@/domain/onboarding/model.ts';
 import ProviderSubmit from './provider-submit.tsx';
+import {TechnicalFrame} from '@/ui/design/technical-frame.tsx';
+import {OGGridBackdrop} from '@/ui/design/og-grid-backdrop.tsx';
 
 export const metadata:Metadata={title:'Sign in to GildedIn',robots:{index:false,follow:false}};
 
@@ -46,18 +48,23 @@ export default async function LoginPage({searchParams}:{searchParams:Promise<{re
     AccessDenied:'The sign-in attempt was denied. You can try again.'};
   const errorMessage=typeof params.error==='string'&&Object.hasOwn(messages,params.error)?messages[params.error]:
     params.error?'Sign-in did not complete. Try again.':null;
-  return <main id="main" className="centered gi-login" aria-labelledby="login-title">
-    <a className="gi-brand" href="/">Gilded<span>In</span></a>
-    <p className="eyebrow">ACCOUNT ACCESS</p><h1 id="login-title">Sign in to GildedIn</h1>
-    <p>Continue through your Google or GitHub account. We do not store a GildedIn password.</p>
-    {errorMessage?<p role="alert" className="gi-login-error">{errorMessage}</p>:null}
-    {google?<form action={async()=>{'use server';await providerSignIn('google',safe);}}>
-      <ProviderSubmit provider="Google"/></form>:<p>Google sign-in is not configured on this environment.</p>}
-    {github?<form action={async()=>{'use server';await providerSignIn('github',safe);}}>
-      <ProviderSubmit provider="GitHub"/></form>:<p>GitHub sign-in is not configured on this environment.</p>}
-    <p>Provider buttons share basic identity information only; GildedIn does not request access to your private repositories. A verified email is optional for sign-in.</p>
-    <p>Linking another provider is a separate authenticated action, not an email-based account merge.</p>
-    <p>Read the <a href="/privacy">privacy notice</a> before continuing. Successful sign-in returns to {safe==='/dashboard'?'your dashboard':'your requested dashboard page'}.</p>
-    <a className="return-link" href="/">Back to GildedIn</a>
+  return <main id="main" className="gi-og-login-scene gi-login" aria-labelledby="login-title">
+    <OGGridBackdrop section="IDENTITY" subject="ACCOUNT_ACCESS"/>
+    <div className="gi-og-login-body">
+      <TechnicalFrame as="section" className="gi-og-login-card" variant="precision-02" intensity="standard">
+        <a className="gi-og-login-brand" href="/" aria-label="GildedIn home">Gilded<span>In</span></a>
+        <p className="gi-eyebrow">ACCOUNT ACCESS // SECURE IDENTITY</p>
+        <h1 id="login-title">Your space awaits.</h1>
+        <p>Sign in to GildedIn using Google or GitHub. Your portfolio, private drafts and published work stay under your control.</p>
+        {errorMessage?<p role="alert" className="gi-login-error">{errorMessage}</p>:null}
+        {google?<form action={async()=>{'use server';await providerSignIn('google',safe);}}>
+          <ProviderSubmit provider="Google"/></form>:<p>Google sign-in is not configured on this environment.</p>}
+        {github?<form action={async()=>{'use server';await providerSignIn('github',safe);}}>
+          <ProviderSubmit provider="GitHub"/></form>:<p>GitHub sign-in is not configured on this environment.</p>}
+        <p className="gi-og-login-security">GildedIn does not store a password or request private repository access. Linking another provider is a separate, authenticated action-not an email-based account merge.</p>
+        <p>Review the <a href="/privacy">privacy notice</a>. Successful sign-in returns to {safe==='/dashboard'?'your dashboard':'your requested dashboard page'}.</p>
+        <a className="return-link" href="/">← Return to GildedIn</a>
+      </TechnicalFrame>
+    </div>
   </main>;
 }
