@@ -28,6 +28,6 @@ export default async function OwnerPreview({searchParams}:{searchParams:Promise<
         referrerPolicy="no-referrer" width={widths[preview.mode]} height="760"
         style={{width:widths[preview.mode],height:760,border:0}}/>
     </div>:<p role="alert">The current draft cannot be rendered as a complete preview. Review the issues above; no previously published content has been substituted.</p>}
-    <p className="gi-small-copy">Responsive CSS runs inside the isolated viewport. Motion follows reduced-motion preferences and is paused unless you choose Play. Uploaded media is unavailable until approved delivery is implemented.</p>
+    <p className="gi-small-copy">Responsive CSS runs inside the isolated viewport. Motion follows reduced-motion preferences and is paused unless you choose Play. Approved normalized media is loaded through the authenticated owner gateway. Private-only content remains in the editor.</p>
   </main>;
 }

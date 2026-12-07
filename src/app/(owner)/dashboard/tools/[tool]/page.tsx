@@ -10,7 +10,6 @@ import OwnerAnalytics from '@/ui/owner/analytics.tsx';
 import OwnerExportDeletion from '@/ui/owner/export-deletion.tsx';
 export const dynamic='force-dynamic';
 const labels:Record<string,[string,string]>={
-  sections:['Sections & collections','The visual section manager will arrive with the canvas editor. You can edit your initial Hero content now.'],
   media:['Media','Secure image and PDF ingestion, quota reservations and deletion will arrive with Issue 12. New uploads are unavailable.'],
   publishing:['Publications','Release preparation, publication, restoration and propagation tracking will arrive with Issue 13. Your draft cannot be published from this screen.'],
   gilden:['Gilden privacy','Gilden is disabled until explicit field approvals, release binding and AI-provider privacy gates are verified in Issue 16.'],
@@ -26,6 +25,7 @@ export default async function ToolPage({params}:{params:Promise<{tool:string}>})
   if(tool==='exports')return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">PRIVATE / DATA RIGHTS</p>
     <h1>Exports &amp; account deletion</h1><OwnerExportDeletion/></main>;
   if(!portfolio)redirect('/dashboard/onboarding');
+  if(tool==='sections')redirect(`/dashboard/portfolios/${portfolio.portfolioId}/editor`);
   if(tool==='publishing')return <main id="main" className="gi-owner-main"><p className="gi-eyebrow">OWNER-ONLY / PUBLICATION</p>
     <h1>Publications</h1><p>Validate, deliberately activate and restore immutable revisions. Draft changes never publish themselves.</p>
     <PublicationManager portfolioId={portfolio.portfolioId} accountId={account.accountId}

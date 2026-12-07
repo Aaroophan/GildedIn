@@ -30,7 +30,9 @@ test('10.9 canvas autosave uses a revision-controlled same-origin mutation and r
   assert.match(hook,/If-Match/);assert.match(hook,/X-Client-Mutation-Id/);
   assert.match(hook,/draft\/mutations\//);
   assert.match(hook,/sessionStorage/);assert.match(hook,/recoveryStorageKey\(accountId,portfolioId\)/);
-  assert.match(ui,/Publish · not available/);
+  // The editor may link to the separate publication manager after a confirmed save.
+  assert.match(ui,/href="\/dashboard\/tools\/publishing"/);
+  assert.match(ui,/Save draft before publishing/);
   assert.doesNotMatch(ui,/localStorage|sessionStorage|indexedDB|setInterval\s*\(/);
 });
 test('10.3, 10.8 geometry delegates to finite domain commands; no editable DOM injection',()=>{

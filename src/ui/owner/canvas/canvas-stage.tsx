@@ -2,8 +2,12 @@
 import type {CSSProperties,ReactNode} from 'react';
 import {resolveLayout,GAPS} from '../../../domain/composition/layout.ts';
 import {canvasNodeText} from '../../../domain/editor/commands.ts';
+import {parseRichText,exportMarkdown} from '../../../domain/content/rich-text.ts';
 import type {VisualNode,SafeLayout,AbsoluteLayout} from '../../../domain/composition/types.ts';
 import type {CanvasView} from './contracts.ts';
+import PrivateImage from './private-image.tsx';
+import {CollectionPreview} from './section-content.tsx';
+import {sectionCollections,imageValue} from './media-preview-model.ts';
 function absoluteCoordinates(g:AbsoluteLayout){
   return {x:g.anchorX==='left'?g.x:g.anchorX==='center'?g.x-g.width/2:1-g.x-g.width,
     y:g.anchorY==='top'?g.y:g.anchorY==='center'?g.y-g.height/2:1-g.y-g.height};
@@ -35,14 +39,25 @@ function ShortRepeat({view,node}:{view:CanvasView;node:VisualNode}){
   </div>;
 }
 function BlockBody({view,node,children}:{view:CanvasView;node:VisualNode;children?:ReactNode}){
-  const text=canvasNodeText(view.doc,node),kind=node.componentType;
+  let text=canvasNodeText(view.doc,node);const kind=node.componentType;
+  if(kind==='text'&&node.contentBinding?.source==='collectionItem'){
+    const b=node.contentBinding,item=view.doc.contentCollections.find(c=>c.collectionId===b.collectionId)?.items.find(i=>i.contentId===b.contentId);
+    if(item?.ownerVisibility==='public_candidate'&&item.publicFieldIds.includes(b.fieldId??'')){
+      const v=item.fields[b.fieldId??''];
+      if(v&&typeof v==='object'&&'type' in v&&v.type==='doc'){try{text=exportMarkdown(parseRichText(v));}catch{/* Keep the safe fallback. */}}
+    }
+  }
   if(kind==='heading')return node.props.level===1?<h1 className="gi-canvas-node-heading">{text}</h1>:
     node.props.level===3?<h3 className="gi-canvas-node-heading">{text}</h3>:<h2 className="gi-canvas-node-heading">{text}</h2>;
   if(kind==='text')return <p className="gi-canvas-node-copy">{text}</p>;
   if(kind==='button')return <span className="gi-canvas-fake-button">{text}</span>;
   if(kind==='link')return <span className="gi-canvas-fake-link">{text}</span>;
   if(kind==='repeater'||kind==='timeline')return <ShortRepeat view={view} node={node}/>;
-  if(kind==='image'||kind==='gallery')return <div className="gi-canvas-placeholder">Media placeholder · upload and approval required</div>;
+  if(kind==='image')return <PrivateImage key={String(node.props.mediaId)} view={view} mediaId={node.props.mediaId}
+    alt={String(node.props.alt??'')} caption={typeof node.props.caption==='string'?node.props.caption:undefined}/>;
+  if(kind==='gallery'){const images=Array.isArray(node.props.items)?node.props.items.map(imageValue):[];
+    return images.length?<div className="gi-owner-image-gallery">{images.map((image,i)=>image?<PrivateImage key={`${image.mediaId}-${i}`} view={view} {...image}/>:null)}</div>:
+      <div className="gi-canvas-placeholder">No images selected for this gallery.</div>;}
   if(kind==='tabs'||kind==='accordion'||kind==='carousel'){
     const items=(kind==='carousel'?node.props.slides:node.props.items) as {id:string;label:string;body:string}[]|undefined;
     return <div className="gi-canvas-panels"><strong>{String(node.props.label??kind)}</strong>
@@ -63,6 +78,7 @@ function BlockBody({view,node,children}:{view:CanvasView;node:VisualNode;childre
 export default function CanvasStage(view:CanvasView){
   const active=view.activeSection;
   const displayed=view.nodes.filter(n=>n.sectionId===active.sectionId);
+  const hasCollections=sectionCollections(view.doc,active.sectionId).some(group=>group.items.length>0);
   const byParent=(parent?:string)=>displayed.filter(n=>n.parentNodeId===parent)
     .sort((a,b)=>a.readingOrder-b.readingOrder);
   function renderTree(parent?:string):ReactNode{
@@ -125,8 +141,9 @@ export default function CanvasStage(view:CanvasView){
           </header>:<header className="gi-canvas-section-title"><h2>{active.title}</h2></header>}
           <div className="gi-canvas-nodes" aria-label="Authored visual blocks">
             {renderTree()}
-            {!displayed.length?<div className="gi-canvas-empty">Select a block from the library to arrange this section.
-              <span>Initial Hero content is a protected scaffold, not an authored visual block.</span></div>:null}
+            {!displayed.length&&hasCollections?<CollectionPreview view={view}/>:null}
+            {!displayed.length&&!hasCollections?<div className="gi-canvas-empty">No authored blocks or typed items in this section.
+              <span>Use Content to manage saved details or Blocks to add layout elements.</span></div>:null}
             {view.gesture?.guides.map((guide,i)=><span key={`${guide.axis}-${i}`} aria-hidden="true"
               className={`gi-canvas-snap-guide gi-guide-${guide.axis}`}
               style={guide.axis==='x'?{left:`${guide.position*100}%`}:{top:`${guide.position*100}%`}}/>)}

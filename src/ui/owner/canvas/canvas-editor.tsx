@@ -17,6 +17,9 @@ import type {DraftValidationReport} from '../../../domain/editor/preflight.ts';
 import CanvasStage from './canvas-stage.tsx';
 import CanvasStructure from './canvas-structure.tsx';
 import CanvasInspector from './canvas-inspector.tsx';
+import SectionContent from './section-content.tsx';
+import type {CanvasMediaInfo} from './media-preview-model.ts';
+import {sectionCollections} from './media-preview-model.ts';
 interface Gesture {nodeId:string;pointerId:number;startX:number;startY:number;parentWidth:number;parentHeight:number;
   original:AbsoluteLayout;source:SafeLayout;handle:Handle;neighbors:AbsoluteLayout[];}
 const DEVICE_WIDTHS:Record<Breakpoint,number>={desktop:1200,tablet:820,mobile:390};
@@ -25,7 +28,13 @@ export default function CanvasEditor({portfolioId,accountId,revision,initial,att
   const [history,setHistory]=useState(()=>initialHistory(seed(initial)));
   const [selectedIds,setSelected]=useState<string[]>([]);
   const [sectionId,setSectionId]=useState<string>(initial.sections[0]?.sectionId??'');
-  const [sideView,setSideView]=useState<'sections'|'blocks'|'collections'>('sections');
+  const [sideView,setSideView]=useState<'sections'|'blocks'|'collections'>(attachMediaId?'sections':'collections');
+  const [media,setMedia]=useState<CanvasMediaInfo[]>([]);
+  useEffect(()=>{const controller=new AbortController();
+    void fetch(`/api/v1/portfolios/${portfolioId}/media`,{credentials:'same-origin',cache:'no-store',signal:controller.signal})
+      .then(async response=>{if(!response.ok)return;const data=await response.json() as {items?:CanvasMediaInfo[]};
+        if(!controller.signal.aborted&&Array.isArray(data.items))setMedia(data.items);}).catch(()=>{});
+    return()=>controller.abort();},[portfolioId]);
   const [width,setWidth]=useState(1200),[zoom,setZoom]=useState(100);
   const [preview,setPreview]=useState(false),[playing,setPlaying]=useState(false);
   const [snapping,setSnapping]=useState(true);
@@ -162,7 +171,7 @@ export default function CanvasEditor({portfolioId,accountId,revision,initial,att
       const children=(id:string):string[]=>[id,...nodes.filter(n=>n.parentNodeId===id).flatMap(n=>children(n.nodeId))];
       execute({type:'duplicate',nodeId:selected.nodeId,ids:children(selected.nodeId).map(()=>crypto.randomUUID())});}
   }
-  const stageView={doc,nodes,activeSection:current,selectedIds,breakpoint:mode,width,zoom,preview,playing,gesture,
+  const stageView={portfolioId,media,doc,nodes,activeSection:current,selectedIds,breakpoint:mode,width,zoom,preview,playing,gesture,
     select,execute,pointerDown,pointerMove,pointerEnd,inlineNodeId,inlineValue,startInline,
     changeInline:setInlineValue,endInline,endPlay:()=>setPlaying(false)};
   return <section className="gi-canvas-editor" aria-label="GildedIn visual canvas editor" onKeyDown={keyboard}>
@@ -176,14 +185,14 @@ export default function CanvasEditor({portfolioId,accountId,revision,initial,att
           {(['desktop','tablet','mobile'] as const).map(target=><button key={target} type="button"
             aria-pressed={mode===target} onClick={()=>setWidth(DEVICE_WIDTHS[target])}>{target}</button>)}
         </div>
-        <button type="button" aria-pressed={preview} onClick={()=>{setPreview(x=>!x);setPlaying(false);}}>
+        <button type="button" aria-pressed={preview} onClick={()=>{setSideView('sections');setPreview(x=>!x);setPlaying(false);}}>
           {preview?'Edit layout':'Local layout preview'}</button>
-        <button type="button" onClick={()=>{setPreview(true);setPlaying(false);
+        <button type="button" onClick={()=>{setSideView('sections');setPreview(true);setPlaying(false);
           requestAnimationFrame(()=>setPlaying(true));}}>Play local animation preview</button>
         {saved?<a className="gi-button gi-button-secondary" href={protectedPreview}>Open protected saved preview</a>:
           <button type="button" disabled title="Save and confirm your draft before opening the owner-only preview">Protected preview requires saved draft</button>}
-        <button type="button" className="gi-canvas-publish" disabled title="Publishing follows Issue 13's immutable release protocol">
-          Publish · not available</button>
+        {saved?<a className="gi-button gi-button-secondary" href="/dashboard/tools/publishing">Review &amp; publish</a>:
+          <button type="button" disabled>Save draft before publishing</button>}
       </div>
     </div>
     <div className="gi-canvas-toolbar"><div className="gi-canvas-save-state" aria-live="polite" role="status">
@@ -203,7 +212,7 @@ export default function CanvasEditor({portfolioId,accountId,revision,initial,att
         onClick={()=>void autosave.saveNow()}>Save now</button>
       {autosave.phase==='uncertain'?<button type="button" onClick={()=>void autosave.reconcile()}>Check save outcome</button>:null}
       <button type="button" disabled={!saved||checking} onClick={()=>void checkForPublication()}>
-        {checking?'Checking…':'Validate saved draft'}</button>
+        {checking?'Checking…':'Validate saved layout'}</button>
     </div></div>
     {unsafeLegacy?<p className="gi-canvas-warning" role="alert">This draft contains {parsed.legacyNodes.length} legacy reference-only node(s). They require explicit owner migration before a canonical composition can be saved. No automatic conversion will occur.</p>:null}
     <div className="gi-canvas-notice" role="status" aria-live="polite">{notice} {autosave.message}</div>
@@ -235,13 +244,24 @@ export default function CanvasEditor({portfolioId,accountId,revision,initial,att
       <h2>Prepublication validation · revision {report.revision}</h2>
       <p>{report.blockers.length} blocker(s), {report.warnings.length} warning(s). This is not permission to publish.</p>
       <ul>{[...report.blockers,...report.warnings].map((issue,index)=><li key={`${index}-${issue.code}`}>
-        <button type="button" onClick={()=>{if(issue.nodeId)select(issue.nodeId,false);
+        <button type="button" onClick={()=>{setSideView('sections');if(issue.nodeId)select(issue.nodeId,false);
           else if(issue.sectionId)setSectionId(issue.sectionId);setPreview(false);}}>
           <strong>{issue.severity}: {issue.code}</strong> - {issue.message}</button>
         <p>{issue.repair}</p></li>)}</ul>
       {!report.blockers.length&&!report.warnings.length?<p>No static issues reported. Browser and live media checks are separate.</p>:null}
     </section>:null}
-    <div className={`gi-canvas-grid${preview?' gi-preview-open':''}`}>
+    <nav className="gi-content-navigation" aria-label="Edit portfolio sections">
+      <div className="gi-content-mode-switch" role="group" aria-label="Editor mode">
+        <button type="button" aria-pressed={sideView==='collections'&&!preview} onClick={()=>{setPreview(false);setPlaying(false);setSideView('collections');}}>Edit content</button>
+        <button type="button" aria-pressed={sideView!=='collections'||preview} onClick={()=>{setPreview(false);setPlaying(false);setSideView('sections');}}>Visual layout</button>
+      </div>
+      <div className="gi-content-section-tabs">{doc.sections.map(section=>{
+        const count=sectionCollections(doc,section.sectionId).reduce((sum,g)=>sum+g.items.length,0);
+        return <button key={section.sectionId} type="button" aria-current={section.sectionId===current.sectionId?'true':undefined}
+          onClick={()=>{if(inlineRef.current)endInline(true);setSectionId(section.sectionId);setSelected([]);}}>
+          {section.title||section.type}<small>{count} items{section.visible?'':' · hidden'}</small></button>;})}</div>
+    </nav>
+    {sideView==='collections'&&!preview?<SectionContent key={current.sectionId} view={stageView} openLayout={()=>setSideView('sections')}/>:<div className={`gi-canvas-grid${preview?' gi-preview-open':''}`}>
       {!preview?<CanvasStructure {...stageView} view={sideView} setView={setSideView} setActiveSection={id=>{
         if(inlineRef.current)endInline(true);setSectionId(id);setSelected([]);}} addBlock={addBlock}/>:null}
       <div className="gi-canvas-main">
@@ -258,7 +278,7 @@ export default function CanvasEditor({portfolioId,accountId,revision,initial,att
         </details></div>:null}
       </div>
       {!preview?<CanvasInspector {...stageView} selected={selected} announce={announce}/>:null}
-    </div>
+    </div>}
     <div className="gi-canvas-footer-bar"><p><strong>{nodes.length}/20</strong> authored blocks across {doc.sections.length} section(s) · depth max 3 · one shared content graph</p>
       <div><button type="button" onClick={()=>{if(window.confirm('Discard all unsaved local edits and reload the latest authorized draft?'))
         autosave.discardAndReload();}}>Reload server draft</button>

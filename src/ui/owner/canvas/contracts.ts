@@ -3,7 +3,9 @@ import type {VisualNode,ComponentType,Breakpoint,AbsoluteLayout} from '../../../
 import type {CanvasCommand} from '../../../domain/editor/commands.ts';
 import type {Handle,GeometryGuide} from '../../../domain/editor/geometry.ts';
 import type {PointerEvent as ReactPointerEvent} from 'react';
+import type {CanvasMediaInfo} from './media-preview-model.ts';
 export interface CanvasView{
+  portfolioId:string;media:readonly CanvasMediaInfo[];
   doc:ContentDraftShape;nodes:VisualNode[];activeSection:SectionDefinition;
   selectedIds:readonly string[];breakpoint:Breakpoint;width:number;zoom:number;
   preview:boolean;playing:boolean;

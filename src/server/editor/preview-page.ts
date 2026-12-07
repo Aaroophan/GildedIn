@@ -5,6 +5,8 @@ import {requireContentRepository} from '../../bootstrap/identity-runtime.ts';
 import {parsePreviewSelection} from '../../domain/editor/preview.ts';
 import type {PreviewSelection} from '../../domain/editor/preview.ts';
 import {compileComposition} from '../../domain/composition/compiler.ts';
+import {previewCollectionSections} from '../../domain/editor/preview-collections.ts';
+import type {PreviewCollectionSection} from '../../domain/editor/preview-collections.ts';
 import {parseContentDraft} from '../../domain/content/model.ts';
 import {readOwnerTheme} from '../../domain/design/theme.ts';
 import type {SemanticRenderPlan} from '../../domain/composition/types.ts';
@@ -12,7 +14,7 @@ import type {DesignTheme} from '../../domain/design/theme.ts';
 export type PreviewQuery=Record<string,string|string[]|undefined>;
 export async function ownedPreviewPage(query:PreviewQuery):Promise<{
   portfolioId:string;revision:number;mode:'desktop'|'tablet'|'mobile';animations:'paused'|'play';
-  plan:SemanticRenderPlan|null;issues:{message:string;repair:string;nodeId?:string}[];theme:DesignTheme;
+  plan:SemanticRenderPlan|null;fallbackSections:PreviewCollectionSection[];issues:{message:string;repair:string;nodeId?:string}[];theme:DesignTheme;
 }>{
   const ctx=await requireOwnerPage('/dashboard/preview');
   const id=query.portfolioId,portfolio=ctx.portfolio;
@@ -33,13 +35,15 @@ export async function ownedPreviewPage(query:PreviewQuery):Promise<{
   const draft=await repo.getOwnedEditableDraft(ctx.actor,portfolio.portfolioId);
   if(selection.revision!==undefined&&selection.revision!==draft.revision){
     return {portfolioId:id,revision:draft.revision,mode:selection.mode,
-      animations:selection.animations,plan:null,
+      animations:selection.animations,plan:null,fallbackSections:[],
       issues:[{message:'A newer saved revision is available.',repair:'Return to the editor and review the latest draft.'}],
       theme:readOwnerTheme(draft.theme)};
   }
   const media=await repo.readReleaseReadyMediaIds(ctx.actor,portfolio.portfolioId);
-  const result=compileComposition(parseContentDraft(draft),{purpose:'owner-preview',approvedMediaIds:media});
+  const doc=parseContentDraft(draft);
+  const result=compileComposition(doc,{purpose:'owner-preview',approvedMediaIds:media});
   return {portfolioId:id,revision:draft.revision,mode:selection.mode,
-    animations:selection.animations,plan:result.plan??null,issues:result.issues,
+    animations:selection.animations,plan:result.plan??null,
+    fallbackSections:result.plan?previewCollectionSections(doc,result.plan,media):[],issues:result.issues,
     theme:readOwnerTheme(draft.theme)};
 }
